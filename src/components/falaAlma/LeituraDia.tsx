@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import {
-  type ConteudoDia, type EntradaPlano, type FaseConteudo, type FalaConteudo,
+  type ConteudoDia, type EntradaPlano, type FaseConteudo, type FalaConteudo, type PalavraHebraica,
   MESES, amanhaDe, estacaoDe, leituraExtenso, linkLeitura, mesIndice, rotuloData, NOTA_CUIDADO,
 } from '../../data/falaAlma';
 import {
@@ -53,6 +53,73 @@ export function Rico({ texto }: { texto: string }) {
   return <>{nos}</>;
 }
 
+/* ─── Palavra hebraica em destaque (BHS) ──────────────────────────────────── */
+function CartaoPalavra({ p }: { p: PalavraHebraica }) {
+  const fs = useFs();
+  const notas = p.notas ?? [];
+  const blocos: [string, string, string, string, number | null][] = [
+    ['📖', 'Sentido da palavra', C.ciano, p.sentido, notas[0] ? 1 : null],
+    ['🧭', 'No contexto do salmo', C.dourado, p.contexto, notas[1] ? 2 : null],
+    ['💬', 'Levando para a conversa', '#34d399', p.aconselhamento, null],
+  ];
+  const irNota = (n: number) => (ev: { preventDefault: () => void }) => { ev.preventDefault(); document.getElementById(`palavra-nota-${n}`)?.scrollIntoView({ behavior: 'smooth', block: 'center' }); };
+  return (
+    <section aria-label="Palavra em destaque no hebraico" style={{ marginTop: 26, padding: '22px 18px 18px', borderRadius: 20, background: 'linear-gradient(150deg, rgba(212,175,55,0.14), rgba(15,32,56,0.96) 60%)', border: '1px solid rgba(212,175,55,0.45)' }}>
+      <div style={{ ...rotuloCaixaAlta(C.dourado), marginBottom: 14, textAlign: 'center' }}>🔎 Palavra em destaque · hebraico (BHS)</div>
+      <div style={{ textAlign: 'center' }}>
+        <div lang="he" dir="rtl" translate="no" className="notranslate" style={{ fontFamily: 'var(--font-hebrew)', fontSize: fs(52), lineHeight: 1.35, color: C.texto }}>{p.hebraico}</div>
+        <div style={{ fontFamily: 'var(--font-mono)', fontSize: fs(19), fontWeight: 700, color: C.ciano, marginTop: 2 }}>{p.translit}</div>
+        <div style={{ fontSize: fs(15), color: C.textoSuave, marginTop: 8 }}>
+          {p.ref}{p.ref_bhs ? <> (na BHS: {p.ref_bhs})</> : null} · <span style={{ fontFamily: SERIFA, fontStyle: 'italic', color: C.dourado }}>{p.ara}</span>
+        </div>
+        <div style={{ display: 'inline-flex', alignItems: 'center', gap: 10, marginTop: 12, padding: '6px 14px', borderRadius: 99, background: C.cianoSuave, border: `1px solid ${C.bordaForte}` }}>
+          <span style={{ ...rotuloCaixaAlta(C.ciano) }}>Raiz</span>
+          <span lang="he" dir="rtl" className="notranslate" style={{ fontFamily: 'var(--font-hebrew)', fontSize: fs(24), color: C.texto }}>{p.raiz}</span>
+          <span style={{ fontFamily: 'var(--font-mono)', fontSize: fs(15), fontWeight: 700, color: C.ciano }}>{p.raiz_translit}</span>
+          <span style={{ fontSize: fs(15), color: C.texto }}>“{p.raiz_sentido}”</span>
+        </div>
+      </div>
+      <div style={{ marginTop: 18, borderRadius: 16, overflow: 'hidden', background: C.fundo2, border: `1px solid ${C.borda}` }}>
+        {blocos.map(([icone, rotulo, cor, texto, nota], i) => (
+          <div key={rotulo} style={{ display: 'flex', gap: 14, padding: '14px 16px', borderTop: i ? `1px solid ${C.borda}` : 'none', boxShadow: `inset 4px 0 0 ${cor}` }}>
+            <span aria-hidden style={{ flexShrink: 0, width: 34, height: 34, borderRadius: 10, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', fontSize: 17, background: `${cor}1f`, border: `1px solid ${cor}55` }}>{icone}</span>
+            <div style={{ minWidth: 0 }}>
+              <div style={{ ...rotuloCaixaAlta(cor), marginBottom: 4 }}>{rotulo}</div>
+              <p style={{ margin: 0, fontSize: fs(16.5), lineHeight: 1.6, color: C.textoSuave }}>
+                <Rico texto={texto} />
+                {nota && <sup><a href={`#palavra-nota-${nota}`} onClick={irNota(nota)} aria-label={`Nota ${nota}`} style={{ color: cor, fontWeight: 800, textDecoration: 'none', marginLeft: 2 }}>{nota}</a></sup>}
+              </p>
+            </div>
+          </div>
+        ))}
+      </div>
+      {p.tambem && <p style={{ margin: '12px 0 0', fontSize: fs(14.5), color: C.textoSuave, textAlign: 'center' }}>🔗 Também em: {p.tambem}</p>}
+      <div style={{ textAlign: 'center', marginTop: 14 }}>
+        <a href="#vamos-conversar" onClick={ev => { ev.preventDefault(); document.getElementById('vamos-conversar')?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }}
+          style={{ display: 'inline-flex', alignItems: 'center', gap: 8, padding: '10px 18px', borderRadius: 99, fontWeight: 800, fontSize: fs(15.5), color: '#0A1628', background: '#34d399', textDecoration: 'none' }}>
+          Vamos conversar ↓
+        </a>
+      </div>
+      {notas.length > 0 && (
+        <div style={{ marginTop: 18, paddingTop: 12, borderTop: `1px solid ${C.borda}` }}>
+          <div style={{ ...rotuloCaixaAlta(C.textoSuave), marginBottom: 8 }}>Notas · para consultar</div>
+          <ol style={{ margin: 0, padding: 0, listStyle: 'none', display: 'flex', flexDirection: 'column', gap: 8 }}>
+            {notas.map((n, i) => (
+              <li key={i} id={`palavra-nota-${i + 1}`} style={{ display: 'flex', gap: 8, scrollMarginTop: 100 }}>
+                <span style={{ flexShrink: 0, minWidth: 16, fontWeight: 800, fontSize: fs(13.5), color: C.dourado }}>{i + 1}</span>
+                <span style={{ fontSize: fs(13.5), lineHeight: 1.55, color: C.textoSuave }}>
+                  <Rico texto={n.texto} />{' '}
+                  <span className="notranslate" translate="no" style={{ display: 'block', marginTop: 2, opacity: 0.8, overflowWrap: 'anywhere' }}>{n.ref}</span>
+                </span>
+              </li>
+            ))}
+          </ol>
+        </div>
+      )}
+    </section>
+  );
+}
+
 /* ─── Leitura do dia devocional (seção 3.1) ──────────────────────────────── */
 export function LeituraDia({ e, c, onIrPara }: { e: EntradaPlano; c: ConteudoDia; onIrPara: (data: string) => void }) {
   const fs = useFs();
@@ -101,8 +168,11 @@ export function LeituraDia({ e, c, onIrPara }: { e: EntradaPlano; c: ConteudoDia
       {/* 5. Instrução + texto bíblico recolhível */}
       <TextoBiblico leitura={e.leitura!} texto={c.texto_biblico} />
 
+      {/* 5b. Palavra hebraica em destaque */}
+      {c.palavra && <CartaoPalavra p={c.palavra} />}
+
       {/* 6. Diálogo pastoral em 8 fases */}
-      <section style={{ marginTop: 40 }}>
+      <section id="vamos-conversar" style={{ marginTop: 40, scrollMarginTop: 90 }}>
         <TituloSecao icone="💬" titulo="Vamos conversar" />
         <p style={{ margin: '0 0 18px', fontSize: fs(16), lineHeight: 1.6, color: C.textoSuave }}>
           Leia devagar, como quem conversa. Em cada <strong style={{ color: C.ciano }}>⏸️</strong>, pare e responda com sinceridade. Suas respostas ficam salvas só neste aparelho.

@@ -35,6 +35,22 @@ export interface FaseConteudo {
   /** fases 1 a 6: pergunta do ⏸️ */
   pergunta_pausa: string | null;
 }
+export interface PalavraHebraica {
+  hebraico: string;        // forma exata da BHS (com sinais massoréticos)
+  translit: string;
+  raiz: string;            // raiz/lema em hebraico
+  raiz_translit: string;
+  raiz_sentido: string;    // sentido básico em uma expressão
+  ref: string;             // referência na numeração da ARA
+  ref_bhs?: string;        // numeração da BHS, quando difere
+  ara: string;             // trecho da ARA onde a palavra aparece
+  sentido: string;         // sentido semântico
+  contexto: string;        // sentido no contexto do salmo
+  aconselhamento: string;  // “Levando para a conversa”: ponte para a seção “Vamos conversar”
+  tambem?: string;         // outras ocorrências relevantes
+  /** notas de rodapé: [0] ligada ao sentido, [1] ao contexto; referência em ABNT */
+  notas?: { autor: string; texto: string; ref: string }[];
+}
 export interface ConteudoDia {
   data: string;
   status: 'rascunho' | 'revisado' | 'publicado';
@@ -50,6 +66,8 @@ export interface ConteudoDia {
   versiculo_ancora: string | null;
   /** texto bíblico inserido pelo editor (só com tradução licenciada); vazio = só referência + link */
   texto_biblico?: { v: number; t: string }[];
+  /** palavra hebraica em destaque (BHS), para aprofundar e ajudar no aconselhamento */
+  palavra?: PalavraHebraica;
   /** campos opcionais para dias Selah */
   selah?: { frase_semana?: string; revisao?: string[]; grupo?: string[]; salmo_cantar?: string; link_cantar?: string };
 }
