@@ -2,6 +2,7 @@ import { useState, type CSSProperties, type ReactNode } from 'react';
 import { useNavigate } from 'react-router-dom';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
+import VideoAula from '../components/VideoAula';
 import { CSS_GRAFICOS, MapaFerramentas, InfograficoCaso } from '../components/GregoAula01Graficos';
 import { Pal, TextoOriginal, Explica, GlosaProvider } from '../components/OriginalKit';
 import MotivosEstudo, { NotasRodape, MOTIVOS_GREGO, EQUILIBRIO_GREGO, NOTAS_GREGO } from '../components/MotivosEstudo';
@@ -16,6 +17,8 @@ const OURO = '#fbbf24';
 const VERDE = '#34d399';
 const CINZA = '#94a3b8';
 const VOLTAR = '/teologia/area/exegetica?trilha=grego';
+/** Link da videoaula no YouTube (watch?v=…, youtu.be/… ou só o ID). Vazio = “Em breve”. */
+const VIDEO_AULA = 'https://youtu.be/UKtVBakdw_Y';
 /** Uma cor de destaque para cada caso (01 a 05) e quantos infográficos cada um tem. */
 const INFOS_POR_CASO = [3, 3, 2, 3, 2];
 const CORES = ['#60a5fa', '#34d399', '#c084fc', '#22d3ee', '#fbbf24'];
@@ -287,9 +290,11 @@ export default function GregoAula01Page() {
             <span key={t} style={{ fontFamily: 'var(--font-mono)', fontSize: 14, fontWeight: 700, padding: '5px 12px', borderRadius: 9, color: '#fff', background: `${AZUL}16`, border: `1px solid ${AZUL}40` }}>{t}</span>
           ))}
         </div>
+        <VideoAula url={VIDEO_AULA} cor={AZUL} titulo="Aula 01 · Por que estudar grego? Todos leem o mesmo versículo, nem todos enxergam o mesmo" />
+
         <MotivosEstudo prefixo="mot-gr" cor={AZUL} trCor="#93c5fd" kicker="Antes dos exemplos"
           titulo="Por que estudar o grego bíblico, e não só as traduções?"
-          intro="Com base em Como entender e aplicar o Novo Testamento, de Andrew Naselli, e em outros exegetas, veja dez motivos e benefícios de estudar o grego bíblico, e não só as traduções. Vários deles correspondem a passos do método de Naselli que só podem ser feitos com o texto grego. O fundamento de cada um está nas notas de rodapé, no final da página."
+          intro=""
           motivos={MOTIVOS_GREGO} equilibrio={EQUILIBRIO_GREGO} />
       </div>
 

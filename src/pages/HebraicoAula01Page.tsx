@@ -2,6 +2,7 @@ import { useState, type CSSProperties, type ReactNode } from 'react';
 import { useNavigate } from 'react-router-dom';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
+import VideoAula from '../components/VideoAula';
 import { Pal, TextoOriginal, Explica, trHebraico, glosaHebraico, GlosaProvider } from '../components/OriginalKit';
 import MotivosEstudo, { NotasRodape, MOTIVOS_HEBRAICO, EQUILIBRIO_HEBRAICO, NOTAS_HEBRAICO } from '../components/MotivosEstudo';
 
@@ -19,6 +20,8 @@ const AZUL = '#60a5fa';
 const ROSA = '#fb7185';
 const CINZA = '#94a3b8';
 const VOLTAR = '/teologia/area/exegetica?trilha=hebraico';
+/** Link da videoaula no YouTube (watch?v=…, youtu.be/… ou só o ID). Vazio = “Em breve”. */
+const VIDEO_AULA = 'https://youtu.be/UKtVBakdw_Y';
 /** Uma cor de destaque para cada caso (01 a 05). */
 const CORES = ['#fbbf24', '#fb7185', '#34d399', '#60a5fa', '#c084fc'];
 
@@ -797,9 +800,11 @@ export default function HebraicoAula01Page() {
             <span key={t} style={{ fontFamily: 'var(--font-mono)', fontSize: 14, fontWeight: 700, padding: '5px 12px', borderRadius: 9, color: '#fff', background: `${OURO}16`, border: `1px solid ${OURO}40` }}>{t}</span>
           ))}
         </div>
+        <VideoAula url={VIDEO_AULA} cor={OURO} titulo="Aula 01 · Por que estudar hebraico? Todos leem o mesmo versículo, nem todos ouvem o mesmo" />
+
         <MotivosEstudo prefixo="mot-he" cor={OURO} trCor="#fcd34d" kicker="Antes dos exemplos"
           titulo="Por que estudar o hebraico bíblico, e não só as traduções?"
-          intro="Na introdução de Como entender e aplicar o Antigo Testamento, Jason DeRouchie mostra por que o cristão não pode deixar de lado o Antigo Testamento e quais são os benefícios de lê-lo nas línguas originais. Os cinco primeiros cartões trazem os motivos para estudar o AT; os quatro seguintes, os benefícios do hebraico; os últimos, um exemplo, um cuidado e uma herança. O fundamento de cada um está nas notas de rodapé, no final da página."
+          intro=""
           motivos={MOTIVOS_HEBRAICO} equilibrio={EQUILIBRIO_HEBRAICO} />
       </div>
 
