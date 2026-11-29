@@ -2,6 +2,7 @@ import type React from 'react';
 import { useNavigate } from 'react-router-dom';
 import Navbar from './Navbar';
 import Footer from './Footer';
+import TeologiaTrilhas, { contarAulas, type TrilhaArea } from './TeologiaTrilhas';
 
 /* Layout das páginas de área de /teologia — visual futurista: núcleo luminoso,
    grade com varredura, cartões numerados com cantos de HUD e leituras PT/EN. */
@@ -45,6 +46,8 @@ export interface AreaTeologia {
   cor: string;
   materias: MateriaArea[];
   plano?: PlanoCurso;
+  /** Quando presente, a área é organizada em trilhas com níveis (em vez da lista de matérias). */
+  trilhas?: TrilhaArea[];
 }
 
 const BG = '#060d1f';
@@ -295,6 +298,10 @@ export default function TeologiaAreaLayout({ area }: { area: AreaTeologia }) {
   const navigate = useNavigate();
   const c = area.cor;
   const nRefs = area.materias.filter(m => m.refs).length;
+  const nAulasTrilhas = area.trilhas?.reduce((s, t) => s + contarAulas(t), 0) ?? 0;
+  const chips = area.trilhas
+    ? [`${area.trilhas.length} trilhas`, `${nAulasTrilhas} aulas planejadas`, 'Perspectiva reformada']
+    : [`${area.materias.length} matérias`, ...(nRefs ? [`${nRefs * 2} leituras · PT + EN`] : []), 'Perspectiva reformada'];
 
   return (
     <div className="sem-justificar" style={{ minHeight: '100vh', background: BG, color: 'rgba(255,255,255,0.92)' }}>
@@ -336,7 +343,7 @@ export default function TeologiaAreaLayout({ area }: { area: AreaTeologia }) {
                 {area.descricao}
               </p>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, marginTop: 26 }}>
-                {[`${area.materias.length} matérias`, ...(nRefs ? [`${nRefs * 2} leituras · PT + EN`] : []), 'Perspectiva reformada'].map(t => (
+                {chips.map(t => (
                   <span key={t} style={{ fontFamily: 'var(--font-mono)', fontSize: 'clamp(15px,1.5vw,17px)', fontWeight: 700, padding: '7px 14px', borderRadius: 10, color: '#fff', background: `${c}14`, border: `1px solid ${c}40` }}>
                     {t}
                   </span>
@@ -350,6 +357,10 @@ export default function TeologiaAreaLayout({ area }: { area: AreaTeologia }) {
       <main style={{ maxWidth: 1200, margin: '0 auto', padding: 'clamp(40px,6vw,64px) clamp(16px,4vw,40px) 100px' }}>
         {area.plano && <PlanoDeCurso p={area.plano} c={c} />}
 
+        {area.trilhas ? (<>
+          <CabecalhoSecao c={c} titulo="Trilhas de estudo" total={area.trilhas.length} />
+          <TeologiaTrilhas trilhas={area.trilhas} />
+        </>) : (<>
         <CabecalhoSecao c={c} titulo="Matérias" total={area.materias.length} />
         <ol className="ta-trilha">
           {area.materias.map((m, i) => {
@@ -376,6 +387,7 @@ export default function TeologiaAreaLayout({ area }: { area: AreaTeologia }) {
             );
           })}
         </ol>
+        </>)}
 
         <div style={{ marginTop: 56, padding: 'clamp(24px,3.5vw,36px)', borderRadius: 20, background: `linear-gradient(135deg, ${c}12, rgba(6,12,30,0.9))`, border: `1px solid ${c}35`, display: 'flex', alignItems: 'center', gap: 20, flexWrap: 'wrap' }}>
           <div style={{ width: 56, height: 56, borderRadius: '50%', flexShrink: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 26, background: `${c}18`, border: `1px solid ${c}50`, boxShadow: `0 0 24px ${c}30` }}>⏳</div>

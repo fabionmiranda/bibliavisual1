@@ -1,6 +1,7 @@
 import { useParams, useNavigate } from 'react-router-dom';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
+import { TRILHAS_EXEGETICA } from '../data/teologiaExegetica';
 import TeologiaAreaLayout, { type AreaTeologia, type PlanoCurso } from '../components/TeologiaAreaLayout';
 
 const BG = '#060d1f';
@@ -223,6 +224,7 @@ const AREAS_INFO: Record<string, AreaInfo> = {
     descricao: 'Métodos e princípios de interpretação das Escrituras — hermenêutica, análise gramatical-histórica e línguas bíblicas.',
     icon: '🔍',
     cor: '#f472b6',
+    trilhas: TRILHAS_EXEGETICA,
     materias: [
       { nome: 'Hermenêutica Bíblica', desc: 'Princípios e métodos de interpretação da Escritura', icon: '🔑' },
       { nome: 'Grego Bíblico', desc: 'Introdução ao grego koinê do Novo Testamento', icon: '🇬🇷' },

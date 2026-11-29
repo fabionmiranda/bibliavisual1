@@ -62,6 +62,8 @@ import TeologiaAulasPage from './pages/TeologiaAulasPage';
 import TeologiaArtigosPage from './pages/TeologiaArtigosPage';
 import TeologiaPoliticaIntroPage from './pages/TeologiaPoliticaIntroPage';
 import TeologiaPoliticaAula01Page from './pages/TeologiaPoliticaAula01Page';
+import GregoAula01Page from './pages/GregoAula01Page';
+import HebraicoAula01Page from './pages/HebraicoAula01Page';
 import TeologiaAreaPage from './pages/TeologiaAreaPage';
 import DiscipuladoConfessionalCap1Page from './pages/DiscipuladoConfessionalCap1Page';
 import DiscipuladoConfessionalCap2Page from './pages/DiscipuladoConfessionalCap2Page';
@@ -224,6 +226,8 @@ export default function App() {
           <Route path="/teologia/area/:slug" element={<TeologiaAreaPage />} />
           <Route path="/teologia/politica/introducao" element={<TeologiaPoliticaIntroPage />} />
           <Route path="/teologia/politica/aula-01" element={<TeologiaPoliticaAula01Page />} />
+          <Route path="/teologia/exegetica/grego/aula-01" element={<GregoAula01Page />} />
+          <Route path="/teologia/exegetica/hebraico/aula-01" element={<HebraicoAula01Page />} />
           <Route path="/teologia/credos" element={<TeologiaCredosPage />} />
           <Route path="/discipulado/confessional" element={<EstudosConfessionaisPage />} />
           <Route path="/discipulado/confessional/batista" element={<DiscipuladoBatistaPage />} />
