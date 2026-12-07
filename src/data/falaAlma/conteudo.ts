@@ -1,4 +1,8 @@
 import type { ConteudoDia } from './index';
+import { SEMANA2_DEZ, SELAH_SEMANA2_DEZ } from './dezembro/semana2';
+import { SEMANA3_DEZ, SELAH_SEMANA3_DEZ } from './dezembro/semana3';
+import { SEMANA4_DEZ, SELAH_SEMANA4_DEZ } from './dezembro/semana4';
+import { SEMANA5_DEZ } from './dezembro/semana5';
 
 /* ─── Conteúdo dos dias do Conselheiro da Alma ────────────────────────────────────────
    Um objeto por data ("MM-DD"), no formato da seção 4.2 da especificação.
@@ -1367,6 +1371,11 @@ export const CONTEUDO_FALA_ALMA: ConteudoDia[] = [
     nota_cuidado: true,
     versiculo_ancora: null,
   },
+  /* Dezembro, semanas 2 a 5 (08 a 31/12): arquivos em ./dezembro */
+  ...SEMANA2_DEZ,
+  ...SEMANA3_DEZ,
+  ...SEMANA4_DEZ,
+  ...SEMANA5_DEZ,
 ];
 
 /* ─── Conteúdo próprio dos dias Selah (opcional) ─────────────────────────────
@@ -1398,4 +1407,7 @@ export const SELAH_FALA_ALMA: Record<string, NonNullable<ConteudoDia['selah']>> 
     ],
     salmo_cantar: 'Sl 143',
   },
+  ...SELAH_SEMANA2_DEZ,
+  ...SELAH_SEMANA3_DEZ,
+  ...SELAH_SEMANA4_DEZ,
 };

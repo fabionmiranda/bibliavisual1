@@ -29,6 +29,8 @@ import {
 } from './EstruturasJosue';
 import { EstruturaGenesis3Section } from './EstruturasGenesis';
 import { useLanguage } from '../contexts/LanguageContext';
+import { RESUMOS_PREGACAO } from '../data/resumosPregacao';
+import ResumoPregacaoBotoes, { ResumoPregacaoModal } from '../components/ResumoPregacaoBotoes';
 
 // ─── Design tokens ──────────────────────────────────────────────────
 const C = {
@@ -4126,6 +4128,18 @@ export default function PregacaoPage() {
     }, 150);
   }
 
+  // Chip "Resumo" do card: abre a janela rápida sem abrir a pregação
+  const [resumoRapido, setResumoRapido] = useState<{ dia: number; idx: number } | null>(null);
+
+  function abrirResumo(idx: number) {
+    setResumoRapido(null);
+    setSelectedPericopeIdx(idx);
+    setTimeout(() => {
+      const el = document.getElementById('resumo-pregacao');
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 200);
+  }
+
   const [bookDropOpen, setBookDropOpen] = useState(false);
 
   const GRUPOS_ABBR = [
@@ -4140,6 +4154,16 @@ export default function PregacaoPage() {
   return (
     <div style={{ minHeight: '100vh', background: C.bg, color: C.white }} onClick={() => setBookDropOpen(false)}>
       <Navbar lang={lang} />
+
+      {resumoRapido && RESUMOS_PREGACAO[resumoRapido.dia] && (
+        <ResumoPregacaoModal
+          resumo={RESUMOS_PREGACAO[resumoRapido.dia]}
+          nomeArquivo={`resumo-pregacao-${selectedBook.slug}-${String(resumoRapido.idx).padStart(2, '0')}`}
+          pt={pt}
+          onFechar={() => setResumoRapido(null)}
+          onAbrirPregacao={() => abrirResumo(resumoRapido.idx)}
+        />
+      )}
 
       <div style={{ maxWidth: 1100, margin: '0 auto', padding: 'clamp(80px,10vw,100px) clamp(16px,4vw,32px) 60px' }}>
 
@@ -4248,7 +4272,7 @@ export default function PregacaoPage() {
 
         {/* Vídeo de introdução — logo após o título */}
         <div className="w-full max-w-3xl mx-auto" style={{ margin: '8px auto 32px' }}>
-          <VideoIntro pt={pt} />
+          <VideoIntro pt={pt} videoId="ZyaX64J-D-c" inicio={0} />
         </div>
 
         {/* Divisor */}
@@ -4367,8 +4391,20 @@ export default function PregacaoPage() {
                                   {p.ref}
                                 </span>
                               )}
+                              {dia && RESUMOS_PREGACAO[dia.dia] && (
+                                <span
+                                  role="button"
+                                  tabIndex={0}
+                                  title={pt ? 'Ver o resumo rápido sem abrir a pregação' : 'See the quick summary without opening the sermon'}
+                                  onClick={e => { e.stopPropagation(); setResumoRapido({ dia: dia.dia, idx: p.idx }); }}
+                                  onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); setResumoRapido({ dia: dia.dia, idx: p.idx }); } }}
+                                  style={{ marginLeft: 'auto', padding: '2px 8px', borderRadius: 6, fontSize: 12, fontWeight: 900, color: 'rgba(37,211,102,1)', background: 'rgba(37,211,102,0.14)', border: '1px solid rgba(37,211,102,0.45)', whiteSpace: 'nowrap' }}
+                                >
+                                  📲 {pt ? 'Resumo' : 'Summary'}
+                                </span>
+                              )}
                               {active && (
-                                <div style={{ marginLeft: 'auto', width: 7, height: 7, borderRadius: '50%', background: accentFull, boxShadow: `0 0 10px ${accentFull}` }} />
+                                <div style={{ marginLeft: dia && RESUMOS_PREGACAO[dia.dia] ? 0 : 'auto', width: 7, height: 7, borderRadius: '50%', background: accentFull, boxShadow: `0 0 10px ${accentFull}` }} />
                               )}
                             </div>
 
@@ -4518,6 +4554,15 @@ export default function PregacaoPage() {
                       <div style={{ fontSize: 19, color: C.muted, marginTop: 6 }}>{selectedPericope.ref}</div>
                     )}
                   </div>
+
+                  {/* Resumo rápido (baixar / WhatsApp / copiar) */}
+                  {RESUMOS_PREGACAO[selectedDia.dia] && (
+                    <ResumoPregacaoBotoes
+                      resumo={RESUMOS_PREGACAO[selectedDia.dia]}
+                      nomeArquivo={`resumo-pregacao-${selectedBook.slug}-${String(selectedPericope.idx).padStart(2, '0')}`}
+                      pt={pt}
+                    />
+                  )}
 
                   {/* Tab content */}
                   <AnimatePresence mode="wait">
