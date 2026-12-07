@@ -1,4 +1,4 @@
-import { useState, type CSSProperties, type ReactNode } from 'react';
+import { createContext, useContext, useState, type CSSProperties, type ReactNode } from 'react';
 import { useNavigate } from 'react-router-dom';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
@@ -23,7 +23,7 @@ const VOLTAR = '/teologia/area/exegetica?trilha=hebraico';
 /** Link da videoaula no YouTube (watch?v=…, youtu.be/… ou só o ID). Vazio = “Em breve”. */
 const VIDEO_AULA = 'https://youtu.be/UKtVBakdw_Y';
 /** Uma cor de destaque para cada caso (01 a 05). */
-const CORES = ['#fbbf24', '#fb7185', '#34d399', '#60a5fa', '#c084fc'];
+export const CORES = ['#fbbf24', '#fb7185', '#34d399', '#60a5fa', '#c084fc'];
 
 const txt: CSSProperties = { margin: 0, fontSize: 'clamp(17px,1.9vw,19.5px)', lineHeight: 1.75, color: 'rgba(230,238,255,0.9)' };
 const mono = (c: string, size = 13.5): CSSProperties => ({ fontFamily: 'var(--font-mono)', fontSize: size, fontWeight: 700, letterSpacing: '0.14em', textTransform: 'uppercase', color: c });
@@ -50,9 +50,36 @@ const CAMADAS: { id: Camada; rot: string; desc: string; f: (s: string) => string
 const GN_1_1 = 'בְּרֵאשִׁ֖ית בָּרָ֣א אֱלֹהִ֑ים אֵ֥ת הַשָּׁמַ֖יִם וְאֵ֥ת הָאָֽרֶץ׃';
 
 /** Versículo da BHS com botões de camada (consoantes / vogais / acentos) e transliteração sob cada palavra. */
+/** true dentro do e-book (impressão): componentes interativos mostram tudo aberto, sem botões. */
+export const EbookCtx = createContext(false);
+
+function CamadasImpressas({ texto, destaques }: { texto: string; destaques: Record<string, string> }) {
+  return (
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+      {CAMADAS.map((cam, k) => (
+        <div key={cam.id} style={{ padding: '10px 14px', borderRadius: 14, background: 'rgba(0,0,0,0.35)', border: `1px solid ${OURO}${['30', '50', '80'][k]}` }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: 10, marginBottom: 4 }}>
+            <span style={mono(OURO, 11.5)}>{k + 1} · {cam.rot}</span>
+            <span style={{ ...mono(CINZA, 10.5) }}>leia nesta direção ←</span>
+          </div>
+          <div lang="he" dir="rtl" style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '4px 12px' }}>
+            {texto.split(' ').map((w, i) => {
+              const c = destaques[semAcentos(w).replace('׃', '')];
+              return <span key={i} style={{ fontFamily: 'var(--font-hebrew)', fontSize: 29, lineHeight: 1.5, color: c ?? '#fff' }}>{cam.f(w)}</span>;
+            })}
+          </div>
+          <p style={{ margin: '4px 0 0', fontSize: 13.5, lineHeight: 1.55, color: 'rgba(230,238,255,0.85)' }}>{cam.desc}</p>
+        </div>
+      ))}
+    </div>
+  );
+}
+
 function Camadas({ texto, destaques }: { texto: string; destaques: Record<string, string> }) {
   const [camada, setCamada] = useState<Camada>('vog');
+  const ebook = useContext(EbookCtx);
   const cam = CAMADAS.find(c => c.id === camada)!;
+  if (ebook) return <CamadasImpressas texto={texto} destaques={destaques} />;
   return (
     <div>
       <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: 12, marginBottom: 14 }}>
@@ -187,14 +214,14 @@ function Legenda() {
 }
 
 /* ─── Os cinco casos ─────────────────────────────────────────────────── */
-interface Nota { autor: string; cit: string; interp: string; aplic: string }
-interface Caso {
+export interface Nota { autor: string; cit: string; interp: string; aplic: string }
+export interface Caso {
   ref: string; tema: string; traducao: string; impressao: string;
   original: string; completo: string; destaques: string[];
   explic: string; simples: string; diferenca: string; notas: [Nota, Nota];
 }
 
-const CASOS: Caso[] = [
+export const CASOS: Caso[] = [
   {
     ref: 'Gênesis 1.1', tema: 'Verbo exclusivo',
     traducao: '“No princípio, criou Deus os céus e a terra.”',
@@ -447,8 +474,9 @@ const CIANO = '#22d3ee';
 const LARANJA = '#fb923c';
 
 function I1b() {
+  const ebook = useContext(EbookCtx);
   return (
-    <Quadro cor={OURO} titulo="Gênesis 1.1 em três camadas e sete palavras" simples="toque nos botões para ver como o versículo foi escrito (só consoantes), como os massoretas marcaram as vogais e como a BHS imprime o texto com acentos. Embaixo, cada uma das sete palavras aparece separada, com o significado e a função.">
+    <Quadro cor={OURO} titulo="Gênesis 1.1 em três camadas e sete palavras" simples={`${ebook ? 'as três faixas mostram' : 'toque nos botões para ver'} como o versículo foi escrito (só consoantes), como os massoretas marcaram as vogais e como a BHS imprime o texto com acentos. Embaixo, cada uma das sete palavras aparece separada, com o significado e a função.`}>
       <Camadas texto={GN_1_1} destaques={{ 'בָּרָא': OURO, 'אֱלֹהִים': OURO }} />
       <div style={{ height: 14 }} />
       <Interlinear palavras={PALAVRAS_GN11} />
@@ -521,7 +549,7 @@ function I2b() {
 function I2c() {
   return (
     <Quadro cor={VERDE} titulo="Sete vezes “bom”, e então “não é bom”" simples="em Gênesis 1, Deus olha o que fez e diz “bom” sete vezes; na última, “muito bom”. Em Gênesis 2.18, pela primeira vez, ele diz “não é bom”. O problema não é o pecado, que ainda não existe: é o homem estar sozinho.">
-      <div style={{ display: 'flex', alignItems: 'stretch', gap: 8, overflowX: 'auto', paddingBottom: 6 }}>
+      <div style={{ display: 'flex', alignItems: 'stretch', gap: 8, flexWrap: 'wrap', paddingBottom: 6 }}>
         {TOV.map((r, i) => (
           <div key={r} style={{ flex: '1 0 92px', textAlign: 'center', padding: '12px 6px', borderRadius: 14, background: `${VERDE}14`, border: `1px solid ${VERDE}55` }}>
             <div style={{ fontSize: 20, color: VERDE }}>✓</div>
@@ -651,7 +679,7 @@ function I5b() {
   );
 }
 
-const INFOS: (() => ReactNode)[][] = [
+export const INFOS: (() => ReactNode)[][] = [
   [I1, I1b, I1c],
   [I2a, I2, I2b, I2c],
   [I3, I3b],
@@ -733,7 +761,7 @@ function CasoView({ c, i, original }: { c: Caso; i: number; original: boolean })
   );
 }
 
-const REFERENCIAS = [
+export const REFERENCIAS = [
   'BÍBLIA. Português. Bíblia Sagrada: Almeida Revista e Atualizada. 2. ed. Barueri: Sociedade Bíblica do Brasil, 1993.',
   'CALVIN, John. Commentary on the book of Psalms. Translated by James Anderson. Edinburgh: Calvin Translation Society, 1845–1849. 5 v.',
   'CALVIN, John. Commentaries on the first book of Moses called Genesis. Translated by John King. Edinburgh: Calvin Translation Society, 1847. 2 v.',
@@ -745,7 +773,7 @@ const REFERENCIAS = [
   'WALTKE, Bruce K.; FREDRICKS, Cathi J. Genesis: a commentary. Grand Rapids: Zondervan, 2001.',
 ];
 
-const CSS = `
+export const CSS_HEBRAICO_A01 = `
   .ha-btn { all: unset; box-sizing: border-box; cursor: pointer; padding: 10px 18px; border-radius: 12px; font-weight: 800; font-size: 16px; transition: background .2s, color .2s; }
   .ha-btn:focus-visible, .ha-tab:focus-visible, .ha-chave:focus-visible { outline: 2px solid ${OURO}; outline-offset: 3px; }
   .ha-btn:disabled { opacity: .35; cursor: default; }
@@ -755,6 +783,12 @@ const CSS = `
   .ha-g4 { display: grid; grid-template-columns: repeat(auto-fill, minmax(108px, 1fr)); gap: 10px; }
   .ha-cmp { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.3fr); gap: 16px; }
   .ha-tabs { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; scrollbar-width: thin; }
+  .ha-tab, .ha-btn, .ha-chave { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+  @media (max-width: 640px) {
+    .ha-tabs { flex-wrap: wrap; overflow-x: visible; }
+    .ha-tab { min-height: 44px; display: inline-flex; align-items: center; }
+    .ha-btn { min-height: 44px; display: inline-flex; align-items: center; }
+  }
   .ha-tab { all: unset; box-sizing: border-box; cursor: pointer; flex-shrink: 0; padding: 8px 14px; border-radius: 999px; font-weight: 800; font-size: 15px; white-space: nowrap; }
   .ha-chave { all: unset; cursor: pointer; display: inline-flex; align-items: center; gap: 12px; padding: 8px 14px 8px 8px; border-radius: 999px; font-weight: 800; font-size: 15.5px; }
   .ha-orig { transition: filter .35s ease, opacity .35s ease; }
@@ -770,7 +804,7 @@ const CSS = `
 `;
 
 /* ─── Página ─────────────────────────────────────────────────────────── */
-const TEMAS = [
+export const TEMAS = [
   { ic: '✨', t: 'Verbo exclusivo de Deus' },
   { ic: '🧩', t: 'Prefixo, raiz e sufixo' },
   { ic: '🗣️', t: 'Um verbo que se ouve' },
@@ -789,7 +823,7 @@ export default function HebraicoAula01Page() {
 
   return (
     <div className="sem-justificar" style={{ minHeight: '100vh', background: BG, color: 'rgba(255,255,255,0.92)' }}>
-      <style>{CSS}</style>
+      <style>{CSS_HEBRAICO_A01}</style>
       <Navbar />
 
       {/* Abertura: por que estudar o original */}
@@ -800,7 +834,8 @@ export default function HebraicoAula01Page() {
             <span key={t} style={{ fontFamily: 'var(--font-mono)', fontSize: 14, fontWeight: 700, padding: '5px 12px', borderRadius: 9, color: '#fff', background: `${OURO}16`, border: `1px solid ${OURO}40` }}>{t}</span>
           ))}
         </div>
-        <VideoAula url={VIDEO_AULA} cor={OURO} titulo="Aula 01 · Por que estudar hebraico? Todos leem o mesmo versículo, nem todos ouvem o mesmo" />
+        <VideoAula url={VIDEO_AULA} cor={OURO} titulo="Aula 01 · Por que estudar hebraico? Todos leem o mesmo versículo, nem todos ouvem o mesmo"
+          ebook={{ href: '/ebooks/ebook-aula-01-hebraico.pdf', arquivo: 'ebook-aula-01-hebraico.pdf', capa: 'בָּרָא', info: 'PDF · 32 páginas · 8 MB · colorido' }} />
 
         <MotivosEstudo prefixo="mot-he" cor={OURO} trCor="#fcd34d" kicker="Antes dos exemplos"
           titulo="Por que estudar o hebraico bíblico, e não só as traduções?"

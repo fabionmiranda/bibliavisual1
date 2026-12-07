@@ -20,8 +20,8 @@ const VOLTAR = '/teologia/area/exegetica?trilha=grego';
 /** Link da videoaula no YouTube (watch?v=…, youtu.be/… ou só o ID). Vazio = “Em breve”. */
 const VIDEO_AULA = 'https://youtu.be/UKtVBakdw_Y';
 /** Uma cor de destaque para cada caso (01 a 05) e quantos infográficos cada um tem. */
-const INFOS_POR_CASO = [3, 3, 2, 3, 2];
-const CORES = ['#60a5fa', '#34d399', '#c084fc', '#22d3ee', '#fbbf24'];
+export const INFOS_POR_CASO = [3, 3, 2, 3, 2];
+export const CORES = ['#60a5fa', '#34d399', '#c084fc', '#22d3ee', '#fbbf24'];
 
 /* Texto em português com grego em linha (transliteração abaixo). */
 const T = ({ t }: { t: string }) => <TextoOriginal t={t} trCor="#93c5fd" />;
@@ -39,15 +39,15 @@ const txt: CSSProperties = { margin: 0, fontSize: 'clamp(17px,1.9vw,19.5px)', li
 const mono = (c: string): CSSProperties => ({ fontFamily: 'var(--font-mono)', fontSize: 13.5, fontWeight: 700, letterSpacing: '0.14em', textTransform: 'uppercase', color: c });
 
 /* ─── Conteúdo ───────────────────────────────────────────────────────── */
-interface Nota { autor: string; cit: string; interp: string; aplic: string }
-interface Caso {
+export interface Nota { autor: string; cit: string; interp: string; aplic: string }
+export interface Caso {
   ref: string; he?: boolean;
   traducao: string; impressao: string;
   original: string; translit: string; explic: string;
   diferenca: string; simples: string; notas: [Nota, Nota];
 }
 
-const CASOS: Caso[] = [
+export const CASOS: Caso[] = [
   {
     ref: 'João 1.1',
     traducao: '“No princípio era o Verbo, e o Verbo estava com Deus, e o Verbo era Deus.”',
@@ -117,7 +117,7 @@ const CASOS: Caso[] = [
 
 
 /* Texto completo (NA28 / BHS) e palavras-chave destacadas em cada caso. */
-const TEXTO: Record<string, { completo: string; destaques: string[] }> = {
+export const TEXTO: Record<string, { completo: string; destaques: string[] }> = {
   'João 1.1': { completo: 'Ἐν ἀρχῇ ἦν ὁ λόγος, καὶ ὁ λόγος ἦν πρὸς τὸν θεόν, καὶ θεὸς ἦν ὁ λόγος.', destaques: ['θεὸς', 'ὁ', 'λόγος', 'λόγος,', 'λόγος.'] },
   'Mateus 28.19': { completo: 'πορευθέντες οὖν μαθητεύσατε πάντα τὰ ἔθνη, βαπτίζοντες αὐτοὺς εἰς τὸ ὄνομα τοῦ πατρὸς καὶ τοῦ υἱοῦ καὶ τοῦ ἁγίου πνεύματος,', destaques: ['μαθητεύσατε', 'πορευθέντες', 'βαπτίζοντες'] },
   'João 21.15–17': { completo: 'Σίμων Ἰωάννου, ἀγαπᾷς με πλέον τούτων; λέγει αὐτῷ· Ναί, κύριε, σὺ οἶδας ὅτι φιλῶ σε. (v. 15)', destaques: ['ἀγαπᾷς', 'φιλῶ'] },
@@ -125,7 +125,7 @@ const TEXTO: Record<string, { completo: string; destaques: string[] }> = {
   'João 3.16': { completo: 'Οὕτως γὰρ ἠγάπησεν ὁ θεὸς τὸν κόσμον ὥστε τὸν υἱὸν τὸν μονογενῆ ἔδωκεν,', destaques: ['Οὕτως', 'ὥστε'] },
 };
 
-const REFERENCIAS = [
+export const REFERENCIAS = [
   'BAUER, Walter; DANKER, Frederick William; ARNDT, William F.; GINGRICH, F. Wilbur. A Greek-English lexicon of the New Testament and other early Christian literature. 3. ed. Chicago: University of Chicago Press, 2000.',
   'BÍBLIA. Português. Bíblia Sagrada: Almeida Revista e Atualizada. 2. ed. Barueri: Sociedade Bíblica do Brasil, 1993.',
   'CALVIN, John. Commentary on the Gospel according to John. Translated by William Pringle. Edinburgh: Calvin Translation Society, 1847. 2 v.',
@@ -144,6 +144,12 @@ const CSS = `
   .ga-duo { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.35fr); gap: 16px; }
   .ga-cmp { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.25fr); gap: 16px; }
   .ga-tabs { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; scrollbar-width: thin; }
+  .ga-tab, .ga-btn, .ga-chave { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+  @media (max-width: 640px) {
+    .ga-tabs { flex-wrap: wrap; overflow-x: visible; }
+    .ga-tab { min-height: 44px; display: inline-flex; align-items: center; }
+    .ga-btn { min-height: 44px; display: inline-flex; align-items: center; }
+  }
   .ga-tab { all: unset; box-sizing: border-box; cursor: pointer; flex-shrink: 0; padding: 8px 14px; border-radius: 999px; font-weight: 800; font-size: 15px; white-space: nowrap; transition: background .2s, color .2s, border-color .2s; }
   .ga-tab:focus-visible, .ga-btn:focus-visible, .ga-chave:focus-visible { outline: 2px solid ${AZUL}; outline-offset: 3px; }
   .ga-btn { all: unset; box-sizing: border-box; cursor: pointer; padding: 10px 18px; border-radius: 12px; font-weight: 800; font-size: 16px; }
@@ -290,7 +296,8 @@ export default function GregoAula01Page() {
             <span key={t} style={{ fontFamily: 'var(--font-mono)', fontSize: 14, fontWeight: 700, padding: '5px 12px', borderRadius: 9, color: '#fff', background: `${AZUL}16`, border: `1px solid ${AZUL}40` }}>{t}</span>
           ))}
         </div>
-        <VideoAula url={VIDEO_AULA} cor={AZUL} titulo="Aula 01 · Por que estudar grego? Todos leem o mesmo versículo, nem todos enxergam o mesmo" />
+        <VideoAula url={VIDEO_AULA} cor={AZUL} titulo="Aula 01 · Por que estudar grego? Todos leem o mesmo versículo, nem todos enxergam o mesmo"
+          ebook={{ href: '/ebooks/ebook-aula-01-grego.pdf', arquivo: 'ebook-aula-01-grego.pdf', capa: 'λόγος', info: 'PDF · 32 páginas · 8 MB · colorido' }} />
 
         <MotivosEstudo prefixo="mot-gr" cor={AZUL} trCor="#93c5fd" kicker="Antes dos exemplos"
           titulo="Por que estudar o grego bíblico, e não só as traduções?"

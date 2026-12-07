@@ -4,6 +4,7 @@ import Footer from '../components/Footer';
 import { TRILHAS_EXEGETICA } from '../data/teologiaExegetica';
 import TeologiaAreaLayout, { type AreaTeologia, type PlanoCurso } from '../components/TeologiaAreaLayout';
 
+import { PROFESSOR } from '../data/professor';
 const BG = '#060d1f';
 
 type AreaInfo = AreaTeologia;
@@ -88,27 +89,7 @@ const PLANO_POLITICA: PlanoCurso = {
       'Texto de caráter informativo; não substitui orientação jurídica.',
     ],
   },
-  professor: {
-    nome: 'Prof. Dr. Fabio Neves de Miranda',
-    titulo: 'Doutor em Teologia Reformada · Teologia e Tecnologias',
-    foto: '/fotos/foto1.jpg',
-    resumo: 'Professor universitário há mais de 30 anos nas áreas de Teologia e Tecnologias. Idealizador da Bíblia Visual Expositiva, une exegese, teologia reformada e recursos visuais para tornar o estudo das Escrituras acessível a pastores, líderes, professores e famílias.',
-    formacao: [
-      { periodo: '2026–2028', grau: 'PhD (em curso)', area: 'Teologia Contemporânea' },
-      { periodo: '2022–2026', grau: 'Doutorado', area: 'Teologia Reformada' },
-      { periodo: '2012–2014', grau: 'Mestrado', area: 'Educação e Tecnologias' },
-      { periodo: '2001–2006', grau: 'Bacharelado', area: 'Teologia Reformada' },
-    ],
-    atuacao: [
-      'Docência universitária em Teologia e Tecnologias.',
-      'Autor e coordenador da plataforma Bíblia Visual Expositiva.',
-      'Discipulado confessional, pregação expositiva e educação cristã.',
-    ],
-    publicacoes: [
-      'MIRANDA, Fabio Neves de. A racionalidade da interpretação bíblica em Kevin J. Vanhoozer: linguagem, cânon e conhecimento de Deus. Artefactum, v. 25, n. 8, 2026.',
-    ],
-    contato: 'contato@fabionmiranda.com',
-  },
+  professor: PROFESSOR,
 };
 
 /* ─── Plano de curso: Teologia Confessional ─────────────────────────────── */

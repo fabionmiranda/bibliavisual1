@@ -21,7 +21,7 @@ export const CSS_GRAFICOS = `
   .gg-mt { display: grid; grid-template-columns: 1fr auto 1fr; gap: 12px; align-items: center; }
   .gg-seta-h { display: inline-flex; align-items: center; justify-content: center; font-size: 22px; }
   .gg-map { all: unset; box-sizing: border-box; cursor: pointer; display: flex; flex-direction: column; gap: 6px; padding: 14px; border-radius: 16px; transition: transform .2s, border-color .2s; }
-  .gg-map:hover { transform: translateY(-3px); }
+  @media (hover: hover) and (pointer: fine) { .gg-map:hover { transform: translateY(-3px); } }
   .gg-map:focus-visible { outline: 2px solid ${AZUL}; outline-offset: 3px; }
   .gg-funil { clip-path: polygon(0 0, 100% 0, 62% 100%, 38% 100%); }
   @media (max-width: 680px) { .gg-mt { grid-template-columns: 1fr; } .gg-mt .gg-seta-h { transform: rotate(90deg); } }

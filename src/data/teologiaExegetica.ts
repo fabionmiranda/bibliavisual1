@@ -82,7 +82,7 @@ export const TRILHAS_EXEGETICA: TrilhaArea[] = [
         desc: 'Escrita, vogais e o sistema nominal.',
         aulas: [
           { nome: 'Por que estudar hebraico?', amostra: 'עֵזֶר כְּנֶגְדּוֹ', desc: 'Gênesis 2.18 na BHS: raiz, prefixo, sufixo e a palavra que a tradução escondeu', link: '/teologia/exegetica/hebraico/aula-01' },
-          { nome: 'Alfabeto e escrita', amostra: 'א ב ג ד', desc: 'As 22 consoantes, letras finais e a direção da escrita' },
+          { nome: 'Alfabeto e escrita', amostra: 'א ב ג ד', desc: 'As 22 consoantes, letras finais e a direção da escrita', link: '/teologia/exegetica/hebraico/aula-02' },
           { nome: 'Vogais massoréticas', amostra: 'בָּ בֵּ בִּ בֹּ בֻּ', desc: 'Sinais vocálicos, vogais longas e breves' },
           { nome: 'Dagesh, sheva e sílabas', amostra: 'בְּ', desc: 'Dagesh forte e lene, sheva vocálico e silábico' },
           { nome: 'Artigo e conjunção', amostra: 'הַמֶּלֶךְ · וְ', desc: 'O artigo definido e o vav conjuntivo' },

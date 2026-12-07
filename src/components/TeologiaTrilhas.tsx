@@ -46,14 +46,16 @@ const contarDisponiveis = (t: TrilhaArea) => t.niveis.reduce((s, n) => s + n.aul
 const CSS = `
   .tt-sel { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin-bottom: clamp(28px,4vw,40px); }
   .tt-chip { all: unset; box-sizing: border-box; cursor: pointer; position: relative; padding: 16px 16px 14px; border-radius: 16px; transition: transform .2s ease, border-color .2s ease, background .2s ease; display: flex; flex-direction: column; gap: 8px; }
-  .tt-chip:hover { transform: translateY(-3px); }
+  @media (hover: hover) and (pointer: fine) { .tt-chip:hover { transform: translateY(-3px); } }
   .tt-chip:focus-visible, .tt-aula:focus-visible { outline: 2px solid var(--tt-c); outline-offset: 3px; }
   .tt-grade { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 14px; }
   .tt-aula { position: relative; box-sizing: border-box; padding: 16px 16px 14px; border-radius: 16px; display: flex; flex-direction: column; gap: 8px; min-height: 100%; transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease; }
   .tt-aula.tt-on { cursor: pointer; }
-  .tt-aula.tt-on:hover { transform: translateY(-3px); box-shadow: 0 14px 36px rgba(0,0,0,.4), 0 0 0 1px var(--tt-c); }
+  @media (hover: hover) and (pointer: fine) { .tt-aula.tt-on:hover { transform: translateY(-3px); box-shadow: 0 14px 36px rgba(0,0,0,.4), 0 0 0 1px var(--tt-c); } }
   .tt-marca { position: absolute; inset: auto -10px -26px auto; font-size: clamp(54px,9vw,104px); line-height: 1; opacity: .07; white-space: nowrap; pointer-events: none; user-select: none; }
-  @media (max-width: 560px) { .tt-sel { grid-template-columns: 1fr 1fr; } .tt-grade { grid-template-columns: 1fr; } }
+  .tt-chip, .tt-aula { min-width: 0; overflow-wrap: anywhere; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+  @media (max-width: 560px) { .tt-sel { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; } .tt-chip { padding: 12px; } .tt-grade { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 340px) { .tt-sel { grid-template-columns: minmax(0, 1fr); } }
 `;
 
 function Seletor({ trilhas, atual, onEscolher }: { trilhas: TrilhaArea[]; atual: string; onEscolher: (id: string) => void }) {
