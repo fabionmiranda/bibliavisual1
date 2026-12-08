@@ -79,7 +79,7 @@ function ConteudoResumo({ resumo, pt, comTema = true }: { resumo: ResumoPregacao
   }, [resumo]);
 
   return (
-    <div style={{ display: 'grid', gap: 10, fontSize: 16, lineHeight: 1.6, color: 'rgba(255,255,255,0.88)' }}>
+    <div style={{ display: 'grid', gap: 10, fontSize: 'clamp(15px,1.8vw,16px)', lineHeight: 1.6, color: 'rgba(255,255,255,0.88)', overflowWrap: 'break-word', minWidth: 0 }}>
       {comTema && <div style={{ fontSize: 20, fontWeight: 900, color: '#fff' }}>🔥 {resumo.tema}</div>}
       <div><b style={{ color: OURO }}>📖 Texto:</b> {resumo.texto}</div>
       <div><b style={{ color: OURO }}>🎬 Introdução:</b> {resumo.exordio}</div>
@@ -120,9 +120,9 @@ export default function ResumoPregacaoBotoes({ resumo, nomeArquivo, pt }: Props)
   const [aberto, setAberto] = useState(false);
 
   return (
-    <div id="resumo-pregacao" style={{ marginBottom: 24, borderRadius: 16, border: '1px solid rgba(37,211,102,0.30)', background: 'linear-gradient(145deg, rgba(37,211,102,0.08) 0%, rgba(5,7,26,0.95) 100%)', padding: '16px 18px', scrollMarginTop: 80 }}>
+    <div id="resumo-pregacao" style={{ marginBottom: 24, borderRadius: 16, border: '1px solid rgba(37,211,102,0.30)', background: 'linear-gradient(145deg, rgba(37,211,102,0.08) 0%, rgba(5,7,26,0.95) 100%)', padding: 'clamp(12px,3.5vw,16px) clamp(12px,3.5vw,18px)', scrollMarginTop: 80 }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: 12, flexWrap: 'wrap' }}>
-        <div style={{ flex: 1, minWidth: 220 }}>
+        <div style={{ flex: '1 1 220px', minWidth: 0 }}>
           <div style={{ fontSize: 13, fontWeight: 900, letterSpacing: '0.18em', textTransform: 'uppercase', color: VERDE }}>
             📲 {pt ? 'Resumo rápido da pregação' : 'Quick sermon summary'}
           </div>
@@ -211,7 +211,7 @@ export function ResumoPregacaoModal({ resumo, nomeArquivo, pt, onFechar, onAbrir
         </div>
 
         {/* Rodapé fixo com as ações */}
-        <div style={{ padding: estreito ? '12px 16px 16px' : '14px 20px', borderTop: '1px solid rgba(255,255,255,0.08)', background: 'rgba(5,7,26,0.95)', display: 'grid', gap: 8 }}>
+        <div style={{ padding: estreito ? '12px 16px calc(16px + env(safe-area-inset-bottom))' : '14px 20px', borderTop: '1px solid rgba(255,255,255,0.08)', background: 'rgba(5,7,26,0.95)', display: 'grid', gap: 8 }}>
           <BarraAcoes resumo={resumo} nomeArquivo={nomeArquivo} pt={pt} grade />
           {onAbrirPregacao && (
             <button onClick={onAbrirPregacao} style={{ ...botao('rgba(255,255,255,0.80)', 'rgba(255,255,255,0.05)'), width: '100%' }}>

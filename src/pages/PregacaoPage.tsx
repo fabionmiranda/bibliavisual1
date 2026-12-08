@@ -27,7 +27,7 @@ import {
   EstruturaJosue262Section, EstruturaJosue263Section,
   EstruturaJosue264Section, EstruturaJosue265Section,
 } from './EstruturasJosue';
-import { EstruturaGenesis3Section } from './EstruturasGenesis';
+import { EstruturaGenesis3Section, EstruturaGenesis4Section, EstruturaGenesis5Section, EstruturaGenesis6Section, EstruturaGenesis7Section } from './EstruturasGenesis';
 import { useLanguage } from '../contexts/LanguageContext';
 import { RESUMOS_PREGACAO } from '../data/resumosPregacao';
 import ResumoPregacaoBotoes, { ResumoPregacaoModal } from '../components/ResumoPregacaoBotoes';
@@ -375,7 +375,7 @@ function EstruturaHomileticaSection2({ pt }: { pt: boolean }) {
       {/* Seção 8 — Eixo Cristológico */}
       <SectionCard num="VIII" icon="✝️" title={pt ? 'Eixo Cristológico' : 'Christological Axis'}>
         <p>O jardim do Éden com sua árvore proibida no centro aponta para outro jardim — Getsêmani — onde o segundo Adão disse <em>"não a minha vontade, mas a tua"</em> (Lc 22:42). O que o primeiro Adão falhou em obedecer, Cristo cumpriu perfeitamente:</p>
-        <div style={{ marginTop: 12, display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 10 }}>
+        <div style={{ marginTop: 12, display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(220px,100%),1fr))', gap: 10 }}>
           {[
             { at: 'Homem formado do pó (Gn 2:7)', nt: 'Cristo, segundo Adão, vivificador (1Co 15:45–47)', cor: 'rgba(80,200,255,0.15)' },
             { at: 'Árvore proibida no centro (Gn 2:9)', nt: 'Madeira da cruz — maldição revertida (Gl 3:13)', cor: 'rgba(180,120,255,0.15)' },
@@ -661,7 +661,7 @@ function EstruturaHomileticaSection({ pt }: { pt: boolean }) {
       {/* Seção 8 — Eixo Cristológico */}
       <SectionCard num="VIII" icon="✝️" title={pt ? 'Eixo Cristológico' : 'Christological Axis'}>
         <p>A criação não é um fim em si mesma — é o <em>anfiteatro da redenção</em> (Calvino). O Logos que "estava no princípio com Deus" (Jo 1:1–3) é o mesmo que sustenta o cosmos criado (Cl 1:16–17). O Gênesis 1 aponta para o Novo Gênesis em Cristo:</p>
-        <div style={{ marginTop: 12, display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 10 }}>
+        <div style={{ marginTop: 12, display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(220px,100%),1fr))', gap: 10 }}>
           {[
             { at: 'Trevas → Luz (Gn 1:3)', nt: 'Cristo, a Luz do mundo (Jo 8:12)', cor: 'rgba(80,200,255,0.15)' },
             { at: 'Imagem de Deus (Gn 1:26)', nt: 'Cristo, imagem perfeita (Cl 1:15)', cor: 'rgba(180,120,255,0.15)' },
@@ -928,7 +928,7 @@ function EstruturaHomileticaJosueSection({ pt }: { pt: boolean }) {
       {/* Seção VIII — Eixo Cristológico */}
       <SectionCard num="VIII" icon="✝️" title={pt ? 'Eixo Cristológico' : 'Christological Axis'}>
         <p>Josué é o tipo mais explícito de Cristo no livro que leva seu nome. O nome "Josué" (יֵשׁוּעַ / Ieshua em hebraico) é o mesmo nome traduzido "Jesus" no NT — e a convergência não é acidental:</p>
-        <div style={{ marginTop: 12, display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 10 }}>
+        <div style={{ marginTop: 12, display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(220px,100%),1fr))', gap: 10 }}>
           {[
             { at: '"Josué" (Ieshua em hebraico — Js 1:1)', nt: 'Jesus — mesmo nome, maior conquista (Mt 1:21)', cor: 'rgba(255,180,50,0.15)' },
             { at: '"Sê forte e corajoso" (Js 1:6,7,9)', nt: '"Sede firmes" (1Co 16:13; Ef 6:10)', cor: 'rgba(80,200,255,0.15)' },
@@ -1508,7 +1508,7 @@ function EstruturaHomileticaJosue6Section({ pt }: { pt: boolean }) {
               : 'YHWH is the sole Lord of holy war: He decrees before acting, instructs through His Word, leads by His presence (ark), and demands silent liturgical obedience — revealing that every victory is born from the sovereign decree and never from human military cleverness.'}
           </p>
         </div>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(180px,1fr))', gap: 10 }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(180px,100%),1fr))', gap: 10 }}>
           {[
             { titulo: pt ? 'Soberania Divina' : 'Divine Sovereignty', desc: pt ? 'CFW III — decreto eterno precede o temporal' : 'WCF III — eternal decree precedes the temporal', cor: 'rgba(100,220,160,0.15)' },
             { titulo: pt ? 'Fé e Obediência' : 'Faith and Obedience', desc: pt ? 'Hb 11:30 — a marcha foi catalogada como fé' : 'Heb 11:30 — the march was cataloged as faith', cor: 'rgba(255,200,80,0.15)' },
@@ -1947,7 +1947,7 @@ function EstruturaHomileticaJosue5v13Section({ pt }: { pt: boolean }) {
               : 'YHWH is the Sovereign Commander who takes no side with any human army: He transcends every national, political, or religious cause, and demands that His leaders respond to the encounter with the Holy One through a posture of worship and holiness — not strategy and alliance.'}
           </p>
         </div>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(180px,1fr))', gap: 10 }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(180px,100%),1fr))', gap: 10 }}>
           {[
             { titulo: pt ? 'Soberania Divina' : 'Divine Sovereignty', desc: pt ? 'CFW II — Deus acima de toda causa humana' : 'WCF II — God above every human cause', cor: 'rgba(255,140,80,0.15)' },
             { titulo: pt ? 'Transcendência' : 'Transcendence', desc: pt ? '"Não" — Deus recusa ser enquadrado em sistemas humanos' : '"No" — God refuses to be framed in human systems', cor: 'rgba(255,200,80,0.15)' },
@@ -2212,7 +2212,7 @@ function InfograficoJosue5v13Section({ pt }: { pt: boolean }) {
       </div>
 
       {/* ── PERGUNTA + PROPOSIÇÃO ── */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(260px,1fr))', gap: 14, marginBottom: 28 }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(260px,100%),1fr))', gap: 14, marginBottom: 28 }}>
         <div style={{ borderRadius: 14, background: 'rgba(255,100,130,0.06)', border: '1px solid rgba(255,100,130,0.22)', padding: '18px 20px' }}>
           <div style={{ fontSize: 'clamp(15px,1.6vw,16px)', fontWeight: 900, letterSpacing: '0.22em', textTransform: 'uppercase', color: 'rgba(255,140,140,0.85)', marginBottom: 6 }}>❓ {pt ? 'Pergunta Central' : 'Central Question'}</div>
           <DescBlock text={DESC_PERGUNTA} refs={['j5-r6', 'j5-r5']} />
@@ -2258,7 +2258,7 @@ function InfograficoJosue5v13Section({ pt }: { pt: boolean }) {
           📋 {pt ? 'Movimentos do Sermão' : 'Sermon Movements'}
         </div>
         <DescBlock text={DESC_MOVIMENTOS} refs={['j5-r6', 'j5-r9']} />
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(280px,1fr))', gap: 14, marginTop: 14 }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(280px,100%),1fr))', gap: 14, marginTop: 14 }}>
           {MOVES.map(m => (
             <div key={m.num} style={{ borderRadius: 16, background: m.corL, border: `1.5px solid ${m.corB}`, padding: '18px 20px' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 8 }}>
@@ -2285,7 +2285,7 @@ function InfograficoJosue5v13Section({ pt }: { pt: boolean }) {
           ✝️ {pt ? 'Eixo Redentor · Josué 5 → Cristo' : 'Redemptive Axis · Joshua 5 → Christ'}
         </div>
         <DescBlock text={DESC_CRISTOLOGICO} refs={['j5-r5', 'j5-r8', 'j5-r10']} />
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(240px,1fr))', gap: 14, marginTop: 14 }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(240px,100%),1fr))', gap: 14, marginTop: 14 }}>
           {CHRISTOLOGICAL.map(c => (
             <div key={c.title} style={{ borderRadius: 12, background: 'rgba(255,140,80,0.07)', border: '1px solid rgba(255,140,80,0.22)', padding: '14px 16px' }}>
               <div style={{ fontSize: 'clamp(23px,3.0vw,28px)', marginBottom: 6 }}>{c.icon}</div>
@@ -2302,7 +2302,7 @@ function InfograficoJosue5v13Section({ pt }: { pt: boolean }) {
           🎯 {pt ? 'Aplicações por Audiência' : 'Applications by Audience'}
         </div>
         <DescBlock text={DESC_APPS} refs={['j5-r5', 'j5-r4']} />
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(220px,1fr))', gap: 12, marginTop: 14 }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(220px,100%),1fr))', gap: 12, marginTop: 14 }}>
           {APPS.map(a => (
             <div key={a.audience} style={{ borderRadius: 12, background: 'rgba(255,180,50,0.07)', border: '1px solid rgba(255,180,50,0.20)', padding: '14px 16px' }}>
               <div style={{ fontSize: 'clamp(17px,2.0vw,19px)', fontWeight: 800, color: 'rgba(255,200,80,0.95)', marginBottom: 8 }}>{a.icon} {a.audience}</div>
@@ -2989,7 +2989,7 @@ function InfograficoJosueSection({ pt }: { pt: boolean }) {
       </div>
 
       {/* ── PERGUNTA + PROPOSIÇÃO ── */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(260px,1fr))', gap: 14, marginBottom: 28 }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(260px,100%),1fr))', gap: 14, marginBottom: 28 }}>
         <div style={{ borderRadius: 14, background: 'rgba(255,100,100,0.06)', border: '1px solid rgba(255,100,100,0.22)', padding: '18px 20px' }}>
           <div style={{ fontSize: 'clamp(15px,1.6vw,16px)', fontWeight: 900, letterSpacing: '0.22em', textTransform: 'uppercase', color: 'rgba(255,140,140,0.85)', marginBottom: 6 }}>❓ {pt ? 'Pergunta Central' : 'Central Question'}</div>
           <DescBlock text={DESC_PERGUNTA} refs={['fn-r1','fn-r2','fn-r4']} />
@@ -3035,7 +3035,7 @@ function InfograficoJosueSection({ pt }: { pt: boolean }) {
           📋 {pt ? 'Movimentos do Sermão' : 'Sermon Movements'}
         </div>
         <DescBlock text={DESC_MOVIMENTOS} refs={['fn-r1','fn-r8','fn-r4']} />
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(280px,1fr))', gap: 14, marginTop: 14 }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(280px,100%),1fr))', gap: 14, marginTop: 14 }}>
           {MOVES.map(m => (
             <div key={m.num} style={{ borderRadius: 16, background: m.corL, border: `1.5px solid ${m.corB}`, padding: '18px 20px' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 8 }}>
@@ -3063,7 +3063,7 @@ function InfograficoJosueSection({ pt }: { pt: boolean }) {
           ✝️ {pt ? 'Eixo Redentor · Josué → Cristo' : 'Redemptive Axis · Joshua → Christ'}
         </div>
         <DescBlock text={DESC_CRISTOLOGICO} refs={['fn-r2','fn-r6','fn-r7']} />
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(240px,1fr))', gap: 14, marginTop: 14 }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(240px,100%),1fr))', gap: 14, marginTop: 14 }}>
           {CHRISTOLOGICAL.map(c => (
             <div key={c.title} style={{ borderRadius: 12, background: 'rgba(255,180,50,0.07)', border: '1px solid rgba(255,180,50,0.22)', padding: '14px 16px' }}>
               <div style={{ fontSize: 'clamp(23px,3.0vw,28px)', marginBottom: 6 }}>{c.icon}</div>
@@ -3080,7 +3080,7 @@ function InfograficoJosueSection({ pt }: { pt: boolean }) {
           🎯 {pt ? 'Aplicações por Audiência' : 'Applications by Audience'}
         </div>
         <DescBlock text={DESC_APPS} refs={['fn-r9','fn-r2','fn-r4']} />
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(220px,1fr))', gap: 12, marginTop: 14 }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(220px,100%),1fr))', gap: 12, marginTop: 14 }}>
           {APPS.map(a => (
             <div key={a.audience} style={{ borderRadius: 12, background: 'rgba(52,211,153,0.07)', border: '1px solid rgba(52,211,153,0.20)', padding: '14px 16px' }}>
               <div style={{ fontSize: 'clamp(17px,2.0vw,19px)', fontWeight: 800, color: 'rgba(52,211,153,0.95)', marginBottom: 8 }}>{a.icon} {a.audience}</div>
@@ -3295,7 +3295,7 @@ function InfograficoJosue6Section({ pt }: { pt: boolean }) {
       </div>
 
       {/* ── PERGUNTA + PROPOSIÇÃO ── */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(260px,1fr))', gap: 14, marginBottom: 28 }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(260px,100%),1fr))', gap: 14, marginBottom: 28 }}>
         <div style={{ borderRadius: 14, background: 'rgba(255,100,120,0.06)', border: '1px solid rgba(255,100,120,0.22)', padding: '18px 20px' }}>
           <div style={{ fontSize: 'clamp(15px,1.6vw,16px)', fontWeight: 900, letterSpacing: '0.22em', textTransform: 'uppercase', color: 'rgba(255,140,140,0.85)', marginBottom: 6 }}>❓ {pt ? 'Pergunta Central' : 'Central Question'}</div>
           <DescBlock text={DESC_PERGUNTA} refs={['j6-r2', 'j6-r3']} />
@@ -3341,7 +3341,7 @@ function InfograficoJosue6Section({ pt }: { pt: boolean }) {
           📋 {pt ? 'Movimentos do Sermão' : 'Sermon Movements'}
         </div>
         <DescBlock text={DESC_MOVIMENTOS} refs={['j6-r2', 'j6-r8']} />
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(280px,1fr))', gap: 14, marginTop: 14 }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(280px,100%),1fr))', gap: 14, marginTop: 14 }}>
           {MOVES.map(m => (
             <div key={m.num} style={{ borderRadius: 16, background: m.corL, border: `1.5px solid ${m.corB}`, padding: '18px 20px' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 8 }}>
@@ -3368,7 +3368,7 @@ function InfograficoJosue6Section({ pt }: { pt: boolean }) {
           ✝️ {pt ? 'Eixo Redentor · Josué 6 → Cristo' : 'Redemptive Axis · Joshua 6 → Christ'}
         </div>
         <DescBlock text={DESC_CRISTOLOGICO} refs={['j6-r3', 'j6-r6', 'j6-r7']} />
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(240px,1fr))', gap: 14, marginTop: 14 }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(240px,100%),1fr))', gap: 14, marginTop: 14 }}>
           {CHRISTOLOGICAL.map(c => (
             <div key={c.title} style={{ borderRadius: 12, background: 'rgba(100,220,160,0.07)', border: '1px solid rgba(100,220,160,0.22)', padding: '14px 16px' }}>
               <div style={{ fontSize: 'clamp(23px,3.0vw,28px)', marginBottom: 6 }}>{c.icon}</div>
@@ -3385,7 +3385,7 @@ function InfograficoJosue6Section({ pt }: { pt: boolean }) {
           🎯 {pt ? 'Aplicações por Audiência' : 'Applications by Audience'}
         </div>
         <DescBlock text={DESC_APPS} refs={['j6-r3', 'j6-r10']} />
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(220px,1fr))', gap: 12, marginTop: 14 }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(220px,100%),1fr))', gap: 12, marginTop: 14 }}>
           {APPS.map(a => (
             <div key={a.audience} style={{ borderRadius: 12, background: 'rgba(255,180,50,0.07)', border: '1px solid rgba(255,180,50,0.20)', padding: '14px 16px' }}>
               <div style={{ fontSize: 'clamp(17px,2.0vw,19px)', fontWeight: 800, color: 'rgba(255,200,80,0.95)', marginBottom: 8 }}>{a.icon} {a.audience}</div>
@@ -3498,7 +3498,7 @@ function InfograficoSection({ pt }: { pt: boolean }) {
       </div>
 
       {/* ── PERGUNTA + PROPOSIÇÃO ── */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(260px,1fr))', gap: 14, marginBottom: 28 }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(260px,100%),1fr))', gap: 14, marginBottom: 28 }}>
         <div style={{ borderRadius: 14, background: 'rgba(255,100,100,0.06)', border: '1px solid rgba(255,100,100,0.22)', padding: '18px 20px' }}>
           <div style={{ fontSize: 'clamp(15px,1.6vw,16px)', fontWeight: 900, letterSpacing: '0.22em', textTransform: 'uppercase', color: 'rgba(255,140,140,0.85)', marginBottom: 8 }}>❓ {pt ? 'Pergunta Central' : 'Central Question'}</div>
           <p style={{ fontSize: 'clamp(18px,2.2vw,20px)', color: 'rgba(255,210,210,0.90)', lineHeight: 1.70, fontStyle: 'italic', margin: 0 }}>
@@ -3532,7 +3532,7 @@ function InfograficoSection({ pt }: { pt: boolean }) {
           { sym: "C'",  ref: 'Gn 1:24–31', label: pt ? 'Criaturas terrestres e o Homem — Dia 6' : 'Land creatures and Man — Day 6',                   cor: 'rgba(100,220,160,1)', indent: 1,  emoji: '👑' },
           { sym: "P'",  ref: 'Gn 2:1–4a',  label: pt ? 'Epílogo: O Soberano repousa e consagra' : 'Epilogue: The Sovereign rests and consecrates',     cor: 'rgba(255,200,80,1)',  indent: 0,  emoji: '✨' },
         ].map((row, i) => (
-          <div key={i} style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 6, paddingLeft: row.indent * 20 }}>
+          <div key={i} style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 6, paddingLeft: `calc(${row.indent} * clamp(6px, 2.5vw, 20px))` }}>
             <div style={{ flexShrink: 0, width: 28, textAlign: 'center', fontFamily: 'monospace', fontWeight: 900, fontSize: 'clamp(17px,2.0vw,19px)', color: row.cor }}>{row.sym}</div>
             <div style={{ flexShrink: 0, fontSize: 19 }}>{row.emoji}</div>
             <div style={{ flex: 1, padding: '7px 12px', borderRadius: 8, background: `${row.cor.replace('1)', '0.08)')}`, borderLeft: `3px solid ${row.cor.replace('1)', '0.50)')}` }}>
@@ -3547,7 +3547,7 @@ function InfograficoSection({ pt }: { pt: boolean }) {
       <div style={{ fontSize: 'clamp(15px,1.6vw,16px)', fontWeight: 900, letterSpacing: '0.24em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.40)', marginBottom: 14 }}>
         📐 {pt ? 'Divisões Expositivas do Sermão' : 'Expository Sermon Divisions'}
       </div>
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(280px,1fr))', gap: 14, marginBottom: 28 }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(280px,100%),1fr))', gap: 14, marginBottom: 28 }}>
         {MOVES.map((mv) => (
           <div key={mv.num} style={{ borderRadius: 16, background: mv.corL, border: `1px solid ${mv.corB}`, overflow: 'hidden' }}>
             {/* Cabeçalho colorido */}
@@ -3583,7 +3583,7 @@ function InfograficoSection({ pt }: { pt: boolean }) {
         <div style={{ fontSize: 'clamp(15px,1.6vw,16px)', fontWeight: 900, letterSpacing: '0.24em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.40)', marginBottom: 16 }}>
           ✝️ {pt ? 'Eixo Cristológico · AT → NT' : 'Christological Axis · OT → NT'}
         </div>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(200px,1fr))', gap: 10 }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(200px,100%),1fr))', gap: 10 }}>
           {[
             { at: pt ? 'Trevas → Luz (Gn 1:3)' : 'Darkness → Light (Gen 1:3)',           nt: pt ? 'Cristo, a Luz do mundo (Jo 8:12)' : 'Christ, the Light of the world (John 8:12)',  cor: 'rgba(80,200,255,0.14)', emoji: '💡' },
             { at: pt ? 'Imagem de Deus (Gn 1:26)' : 'Image of God (Gen 1:26)',            nt: pt ? 'Cristo, imagem perfeita (Cl 1:15)' : 'Christ, perfect image (Col 1:15)',            cor: 'rgba(180,120,255,0.14)', emoji: '👁️' },
@@ -3633,6 +3633,877 @@ function InfograficoSection({ pt }: { pt: boolean }) {
             {pt
               ? '🙌 Apelo: Entregue o seu caos à Palavra soberana de Deus. Permita que o mesmo Logos que criou o cosmos recrie a sua vida.'
               : '🙌 Appeal: Surrender your chaos to the sovereign Word of God. Let the same Logos who created the cosmos re-create your life.'}
+          </p>
+        </div>
+      </div>
+
+    </div>
+  );
+}
+
+// ─── Infográfico Card 4 (Gênesis 3:1–24) ──────────────────────────────────────────────
+function InfograficoGenesis4Section({ pt }: { pt: boolean }) {
+  const MOVES = [
+    {
+      num: 'I', sym: 'A ↔ A\'', ref: 'Gn 3:1–6 / 3:22–24',
+      title: pt ? 'A Sedução Desmascarada' : 'The Seduction Unmasked',
+      sub: pt ? 'Ser "como Deus" afasta de Deus' : 'Being "like God" drives away from God',
+      emoji: '🐍',
+      key: pt ? 'nachash ʿarum: a serpente astuta distorce o mandamento (2:16 → 3:1). "Sereis como Deus" (3:5) termina em "tornou-se como um de nós" (3:22): o ganho prometido vira expulsão.' : 'nachash ʿarum: the crafty serpent twists the command (2:16 → 3:1). "You will be like God" (3:5) ends in "has become like one of us" (3:22): the promised gain becomes exile.',
+      app: pt ? 'Chame pelo nome a mentira da autonomia: toda promessa de ser "como Deus" termina longe de Deus.' : 'Name the lie of autonomy: every promise of being "like God" ends far from God.',
+      cor: 'rgba(110,200,140,1)', corL: 'rgba(110,200,140,0.10)', corB: 'rgba(110,200,140,0.30)',
+    },
+    {
+      num: 'II', sym: 'B ↔ B\'', ref: 'Gn 3:7–8 / 3:21',
+      title: pt ? 'A Vergonha Coberta' : 'The Shame Covered',
+      sub: pt ? 'Folhas de figueira ou vestes de pele' : 'Fig leaves or garments of skin',
+      emoji: '🍃',
+      key: pt ? 'ʿaleh teʾenah: folhas que murcham, a religião que o homem fabrica. kotnot ʿor: vestes de pele que exigem uma morte. lavash: é Deus quem veste o culpado.' : 'ʿaleh teʾenah: leaves that wither, the religion man makes. kotnot ʿor: garments of skin that require a death. lavash: God is the one who clothes the guilty.',
+      app: pt ? 'Largue as folhas da justiça própria e deixe Cristo vestir você (Gl 3:27).' : 'Drop the leaves of self-righteousness and let Christ clothe you (Gal 3:27).',
+      cor: 'rgba(120,170,255,1)', corL: 'rgba(120,170,255,0.10)', corB: 'rgba(120,170,255,0.30)',
+    },
+    {
+      num: 'III', sym: 'C ↔ C\'', ref: 'Gn 3:9–13 / 3:16–20',
+      title: pt ? 'O Culpado Chamado' : 'The Guilty Called',
+      sub: pt ? '"Onde estás?" e o fim das desculpas' : '"Where are you?" and the end of excuses',
+      emoji: '🗣️',
+      key: pt ? 'ʾayyekkah ("onde estás?"): convite à confissão. "A mulher que me deste": a culpa transferida. As sentenças não se transferem; ainda assim, Adão chama a esposa de chavvah, "mãe dos viventes".' : 'ʾayyekkah ("where are you?"): a call to confession. "The woman you gave me": blame shifted. The sentences cannot be shifted; yet Adam names his wife chavvah, "mother of all living".',
+      app: pt ? 'Troque a explicação pela confissão: Deus é fiel e justo para perdoar (1Jo 1:9).' : 'Trade explanation for confession: God is faithful and just to forgive (1 John 1:9).',
+      cor: 'rgba(230,130,90,1)', corL: 'rgba(230,130,90,0.10)', corB: 'rgba(230,130,90,0.30)',
+    },
+    {
+      num: 'IV', sym: 'CENTRO ◉', ref: 'Gn 3:14–15',
+      title: pt ? 'A Semente Prometida' : 'The Promised Seed',
+      sub: pt ? 'O primeiro evangelho no centro do juízo' : 'The first gospel at the center of judgment',
+      emoji: '👣',
+      key: pt ? 'ʾeyvah ("porei inimizade"): decreto de Deus. zeraʿ: a Semente, cumprida em Cristo (Gl 3:16). shuph duas vezes: a cabeça esmagada (derrota final) e o calcanhar ferido (dor real, não final).' : 'ʾeyvah ("I will put enmity"): God\'s decree. zeraʿ: the Seed, fulfilled in Christ (Gal 3:16). shuph twice: the crushed head (final defeat) and the bruised heel (real pain, not final).',
+      app: pt ? 'Leia a sua queda à luz da promessa: a cabeça da serpente já foi esmagada (Rm 16:20).' : 'Read your fall in the light of the promise: the serpent\'s head is already crushed (Rom 16:20).',
+      cor: 'rgba(255,200,80,1)', corL: 'rgba(255,200,80,0.12)', corB: 'rgba(255,200,80,0.35)',
+    },
+  ];
+
+  return (
+    <div style={{ paddingBottom: 48 }}>
+
+      {/* ── HERO ── */}
+      <div style={{ borderRadius: 20, background: 'linear-gradient(135deg,rgba(110,200,140,0.14) 0%,rgba(255,200,80,0.08) 100%)', border: '1px solid rgba(110,200,140,0.35)', padding: 'clamp(24px,4vw,36px)', marginBottom: 28, textAlign: 'center' }}>
+        <div style={{ fontSize: 'clamp(48px,8vw,72px)', lineHeight: 1, marginBottom: 10, filter: 'drop-shadow(0 0 20px rgba(110,200,140,0.50))' }}>🌿</div>
+        <div style={{ fontSize: 'clamp(15px,1.6vw,16px)', fontWeight: 900, letterSpacing: '0.28em', textTransform: 'uppercase', color: 'rgba(140,220,165,0.90)', marginBottom: 8 }}>Gênesis 3:1–24 · Perícope 04 · {pt ? 'Dia 4' : 'Day 4'}</div>
+        <div style={{ fontSize: 'clamp(22px,3.8vw,32px)', fontWeight: 900, color: '#fff', lineHeight: 1.25, marginBottom: 8 }}>
+          {pt ? 'Queda e Promessa' : 'Fall and Promise'}
+        </div>
+        <div style={{ fontSize: 'clamp(18px,2.4vw,21px)', color: 'rgba(255,255,255,0.55)', fontStyle: 'italic', marginBottom: 16 }}>
+          {pt ? 'O Evangelho no Veredito' : 'The Gospel in the Verdict'}
+        </div>
+        <div style={{ display: 'inline-flex', flexWrap: 'wrap', gap: 8, justifyContent: 'center' }}>
+          {['Pentateuco', pt ? 'Queda' : 'Fall', pt ? 'Protoevangelho' : 'Protoevangelium', pt ? 'Justificação' : 'Justification'].map(t => (
+            <span key={t} style={{ fontSize: 'clamp(15px,1.7vw,17px)', fontWeight: 700, padding: '3px 12px', borderRadius: 99, background: 'rgba(110,200,140,0.14)', border: '1px solid rgba(110,200,140,0.35)', color: 'rgba(150,225,175,0.95)' }}>{t}</span>
+          ))}
+        </div>
+      </div>
+
+      {/* ── BIG IDEA ── */}
+      <div style={{ borderRadius: 16, background: 'linear-gradient(135deg,rgba(255,200,80,0.10),rgba(80,200,255,0.07))', border: '1.5px solid rgba(255,200,80,0.35)', padding: '20px 24px', marginBottom: 20 }}>
+        <div style={{ fontSize: 'clamp(15px,1.6vw,16px)', fontWeight: 900, letterSpacing: '0.24em', textTransform: 'uppercase', color: 'rgba(255,200,80,0.85)', marginBottom: 8 }}>💡 {pt ? 'Big Idea · Tema Central' : 'Big Idea · Central Theme'}</div>
+        <p style={{ fontSize: 'clamp(19px,2.4vw,22px)', fontWeight: 800, color: '#fff', lineHeight: 1.70, margin: 0 }}>
+          {pt
+            ? 'No coração do maior desastre da história, a queda do homem, Deus pronuncia o primeiro evangelho: a Semente da mulher esmagará a cabeça da serpente.'
+            : 'At the heart of history\'s greatest disaster, the fall of man, God pronounces the first gospel: the Seed of the woman will crush the serpent\'s head.'}
+
+        </p>
+      </div>
+
+      {/* ── PERGUNTA + PROPOSIÇÃO ── */}
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(260px,100%),1fr))', gap: 14, marginBottom: 28 }}>
+        <div style={{ borderRadius: 14, background: 'rgba(255,100,100,0.06)', border: '1px solid rgba(255,100,100,0.22)', padding: '18px 20px' }}>
+          <div style={{ fontSize: 'clamp(15px,1.6vw,16px)', fontWeight: 900, letterSpacing: '0.22em', textTransform: 'uppercase', color: 'rgba(255,140,140,0.85)', marginBottom: 8 }}>❓ {pt ? 'Pergunta Central' : 'Central Question'}</div>
+          <p style={{ fontSize: 'clamp(18px,2.2vw,20px)', color: 'rgba(255,210,210,0.90)', lineHeight: 1.70, fontStyle: 'italic', margin: 0 }}>
+            {pt
+              ? '"Como o veredito de Deus contra a queda anuncia o primeiro evangelho da redenção?"'
+              : '"How does God\'s verdict on the fall announce the first gospel of redemption?"'}
+          </p>
+        </div>
+        <div style={{ borderRadius: 14, background: 'rgba(255,200,80,0.08)', border: '1px solid rgba(255,200,80,0.30)', padding: '18px 20px' }}>
+          <div style={{ fontSize: 'clamp(15px,1.6vw,16px)', fontWeight: 900, letterSpacing: '0.22em', textTransform: 'uppercase', color: 'rgba(255,200,80,0.85)', marginBottom: 8 }}>⚡ {pt ? 'Proposição' : 'Proposition'}</div>
+          <p style={{ fontSize: 'clamp(18px,2.2vw,20px)', fontWeight: 700, color: '#fff', lineHeight: 1.70, margin: 0 }}>
+            {pt
+              ? 'No próprio veredito contra a queda, Deus anuncia o primeiro evangelho: desmascara a mentira, cobre a vergonha, chama o culpado à confissão e promete a Semente que esmagará a serpente.'
+              : 'In the very verdict on the fall, God announces the first gospel: He unmasks the lie, covers the shame, calls the guilty to confession and promises the Seed who will crush the serpent.'}
+
+          </p>
+        </div>
+      </div>
+
+      {/* ── QUIASMA VISUAL ── */}
+      <div style={{ borderRadius: 16, background: 'rgba(255,255,255,0.02)', border: '1px solid rgba(255,255,255,0.08)', padding: 'clamp(21px,3.2vw,30px)', marginBottom: 28 }}>
+        <div style={{ fontSize: 'clamp(15px,1.6vw,16px)', fontWeight: 900, letterSpacing: '0.24em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.45)', marginBottom: 20, textAlign: 'center' }}>
+          🔄 {pt ? 'Estrutura Quiástica · Gênesis 3:1–24' : 'Chiastic Structure · Genesis 3:1–24'}
+        </div>
+        {[
+          { sym: 'A',  ref: 'Gn 3:1–6',   label: pt ? 'A sedução: "sereis como Deus, conhecedores do bem e do mal"' : 'The seduction: "you will be like God, knowing good and evil"', cor: 'rgba(110,200,140,1)', indent: 0, emoji: '🐍' },
+          { sym: 'B',  ref: 'Gn 3:7–8',   label: pt ? 'Folhas de figueira: a cobertura que o homem fabrica' : 'Fig leaves: the covering man makes',                                  cor: 'rgba(120,170,255,1)', indent: 1, emoji: '🍃' },
+          { sym: 'C',  ref: 'Gn 3:9–13',  label: pt ? '"Onde estás?" — as desculpas do homem e da mulher' : '"Where are you?" — the excuses of the man and the woman',              cor: 'rgba(230,130,90,1)',  indent: 2, emoji: '🗣️' },
+          { sym: '◉',  ref: 'Gn 3:14–15', label: pt ? '⭐ Maldição da serpente e promessa da Semente (FOCO)' : '⭐ Curse on the serpent and promise of the Seed (FOCUS)',                cor: 'rgba(255,200,80,1)',  indent: 3, emoji: '👣' },
+          { sym: "C'", ref: 'Gn 3:16–20', label: pt ? 'Sentenças sobre a mulher e o homem; Adão chama a esposa de Eva' : 'Sentences on the woman and the man; Adam names his wife Eve',     cor: 'rgba(230,130,90,1)',  indent: 2, emoji: '⚖️' },
+          { sym: "B'", ref: 'Gn 3:21',    label: pt ? 'Vestes de pele: a cobertura que Deus provê' : 'Garments of skin: the covering God provides',                               cor: 'rgba(120,170,255,1)', indent: 1, emoji: '🧥' },
+          { sym: "A'", ref: 'Gn 3:22–24', label: pt ? 'A expulsão: "o homem se tornou como um de nós"; querubins guardam a árvore da vida' : 'The exile: "the man has become like one of us"; cherubim guard the tree of life', cor: 'rgba(110,200,140,1)', indent: 0, emoji: '🚪' },
+        ].map((row, i) => (
+          <div key={i} style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 6, paddingLeft: `calc(${row.indent} * clamp(6px, 2.5vw, 20px))` }}>
+            <div style={{ flexShrink: 0, width: 28, textAlign: 'center', fontFamily: 'monospace', fontWeight: 900, fontSize: 'clamp(17px,2.0vw,19px)', color: row.cor }}>{row.sym}</div>
+            <div style={{ flexShrink: 0, fontSize: 19 }}>{row.emoji}</div>
+            <div style={{ flex: 1, padding: '7px 12px', borderRadius: 8, background: `${row.cor.replace('1)', '0.08)')}`, borderLeft: `3px solid ${row.cor.replace('1)', '0.50)')}` }}>
+              <span style={{ fontSize: 'clamp(15px,1.7vw,17px)', color: row.cor.replace('1)', '0.70)'), fontWeight: 700, marginRight: 8 }}>{row.ref}</span>
+              <span style={{ fontSize: 'clamp(17px,2.0vw,19px)', color: 'rgba(255,255,255,0.85)' }}>{row.label}</span>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      {/* ── MOVIMENTOS ── */}
+      <div style={{ fontSize: 'clamp(15px,1.6vw,16px)', fontWeight: 900, letterSpacing: '0.24em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.40)', marginBottom: 14 }}>
+        📐 {pt ? 'Divisões Expositivas do Sermão' : 'Expository Sermon Divisions'}
+      </div>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(280px,100%),1fr))', gap: 14, marginBottom: 28 }}>
+        {MOVES.map((mv) => (
+          <div key={mv.num} style={{ borderRadius: 16, background: mv.corL, border: `1px solid ${mv.corB}`, overflow: 'hidden' }}>
+            {/* Cabeçalho colorido */}
+            <div style={{ padding: '12px 16px', background: mv.corB, display: 'flex', alignItems: 'center', gap: 10 }}>
+              <span style={{ fontSize: 24 }}>{mv.emoji}</span>
+              <div>
+                <div style={{ fontSize: 'clamp(15px,1.6vw,16px)', fontWeight: 900, letterSpacing: '0.18em', textTransform: 'uppercase', color: mv.cor }}>
+                  {pt ? 'Movimento' : 'Movement'} {mv.num} · {mv.sym}
+                </div>
+                <div style={{ fontSize: 'clamp(15px,1.7vw,17px)', color: 'rgba(255,255,255,0.55)' }}>{mv.ref}</div>
+              </div>
+            </div>
+            <div style={{ padding: '14px 16px' }}>
+              <div style={{ fontSize: 'clamp(19px,2.3vw,21px)', fontWeight: 800, color: '#fff', lineHeight: 1.35, marginBottom: 4 }}>{mv.title}</div>
+              <div style={{ fontSize: 'clamp(16px,1.8vw,18px)', color: mv.cor.replace('1)', '0.75)'), fontStyle: 'italic', marginBottom: 12 }}>{mv.sub}</div>
+              {/* Chave exegética */}
+              <div style={{ padding: '8px 12px', borderRadius: 8, background: 'rgba(0,0,0,0.30)', borderLeft: `3px solid ${mv.corB}`, marginBottom: 10 }}>
+                <div style={{ fontSize: 'clamp(14px,1.5vw,15px)', fontWeight: 900, letterSpacing: '0.18em', textTransform: 'uppercase', color: mv.cor, marginBottom: 4 }}>🔑 {pt ? 'Chave' : 'Key'}</div>
+                <div style={{ fontSize: 'clamp(16px,1.8vw,18px)', color: 'rgba(255,255,255,0.78)', lineHeight: 1.60 }}>{mv.key}</div>
+              </div>
+              {/* Aplicação */}
+              <div style={{ padding: '8px 12px', borderRadius: 8, background: 'rgba(255,255,255,0.04)', borderLeft: `3px solid ${mv.cor.replace('1)', '0.40)')}` }}>
+                <div style={{ fontSize: 'clamp(14px,1.5vw,15px)', fontWeight: 900, letterSpacing: '0.18em', textTransform: 'uppercase', color: mv.cor, marginBottom: 4 }}>🛠 {pt ? 'Aplicação' : 'Application'}</div>
+                <div style={{ fontSize: 'clamp(16px,1.8vw,18px)', color: 'rgba(255,255,255,0.70)', lineHeight: 1.60, fontStyle: 'italic' }}>{mv.app}</div>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      {/* ── EIXO CRISTOLÓGICO ── */}
+      <div style={{ borderRadius: 16, background: 'rgba(255,255,255,0.02)', border: '1px solid rgba(255,255,255,0.08)', padding: 'clamp(21px,3.2vw,26px)', marginBottom: 20 }}>
+        <div style={{ fontSize: 'clamp(15px,1.6vw,16px)', fontWeight: 900, letterSpacing: '0.24em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.40)', marginBottom: 16 }}>
+          ✝️ {pt ? 'Eixo Cristológico · AT → NT' : 'Christological Axis · OT → NT'}
+        </div>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(200px,100%),1fr))', gap: 10 }}>
+          {[
+            { at: pt ? 'A Semente da mulher esmagará a serpente (Gn 3:15)' : 'The woman\'s Seed will crush the serpent (Gen 3:15)', nt: pt ? 'O Filho "nascido de mulher" destrói pela morte o diabo (Gl 4:4; Hb 2:14)' : 'The Son "born of woman" destroys the devil through death (Gal 4:4; Heb 2:14)', cor: 'rgba(255,200,80,0.14)', emoji: '👣' },
+            { at: pt ? 'Deus veste o casal com peles (Gn 3:21)' : 'God clothes the couple with skins (Gen 3:21)',                  nt: pt ? 'Em Cristo somos revestidos da justiça de Deus (Gl 3:27; 2Co 5:21)' : 'In Christ we are clothed with God\'s righteousness (Gal 3:27; 2 Cor 5:21)', cor: 'rgba(120,170,255,0.14)', emoji: '🧥' },
+            { at: pt ? 'Querubins fecham o caminho da árvore da vida (Gn 3:24)' : 'Cherubim close the way to the tree of life (Gen 3:24)', nt: pt ? 'Os lavados no sangue do Cordeiro voltam à árvore da vida (Ap 22:14)' : 'Those washed in the Lamb\'s blood return to the tree of life (Rev 22:14)', cor: 'rgba(110,200,140,0.14)', emoji: '🌳' },
+          ].map((c, i) => (
+            <div key={i} style={{ borderRadius: 12, background: c.cor, border: '1px solid rgba(255,255,255,0.07)', padding: '12px 14px' }}>
+              <div style={{ fontSize: 21, marginBottom: 6 }}>{c.emoji}</div>
+              <div style={{ fontSize: 'clamp(15px,1.7vw,17px)', color: 'rgba(255,255,255,0.50)', marginBottom: 4 }}>AT: {c.at}</div>
+              <div style={{ fontSize: 'clamp(17px,2.0vw,19px)', color: '#fff', fontWeight: 700, lineHeight: 1.4 }}>NT: {c.nt}</div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* ── APLICAÇÃO ── */}
+      <div style={{ borderRadius: 16, background: 'rgba(255,255,255,0.02)', border: '1px solid rgba(255,255,255,0.08)', padding: 'clamp(21px,3.2vw,26px)', marginBottom: 20 }}>
+        <div style={{ fontSize: 'clamp(15px,1.6vw,16px)', fontWeight: 900, letterSpacing: '0.24em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.40)', marginBottom: 14 }}>
+          🛠️ {pt ? 'Aplicação por Público' : 'Application by Audience'}
+        </div>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+          {[
+            { pub: pt ? 'Universal' : 'Universal',       ref: 'Rm 3:23',  emoji: '🌍', app: pt ? 'Todos pecaram em Adão e se escondem atrás de folhas. A boa notícia é que Deus ainda pergunta "onde estás?" para chamar, não para destruir.' : 'All sinned in Adam and hide behind leaves. The good news is that God still asks "where are you?" to call, not to destroy.', cor: 'rgba(110,200,140,0.20)' },
+            { pub: pt ? 'Famílias' : 'Families',         ref: '1Jo 1:9',  emoji: '🏠', app: pt ? 'Quando a queda se repete em casa, troque a acusação mútua pela confissão e pelo perdão, sob a cobertura que Deus provê.' : 'When the fall repeats at home, trade mutual blame for confession and forgiveness, under the covering God provides.', cor: 'rgba(230,130,90,0.20)' },
+            { pub: pt ? 'Discípulos' : 'Disciples',      ref: 'Rm 16:20', emoji: '⚔️', app: pt ? 'Você está do lado da Semente, não da serpente. O sofrimento de agora é calcanhar ferido; a vitória de Cristo é definitiva.' : 'You stand with the Seed, not the serpent. Present suffering is a bruised heel; Christ\'s victory is final.', cor: 'rgba(255,200,80,0.20)' },
+          ].map((a, i) => (
+            <div key={i} style={{ display: 'flex', gap: 12, alignItems: 'flex-start', padding: '10px 14px', borderRadius: 10, background: a.cor, border: '1px solid rgba(255,255,255,0.06)' }}>
+              <span style={{ fontSize: 23, flexShrink: 0 }}>{a.emoji}</span>
+              <div>
+                <div style={{ fontSize: 'clamp(15px,1.6vw,16px)', fontWeight: 900, letterSpacing: '0.14em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.60)', marginBottom: 3 }}>{a.pub} · {a.ref}</div>
+                <div style={{ fontSize: 'clamp(17px,2.0vw,19px)', color: 'rgba(255,255,255,0.85)', lineHeight: 1.60 }}>{a.app}</div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* ── CONCLUSÃO / APELO ── */}
+      <div style={{ borderRadius: 16, background: 'linear-gradient(135deg,rgba(255,200,80,0.12),rgba(80,200,255,0.08))', border: '1.5px solid rgba(255,200,80,0.35)', padding: 'clamp(21px,3.2vw,30px)' }}>
+        <div style={{ fontSize: 'clamp(15px,1.6vw,16px)', fontWeight: 900, letterSpacing: '0.24em', textTransform: 'uppercase', color: 'rgba(255,200,80,0.85)', marginBottom: 12 }}>🏁 {pt ? 'Conclusão e Apelo' : 'Conclusion and Appeal'}</div>
+        <p style={{ fontSize: 'clamp(17px,2.2vw,19px)', color: 'rgba(255,255,255,0.85)', lineHeight: 1.75, margin: '0 0 14px' }}>
+          {pt
+            ? 'A noite mais longa da história começa com uma serpente e uma fruta e termina com Deus vestindo o pecador nu. No centro exato do desastre, Deus diz: "porei inimizade". O mesmo Deus que perguntou "onde estás?" enviou o Filho, despido na cruz, para que fôssemos vestidos de justiça. O jardim se fechou, mas a porta do evangelho se abriu no mesmo instante.'
+            : 'History\'s longest night begins with a serpent and a fruit and ends with God clothing the naked sinner. At the very center of the disaster, God says: "I will put enmity." The same God who asked "where are you?" sent His Son, stripped on the cross, so that we might be clothed in righteousness. The garden closed, but the door of the gospel opened at that same moment.'}
+
+        </p>
+        <div style={{ padding: '14px 18px', borderRadius: 12, background: 'rgba(255,200,80,0.15)', border: '1px solid rgba(255,200,80,0.30)' }}>
+          <p style={{ fontWeight: 800, color: '#fff', margin: 0, fontSize: 'clamp(17px,2.2vw,19px)', lineHeight: 1.65 }}>
+            {pt
+              ? '🙌 Apelo: Saia de trás das árvores. Largue as folhas, confesse sem desculpas e deixe que Cristo, a Semente prometida, vista você com a justiça dele.'
+              : '🙌 Appeal: Come out from behind the trees. Drop the leaves, confess without excuses, and let Christ, the promised Seed, clothe you with His righteousness.'}
+
+          </p>
+        </div>
+      </div>
+
+    </div>
+  );
+}
+
+// ─── Infográfico Card 5 (Gênesis 4:1–26) ──────────────────────────────────────────────
+function InfograficoGenesis5Section({ pt }: { pt: boolean }) {
+  const MOVES = [
+    {
+      num: 'I', sym: 'A ↔ A\'', ref: 'Gn 4:1–5 / 4:25–26',
+      title: pt ? 'O Altar Revela o Coração' : 'The Altar Reveals the Heart',
+      sub: pt ? 'Fé ou forma' : 'Faith or form',
+      emoji: '🔥',
+      key: pt ? 'shaʿah ("agradou-se", 4:4): Deus aceita "Abel e a sua oferta", pessoa e culto juntos. "Pela fé, Abel ofereceu mais excelente sacrifício" (Hb 11:4). Com Sete, liqroʾ beshem YHWH: invocar o nome do SENHOR (4:26).' : 'shaʿah ("had regard", 4:4): God accepts "Abel and his offering", person and worship together. "By faith Abel offered a better sacrifice" (Heb 11:4). With Seth, liqroʾ beshem YHWH: calling on the name of the LORD (4:26).',
+      app: pt ? 'Deus olha primeiro o coração que oferece, depois a oferta. Adore pela fé, não por negociação.' : 'God looks first at the heart that offers, then at the offering. Worship by faith, not by bargaining.',
+      cor: 'rgba(220,90,80,1)', corL: 'rgba(220,90,80,0.10)', corB: 'rgba(220,90,80,0.30)',
+    },
+    {
+      num: 'II', sym: 'B ↔ B\'', ref: 'Gn 4:6–16 / 4:23–24',
+      title: pt ? 'O Pecado à Porta' : 'Sin at the Door',
+      sub: pt ? 'E o Deus que ainda pergunta' : 'And the God who still asks',
+      emoji: '🚪',
+      key: pt ? 'rovets: o pecado "jaz à porta" como fera agachada (4:7). "Onde está Abel, teu irmão?" (4:9) ecoa "onde estás?" (3:9). Caim, vingado sete vezes (4:15); Lameque, setenta vezes sete (4:24).' : 'rovets: sin "crouching at the door" like a beast (4:7). "Where is Abel your brother?" (4:9) echoes "where are you?" (3:9). Cain avenged sevenfold (4:15); Lamech, seventy-sevenfold (4:24).',
+      app: pt ? 'Leve a ira a Deus antes que ela domine você. Você é tutor do seu irmão.' : 'Bring your anger to God before it masters you. You are your brother\'s keeper.',
+      cor: 'rgba(230,160,80,1)', corL: 'rgba(230,160,80,0.10)', corB: 'rgba(230,160,80,0.30)',
+    },
+    {
+      num: 'III', sym: 'CENTRO ◉', ref: 'Gn 4:16–22',
+      title: pt ? 'A Civilização sem Deus' : 'Civilization without God',
+      sub: pt ? 'Progresso brilhante, coração distante' : 'Brilliant progress, distant heart',
+      emoji: '🏙️',
+      key: pt ? 'milifney YHWH: Caim sai "da presença do SENHOR" (4:16). Cidade, gado, música, bronze e ferro (4:17–22): graça comum real, mas sem aliança não há shalom.' : 'milifney YHWH: Cain leaves "the presence of the LORD" (4:16). City, herds, music, bronze and iron (4:17–22): real common grace, but without covenant there is no shalom.',
+      app: pt ? 'Não pergunte só o que você construiu, mas para quem — e se há um altar no centro.' : 'Do not ask only what you built, but for whom — and whether there is an altar at its center.',
+      cor: 'rgba(255,200,80,1)', corL: 'rgba(255,200,80,0.12)', corB: 'rgba(255,200,80,0.35)',
+    },
+  ];
+
+  return (
+    <div style={{ paddingBottom: 48 }}>
+
+      {/* ── HERO ── */}
+      <div style={{ borderRadius: 20, background: 'linear-gradient(135deg,rgba(220,90,80,0.14) 0%,rgba(255,200,80,0.08) 100%)', border: '1px solid rgba(220,90,80,0.35)', padding: 'clamp(24px,4vw,36px)', marginBottom: 28, textAlign: 'center' }}>
+        <div style={{ fontSize: 'clamp(48px,8vw,72px)', lineHeight: 1, marginBottom: 10, filter: 'drop-shadow(0 0 20px rgba(220,90,80,0.50))' }}>🔀</div>
+        <div style={{ fontSize: 'clamp(15px,1.6vw,16px)', fontWeight: 900, letterSpacing: '0.28em', textTransform: 'uppercase', color: 'rgba(240,140,130,0.90)', marginBottom: 8 }}>Gênesis 4:1–26 · Perícope 05 · {pt ? 'Dia 5' : 'Day 5'}</div>
+        <div style={{ fontSize: 'clamp(22px,3.8vw,32px)', fontWeight: 900, color: '#fff', lineHeight: 1.25, marginBottom: 8 }}>
+          {pt ? 'A História se Bifurca' : 'History Forks'}
+        </div>
+        <div style={{ fontSize: 'clamp(18px,2.4vw,21px)', color: 'rgba(255,255,255,0.55)', fontStyle: 'italic', marginBottom: 16 }}>
+          {pt ? 'Caim, Abel e o Deus que Ainda Chama' : 'Cain, Abel and the God Who Still Calls'}
+        </div>
+        <div style={{ display: 'inline-flex', flexWrap: 'wrap', gap: 8, justifyContent: 'center' }}>
+          {['Pentateuco', pt ? 'Culto' : 'Worship', pt ? 'Duas Linhagens' : 'Two Lines', pt ? 'Graça Comum' : 'Common Grace'].map(t => (
+            <span key={t} style={{ fontSize: 'clamp(15px,1.7vw,17px)', fontWeight: 700, padding: '3px 12px', borderRadius: 99, background: 'rgba(220,90,80,0.14)', border: '1px solid rgba(220,90,80,0.35)', color: 'rgba(245,160,150,0.95)' }}>{t}</span>
+          ))}
+        </div>
+      </div>
+
+      {/* ── BIG IDEA ── */}
+      <div style={{ borderRadius: 16, background: 'linear-gradient(135deg,rgba(255,200,80,0.10),rgba(80,200,255,0.07))', border: '1.5px solid rgba(255,200,80,0.35)', padding: '20px 24px', marginBottom: 20 }}>
+        <div style={{ fontSize: 'clamp(15px,1.6vw,16px)', fontWeight: 900, letterSpacing: '0.24em', textTransform: 'uppercase', color: 'rgba(255,200,80,0.85)', marginBottom: 8 }}>💡 {pt ? 'Big Idea · Tema Central' : 'Big Idea · Central Theme'}</div>
+        <p style={{ fontSize: 'clamp(19px,2.4vw,22px)', fontWeight: 800, color: '#fff', lineHeight: 1.70, margin: 0 }}>
+          {pt
+            ? 'Depois da queda, a história humana se bifurca entre a linhagem que constrói longe de Deus e a linhagem que invoca o seu nome; e Deus, mesmo no juízo, ainda chama o pecador pelo nome.'
+            : 'After the fall, human history forks between the line that builds far from God and the line that calls on His name; and God, even in judgment, still calls the sinner by name.'}
+        </p>
+      </div>
+
+      {/* ── PERGUNTA + PROPOSIÇÃO ── */}
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(260px,100%),1fr))', gap: 14, marginBottom: 28 }}>
+        <div style={{ borderRadius: 14, background: 'rgba(255,100,100,0.06)', border: '1px solid rgba(255,100,100,0.22)', padding: '18px 20px' }}>
+          <div style={{ fontSize: 'clamp(15px,1.6vw,16px)', fontWeight: 900, letterSpacing: '0.22em', textTransform: 'uppercase', color: 'rgba(255,140,140,0.85)', marginBottom: 8 }}>❓ {pt ? 'Pergunta Central' : 'Central Question'}</div>
+          <p style={{ fontSize: 'clamp(18px,2.2vw,20px)', color: 'rgba(255,210,210,0.90)', lineHeight: 1.70, fontStyle: 'italic', margin: 0 }}>
+            {pt
+              ? '"Por que a história se bifurca entre os que se afastam de Deus e os que invocam o seu nome?"'
+              : '"Why does history fork between those who turn from God and those who call on His name?"'}
+          </p>
+        </div>
+        <div style={{ borderRadius: 14, background: 'rgba(255,200,80,0.08)', border: '1px solid rgba(255,200,80,0.30)', padding: '18px 20px' }}>
+          <div style={{ fontSize: 'clamp(15px,1.6vw,16px)', fontWeight: 900, letterSpacing: '0.22em', textTransform: 'uppercase', color: 'rgba(255,200,80,0.85)', marginBottom: 8 }}>⚡ {pt ? 'Proposição' : 'Proposition'}</div>
+          <p style={{ fontSize: 'clamp(18px,2.2vw,20px)', fontWeight: 700, color: '#fff', lineHeight: 1.70, margin: 0 }}>
+            {pt
+              ? 'O culto revela o coração, o pecado não dominado destrói e a cultura longe de Deus não traz paz; mas Deus ainda chama o pecador e preserva a linhagem que invoca o seu nome.'
+              : 'Worship reveals the heart, unmastered sin destroys, and culture far from God brings no peace; yet God still calls the sinner and preserves the line that calls on His name.'}
+          </p>
+        </div>
+      </div>
+
+      {/* ── QUIASMA VISUAL ── */}
+      <div style={{ borderRadius: 16, background: 'rgba(255,255,255,0.02)', border: '1px solid rgba(255,255,255,0.08)', padding: 'clamp(21px,3.2vw,30px)', marginBottom: 28 }}>
+        <div style={{ fontSize: 'clamp(15px,1.6vw,16px)', fontWeight: 900, letterSpacing: '0.24em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.45)', marginBottom: 20, textAlign: 'center' }}>
+          🔄 {pt ? 'Estrutura Quiástica · Gênesis 4:1–26' : 'Chiastic Structure · Genesis 4:1–26'}
+        </div>
+        {[
+          { sym: 'A',  ref: 'Gn 4:1–2',   label: pt ? 'Nascem Caim e Abel: dois filhos, dois caminhos' : 'Cain and Abel are born: two sons, two paths',                                           cor: 'rgba(220,90,80,1)',  indent: 0, emoji: '👶' },
+          { sym: 'B',  ref: 'Gn 4:3–16',  label: pt ? 'Ofertas, homicídio e juízo: "Caim será vingado sete vezes"' : 'Offerings, murder and judgment: "Cain shall be avenged sevenfold"',          cor: 'rgba(230,160,80,1)', indent: 1, emoji: '🩸' },
+          { sym: '◉',  ref: 'Gn 4:17–22', label: pt ? '⭐ Descendentes de Caim: cidade, música e metal, longe do SENHOR (FOCO)' : '⭐ Cain\'s descendants: city, music and metal, far from the LORD (FOCUS)', cor: 'rgba(255,200,80,1)', indent: 2, emoji: '🏙️' },
+          { sym: "B'", ref: 'Gn 4:23–24', label: pt ? 'Lameque: "de Caim, sete vezes; de Lameque, setenta vezes sete"' : 'Lamech: "Cain sevenfold; Lamech seventy-sevenfold"',                       cor: 'rgba(230,160,80,1)', indent: 1, emoji: '⚔️' },
+          { sym: "A'", ref: 'Gn 4:25–26', label: pt ? 'Nasce Sete: começa-se a invocar o nome do SENHOR' : 'Seth is born: people begin to call on the name of the LORD',                   cor: 'rgba(220,90,80,1)',  indent: 0, emoji: '🙏' },
+        ].map((row, i) => (
+          <div key={i} style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 6, paddingLeft: `calc(${row.indent} * clamp(6px, 2.5vw, 20px))` }}>
+            <div style={{ flexShrink: 0, width: 28, textAlign: 'center', fontFamily: 'monospace', fontWeight: 900, fontSize: 'clamp(17px,2.0vw,19px)', color: row.cor }}>{row.sym}</div>
+            <div style={{ flexShrink: 0, fontSize: 19 }}>{row.emoji}</div>
+            <div style={{ flex: 1, padding: '7px 12px', borderRadius: 8, background: `${row.cor.replace('1)', '0.08)')}`, borderLeft: `3px solid ${row.cor.replace('1)', '0.50)')}` }}>
+              <span style={{ fontSize: 'clamp(15px,1.7vw,17px)', color: row.cor.replace('1)', '0.70)'), fontWeight: 700, marginRight: 8 }}>{row.ref}</span>
+              <span style={{ fontSize: 'clamp(17px,2.0vw,19px)', color: 'rgba(255,255,255,0.85)' }}>{row.label}</span>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      {/* ── 4 MOVIMENTOS ── */}
+      <div style={{ fontSize: 'clamp(15px,1.6vw,16px)', fontWeight: 900, letterSpacing: '0.24em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.40)', marginBottom: 14 }}>
+        📐 {pt ? 'Divisões Expositivas do Sermão' : 'Expository Sermon Divisions'}
+      </div>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(280px,100%),1fr))', gap: 14, marginBottom: 28 }}>
+        {MOVES.map((mv) => (
+          <div key={mv.num} style={{ borderRadius: 16, background: mv.corL, border: `1px solid ${mv.corB}`, overflow: 'hidden' }}>
+            {/* Cabeçalho colorido */}
+            <div style={{ padding: '12px 16px', background: mv.corB, display: 'flex', alignItems: 'center', gap: 10 }}>
+              <span style={{ fontSize: 24 }}>{mv.emoji}</span>
+              <div>
+                <div style={{ fontSize: 'clamp(15px,1.6vw,16px)', fontWeight: 900, letterSpacing: '0.18em', textTransform: 'uppercase', color: mv.cor }}>
+                  {pt ? 'Movimento' : 'Movement'} {mv.num} · {mv.sym}
+                </div>
+                <div style={{ fontSize: 'clamp(15px,1.7vw,17px)', color: 'rgba(255,255,255,0.55)' }}>{mv.ref}</div>
+              </div>
+            </div>
+            <div style={{ padding: '14px 16px' }}>
+              <div style={{ fontSize: 'clamp(19px,2.3vw,21px)', fontWeight: 800, color: '#fff', lineHeight: 1.35, marginBottom: 4 }}>{mv.title}</div>
+              <div style={{ fontSize: 'clamp(16px,1.8vw,18px)', color: mv.cor.replace('1)', '0.75)'), fontStyle: 'italic', marginBottom: 12 }}>{mv.sub}</div>
+              {/* Chave exegética */}
+              <div style={{ padding: '8px 12px', borderRadius: 8, background: 'rgba(0,0,0,0.30)', borderLeft: `3px solid ${mv.corB}`, marginBottom: 10 }}>
+                <div style={{ fontSize: 'clamp(14px,1.5vw,15px)', fontWeight: 900, letterSpacing: '0.18em', textTransform: 'uppercase', color: mv.cor, marginBottom: 4 }}>🔑 {pt ? 'Chave' : 'Key'}</div>
+                <div style={{ fontSize: 'clamp(16px,1.8vw,18px)', color: 'rgba(255,255,255,0.78)', lineHeight: 1.60 }}>{mv.key}</div>
+              </div>
+              {/* Aplicação */}
+              <div style={{ padding: '8px 12px', borderRadius: 8, background: 'rgba(255,255,255,0.04)', borderLeft: `3px solid ${mv.cor.replace('1)', '0.40)')}` }}>
+                <div style={{ fontSize: 'clamp(14px,1.5vw,15px)', fontWeight: 900, letterSpacing: '0.18em', textTransform: 'uppercase', color: mv.cor, marginBottom: 4 }}>🛠 {pt ? 'Aplicação' : 'Application'}</div>
+                <div style={{ fontSize: 'clamp(16px,1.8vw,18px)', color: 'rgba(255,255,255,0.70)', lineHeight: 1.60, fontStyle: 'italic' }}>{mv.app}</div>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      {/* ── EIXO CRISTOLÓGICO ── */}
+      <div style={{ borderRadius: 16, background: 'rgba(255,255,255,0.02)', border: '1px solid rgba(255,255,255,0.08)', padding: 'clamp(21px,3.2vw,26px)', marginBottom: 20 }}>
+        <div style={{ fontSize: 'clamp(15px,1.6vw,16px)', fontWeight: 900, letterSpacing: '0.24em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.40)', marginBottom: 16 }}>
+          ✝️ {pt ? 'Eixo Cristológico · AT → NT' : 'Christological Axis · OT → NT'}
+        </div>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(200px,100%),1fr))', gap: 10 }}>
+          {[
+            { at: pt ? 'O sangue de Abel clama da terra (Gn 4:10)' : 'Abel\'s blood cries from the ground (Gen 4:10)', nt: pt ? 'O sangue de Cristo fala coisas superiores: perdão (Hb 12:24)' : 'Christ\'s blood speaks a better word: forgiveness (Heb 12:24)', cor: 'rgba(220,90,80,0.14)', emoji: '🩸' },
+            { at: pt ? 'Lameque: vingança setenta vezes sete (Gn 4:24)' : 'Lamech: vengeance seventy-sevenfold (Gen 4:24)', nt: pt ? 'Cristo: perdoar até setenta vezes sete (Mt 18:22)' : 'Christ: forgive seventy times seven (Matt 18:22)', cor: 'rgba(230,160,80,0.14)', emoji: '🤝' },
+            { at: pt ? 'Com Sete, invoca-se o nome do SENHOR (Gn 4:26)' : 'With Seth, people call on the LORD\'s name (Gen 4:26)', nt: pt ? 'Todo aquele que invocar o nome do Senhor será salvo (Rm 10:13)' : 'Everyone who calls on the name of the Lord will be saved (Rom 10:13)', cor: 'rgba(255,200,80,0.14)', emoji: '🙏' },
+          ].map((c, i) => (
+            <div key={i} style={{ borderRadius: 12, background: c.cor, border: '1px solid rgba(255,255,255,0.07)', padding: '12px 14px' }}>
+              <div style={{ fontSize: 21, marginBottom: 6 }}>{c.emoji}</div>
+              <div style={{ fontSize: 'clamp(15px,1.7vw,17px)', color: 'rgba(255,255,255,0.50)', marginBottom: 4 }}>AT: {c.at}</div>
+              <div style={{ fontSize: 'clamp(17px,2.0vw,19px)', color: '#fff', fontWeight: 700, lineHeight: 1.4 }}>NT: {c.nt}</div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* ── APLICAÇÃO ── */}
+      <div style={{ borderRadius: 16, background: 'rgba(255,255,255,0.02)', border: '1px solid rgba(255,255,255,0.08)', padding: 'clamp(21px,3.2vw,26px)', marginBottom: 20 }}>
+        <div style={{ fontSize: 'clamp(15px,1.6vw,16px)', fontWeight: 900, letterSpacing: '0.24em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.40)', marginBottom: 14 }}>
+          🛠️ {pt ? 'Aplicação por Público' : 'Application by Audience'}
+        </div>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+          {[
+            { pub: pt ? 'Igreja' : 'Church',             ref: 'Hb 11:4',  emoji: '⛪', app: pt ? 'Culto genuíno não é negociação com Deus: é resposta de fé ao Deus que nos amou primeiro.' : 'True worship is not bargaining with God: it is faith\'s response to the God who loved us first.', cor: 'rgba(220,90,80,0.20)' },
+            { pub: pt ? 'Famílias' : 'Families',         ref: 'Gn 4:26',  emoji: '🏠', app: pt ? 'Lares sem culto formam filhos talentosos e órfãos de Deus. Invoque o nome do SENHOR no centro da casa.' : 'Homes without worship raise gifted children who are orphans of God. Call on the LORD\'s name at the center of the home.', cor: 'rgba(255,200,80,0.20)' },
+            { pub: pt ? 'Discípulos' : 'Disciples',      ref: 'Gn 4:7',   emoji: '🛡️', app: pt ? 'O pecado não dominado hoje é a destruição de amanhã. Leve a ira e a inveja a Deus enquanto ainda estão à porta.' : 'Sin unmastered today is tomorrow\'s destruction. Bring anger and envy to God while they are still at the door.', cor: 'rgba(230,160,80,0.20)' },
+          ].map((a, i) => (
+            <div key={i} style={{ display: 'flex', gap: 12, alignItems: 'flex-start', padding: '10px 14px', borderRadius: 10, background: a.cor, border: '1px solid rgba(255,255,255,0.06)' }}>
+              <span style={{ fontSize: 23, flexShrink: 0 }}>{a.emoji}</span>
+              <div>
+                <div style={{ fontSize: 'clamp(15px,1.6vw,16px)', fontWeight: 900, letterSpacing: '0.14em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.60)', marginBottom: 3 }}>{a.pub} · {a.ref}</div>
+                <div style={{ fontSize: 'clamp(17px,2.0vw,19px)', color: 'rgba(255,255,255,0.85)', lineHeight: 1.60 }}>{a.app}</div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* ── CONCLUSÃO / APELO ── */}
+      <div style={{ borderRadius: 16, background: 'linear-gradient(135deg,rgba(255,200,80,0.12),rgba(80,200,255,0.08))', border: '1.5px solid rgba(255,200,80,0.35)', padding: 'clamp(21px,3.2vw,30px)' }}>
+        <div style={{ fontSize: 'clamp(15px,1.6vw,16px)', fontWeight: 900, letterSpacing: '0.24em', textTransform: 'uppercase', color: 'rgba(255,200,80,0.85)', marginBottom: 12 }}>🏁 {pt ? 'Conclusão e Apelo' : 'Conclusion and Appeal'}</div>
+        <p style={{ fontSize: 'clamp(17px,2.2vw,19px)', color: 'rgba(255,255,255,0.85)', lineHeight: 1.75, margin: '0 0 14px' }}>
+          {pt
+            ? 'Toda família depois do Éden conhece um altar recusado e um sangue que clama. Mas Deus ainda pergunta, a Caim e a nós, antes que o pecado se consuma. Quando parecia restar só a linhagem do homicida, Deus deu Sete, e com ele o povo que invoca o seu nome. Em Cristo essa linhagem chega ao ápice: o Inocente morto cujo sangue fala não de vingança, mas de perdão.'
+            : 'Every family after Eden knows a rejected altar and blood that cries out. But God still asks, Cain and us, before sin is finished. When only the murderer\'s line seemed left, God gave Seth, and with him a people who call on His name. In Christ that line reaches its peak: the slain Innocent whose blood speaks not of vengeance but of forgiveness.'}
+        </p>
+        <div style={{ padding: '14px 18px', borderRadius: 12, background: 'rgba(255,200,80,0.15)', border: '1px solid rgba(255,200,80,0.30)' }}>
+          <p style={{ fontWeight: 800, color: '#fff', margin: 0, fontSize: 'clamp(17px,2.2vw,19px)', lineHeight: 1.65 }}>
+            {pt
+              ? '🙌 Apelo: Domine o pecado que está à porta, reconcilie-se com o seu irmão e invoque o nome do SENHOR, porque todo aquele que o invocar será salvo.'
+              : '🙌 Appeal: Master the sin at the door, be reconciled to your brother and call on the name of the LORD, for everyone who calls on Him will be saved.'}
+          </p>
+        </div>
+      </div>
+
+    </div>
+  );
+}
+
+// ─── Infográfico Card 6 (Gênesis 5:1–32) ──────────────────────────────────────────────
+function InfograficoGenesis6Section({ pt }: { pt: boolean }) {
+  const MOVES = [
+    {
+      num: 'I', sym: 'A ↔ A\'', ref: 'Gn 5:1–3 / 5:28–32',
+      title: pt ? 'A Imagem Preservada' : 'The Image Preserved',
+      sub: pt ? 'E o consolo prometido' : 'And the promised comfort',
+      emoji: '🪞',
+      key: pt ? 'tselem: Adão gera filho "à sua semelhança, conforme a sua imagem" (5:3) — a queda não apagou a imagem. noach / yenachamenu: Noé, "este nos consolará" da terra amaldiçoada (5:29; cf. 3:17).' : 'tselem: Adam fathers a son "in his likeness, after his image" (5:3) — the fall did not erase the image. noach / yenachamenu: Noah, "this one shall comfort us" from the cursed ground (5:29; cf. 3:17).',
+      app: pt ? 'Toda pessoa carrega a imagem de Deus: ninguém está fora da dignidade nem da responsabilidade.' : 'Every person bears God\'s image: no one is outside dignity or responsibility.',
+      cor: 'rgba(150,130,255,1)', corL: 'rgba(150,130,255,0.10)', corB: 'rgba(150,130,255,0.30)',
+    },
+    {
+      num: 'II', sym: 'B ↔ B\'', ref: 'Gn 5:4–20 / 5:25–27',
+      title: pt ? 'O Refrão "e Morreu"' : 'The Refrain "and He Died"',
+      sub: pt ? 'O salário do pecado escrito na história' : 'The wages of sin written in history',
+      emoji: '⏳',
+      key: pt ? 'vayyamot ("e morreu"): cumprimento de 2:17 geração após geração. Matusalém, 969 anos, a vida mais longa — "e morreu" (5:27). A morte não poupa ninguém.' : 'vayyamot ("and he died"): the fulfillment of 2:17 generation after generation. Methuselah, 969 years, the longest life — "and he died" (5:27). Death spares no one.',
+      app: pt ? 'Conte os seus dias (Sl 90:12): lembrar a morte é sobriedade que leva a Cristo.' : 'Number your days (Ps 90:12): remembering death is sobriety that leads to Christ.',
+      cor: 'rgba(170,170,190,1)', corL: 'rgba(170,170,190,0.10)', corB: 'rgba(170,170,190,0.30)',
+    },
+    {
+      num: 'III', sym: 'CENTRO ◉', ref: 'Gn 5:21–24',
+      title: pt ? 'Enoque Andou com Deus' : 'Enoch Walked with God',
+      sub: pt ? 'E não foi achado' : 'And was not found',
+      emoji: '🚶',
+      key: pt ? 'hithallek: andar contínuo, um modo de vida (cf. Noé, 6:9). Trezentos anos, com filhos e filhas. Sem vayyamot: "já não era, porque Deus o tomou (laqach)". O sétimo desde Adão (Jd 14).' : 'hithallek: continual walking, a way of life (cf. Noah, 6:9). Three hundred years, with sons and daughters. No vayyamot: "he was not, for God took him (laqach)". The seventh from Adam (Jude 14).',
+      app: pt ? 'Ande com Deus no ritmo diário — casa, trabalho, filhos —, não só nas crises.' : 'Walk with God in the daily rhythm — home, work, children —, not only in crises.',
+      cor: 'rgba(255,200,80,1)', corL: 'rgba(255,200,80,0.12)', corB: 'rgba(255,200,80,0.35)',
+    },
+  ];
+
+  return (
+    <div style={{ paddingBottom: 48 }}>
+
+      {/* ── HERO ── */}
+      <div style={{ borderRadius: 20, background: 'linear-gradient(135deg,rgba(150,130,255,0.14) 0%,rgba(255,200,80,0.08) 100%)', border: '1px solid rgba(150,130,255,0.35)', padding: 'clamp(24px,4vw,36px)', marginBottom: 28, textAlign: 'center' }}>
+        <div style={{ fontSize: 'clamp(48px,8vw,72px)', lineHeight: 1, marginBottom: 10, filter: 'drop-shadow(0 0 20px rgba(150,130,255,0.50))' }}>🚶</div>
+        <div style={{ fontSize: 'clamp(15px,1.6vw,16px)', fontWeight: 900, letterSpacing: '0.28em', textTransform: 'uppercase', color: 'rgba(180,165,255,0.90)', marginBottom: 8 }}>Gênesis 5:1–32 · Perícope 06 · {pt ? 'Dia 6' : 'Day 6'}</div>
+        <div style={{ fontSize: 'clamp(22px,3.8vw,32px)', fontWeight: 900, color: '#fff', lineHeight: 1.25, marginBottom: 8 }}>
+          {pt ? 'Andou com Deus' : 'He Walked with God'}
+        </div>
+        <div style={{ fontSize: 'clamp(18px,2.4vw,21px)', color: 'rgba(255,255,255,0.55)', fontStyle: 'italic', marginBottom: 16 }}>
+          {pt ? 'A Vida que Rompe o Refrão da Morte' : 'The Life That Breaks Death\'s Refrain'}
+        </div>
+        <div style={{ display: 'inline-flex', flexWrap: 'wrap', gap: 8, justifyContent: 'center' }}>
+          {['Pentateuco', pt ? 'Genealogia' : 'Genealogy', pt ? 'Imagem de Deus' : 'Image of God', pt ? 'Andar com Deus' : 'Walking with God'].map(t => (
+            <span key={t} style={{ fontSize: 'clamp(15px,1.7vw,17px)', fontWeight: 700, padding: '3px 12px', borderRadius: 99, background: 'rgba(150,130,255,0.14)', border: '1px solid rgba(150,130,255,0.35)', color: 'rgba(190,180,255,0.95)' }}>{t}</span>
+          ))}
+        </div>
+      </div>
+
+      {/* ── BIG IDEA ── */}
+      <div style={{ borderRadius: 16, background: 'linear-gradient(135deg,rgba(255,200,80,0.10),rgba(80,200,255,0.07))', border: '1.5px solid rgba(255,200,80,0.35)', padding: '20px 24px', marginBottom: 20 }}>
+        <div style={{ fontSize: 'clamp(15px,1.6vw,16px)', fontWeight: 900, letterSpacing: '0.24em', textTransform: 'uppercase', color: 'rgba(255,200,80,0.85)', marginBottom: 8 }}>💡 {pt ? 'Big Idea · Tema Central' : 'Big Idea · Central Theme'}</div>
+        <p style={{ fontSize: 'clamp(19px,2.4vw,22px)', fontWeight: 800, color: '#fff', lineHeight: 1.70, margin: 0 }}>
+          {pt
+            ? 'No coração de uma genealogia marcada pelo refrão "e morreu", Enoque rompe o ciclo: andar com Deus pela fé é o caminho que a morte não pode conter.'
+            : 'At the heart of a genealogy marked by the refrain "and he died", Enoch breaks the cycle: walking with God by faith is the path death cannot hold.'}
+        </p>
+      </div>
+
+      {/* ── PERGUNTA + PROPOSIÇÃO ── */}
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(260px,100%),1fr))', gap: 14, marginBottom: 28 }}>
+        <div style={{ borderRadius: 14, background: 'rgba(255,100,100,0.06)', border: '1px solid rgba(255,100,100,0.22)', padding: '18px 20px' }}>
+          <div style={{ fontSize: 'clamp(15px,1.6vw,16px)', fontWeight: 900, letterSpacing: '0.22em', textTransform: 'uppercase', color: 'rgba(255,140,140,0.85)', marginBottom: 8 }}>❓ {pt ? 'Pergunta Central' : 'Central Question'}</div>
+          <p style={{ fontSize: 'clamp(18px,2.2vw,20px)', color: 'rgba(255,210,210,0.90)', lineHeight: 1.70, fontStyle: 'italic', margin: 0 }}>
+            {pt
+              ? '"Como Deus preserva a esperança da vida em meio à genealogia da morte?"'
+              : '"How does God preserve the hope of life in the midst of the genealogy of death?"'}
+          </p>
+        </div>
+        <div style={{ borderRadius: 14, background: 'rgba(255,200,80,0.08)', border: '1px solid rgba(255,200,80,0.30)', padding: '18px 20px' }}>
+          <div style={{ fontSize: 'clamp(15px,1.6vw,16px)', fontWeight: 900, letterSpacing: '0.22em', textTransform: 'uppercase', color: 'rgba(255,200,80,0.85)', marginBottom: 8 }}>⚡ {pt ? 'Proposição' : 'Proposition'}</div>
+          <p style={{ fontSize: 'clamp(18px,2.2vw,20px)', fontWeight: 700, color: '#fff', lineHeight: 1.70, margin: 0 }}>
+            {pt
+              ? 'Em meio à genealogia da morte, Deus preserva a esperança da vida: guarda a sua imagem, expõe o salário do pecado e toma para si quem anda com Ele.'
+              : 'In the midst of the genealogy of death, God preserves the hope of life: He keeps His image, exposes the wages of sin and takes to Himself the one who walks with Him.'}
+          </p>
+        </div>
+      </div>
+
+      {/* ── QUIASMA VISUAL ── */}
+      <div style={{ borderRadius: 16, background: 'rgba(255,255,255,0.02)', border: '1px solid rgba(255,255,255,0.08)', padding: 'clamp(21px,3.2vw,30px)', marginBottom: 28 }}>
+        <div style={{ fontSize: 'clamp(15px,1.6vw,16px)', fontWeight: 900, letterSpacing: '0.24em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.45)', marginBottom: 20, textAlign: 'center' }}>
+          🔄 {pt ? 'Estrutura Quiástica · Gênesis 5:1–32' : 'Chiastic Structure · Genesis 5:1–32'}
+        </div>
+        {[
+          { sym: 'A',  ref: 'Gn 5:1–3',   label: pt ? 'Adão gera Sete "à sua semelhança, conforme a sua imagem"' : 'Adam fathers Seth "in his likeness, after his image"',                cor: 'rgba(150,130,255,1)', indent: 0, emoji: '🪞' },
+          { sym: 'B',  ref: 'Gn 5:4–20',  label: pt ? '"Viveu... gerou filhos e filhas... e morreu" (de Adão a Jarede)' : '"He lived... fathered sons and daughters... and he died" (Adam to Jared)', cor: 'rgba(170,170,190,1)', indent: 1, emoji: '⏳' },
+          { sym: '◉',  ref: 'Gn 5:21–24', label: pt ? '⭐ Enoque andou com Deus e já não era, porque Deus o tomou (FOCO)' : '⭐ Enoch walked with God, and he was not, for God took him (FOCUS)',      cor: 'rgba(255,200,80,1)',  indent: 2, emoji: '🚶' },
+          { sym: "B'", ref: 'Gn 5:25–27', label: pt ? 'Matusalém: 969 anos "e morreu"' : 'Methuselah: 969 years "and he died"',                                                  cor: 'rgba(170,170,190,1)', indent: 1, emoji: '🕯️' },
+          { sym: "A'", ref: 'Gn 5:28–32', label: pt ? 'Noé: "este nos consolará" da terra amaldiçoada' : 'Noah: "this one shall comfort us" from the cursed ground',                cor: 'rgba(150,130,255,1)', indent: 0, emoji: '🕊️' },
+        ].map((row, i) => (
+          <div key={i} style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 6, paddingLeft: `calc(${row.indent} * clamp(6px, 2.5vw, 20px))` }}>
+            <div style={{ flexShrink: 0, width: 28, textAlign: 'center', fontFamily: 'monospace', fontWeight: 900, fontSize: 'clamp(17px,2.0vw,19px)', color: row.cor }}>{row.sym}</div>
+            <div style={{ flexShrink: 0, fontSize: 19 }}>{row.emoji}</div>
+            <div style={{ flex: 1, padding: '7px 12px', borderRadius: 8, background: `${row.cor.replace('1)', '0.08)')}`, borderLeft: `3px solid ${row.cor.replace('1)', '0.50)')}` }}>
+              <span style={{ fontSize: 'clamp(15px,1.7vw,17px)', color: row.cor.replace('1)', '0.70)'), fontWeight: 700, marginRight: 8 }}>{row.ref}</span>
+              <span style={{ fontSize: 'clamp(17px,2.0vw,19px)', color: 'rgba(255,255,255,0.85)' }}>{row.label}</span>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      {/* ── 4 MOVIMENTOS ── */}
+      <div style={{ fontSize: 'clamp(15px,1.6vw,16px)', fontWeight: 900, letterSpacing: '0.24em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.40)', marginBottom: 14 }}>
+        📐 {pt ? 'Divisões Expositivas do Sermão' : 'Expository Sermon Divisions'}
+      </div>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(280px,100%),1fr))', gap: 14, marginBottom: 28 }}>
+        {MOVES.map((mv) => (
+          <div key={mv.num} style={{ borderRadius: 16, background: mv.corL, border: `1px solid ${mv.corB}`, overflow: 'hidden' }}>
+            {/* Cabeçalho colorido */}
+            <div style={{ padding: '12px 16px', background: mv.corB, display: 'flex', alignItems: 'center', gap: 10 }}>
+              <span style={{ fontSize: 24 }}>{mv.emoji}</span>
+              <div>
+                <div style={{ fontSize: 'clamp(15px,1.6vw,16px)', fontWeight: 900, letterSpacing: '0.18em', textTransform: 'uppercase', color: mv.cor }}>
+                  {pt ? 'Movimento' : 'Movement'} {mv.num} · {mv.sym}
+                </div>
+                <div style={{ fontSize: 'clamp(15px,1.7vw,17px)', color: 'rgba(255,255,255,0.55)' }}>{mv.ref}</div>
+              </div>
+            </div>
+            <div style={{ padding: '14px 16px' }}>
+              <div style={{ fontSize: 'clamp(19px,2.3vw,21px)', fontWeight: 800, color: '#fff', lineHeight: 1.35, marginBottom: 4 }}>{mv.title}</div>
+              <div style={{ fontSize: 'clamp(16px,1.8vw,18px)', color: mv.cor.replace('1)', '0.75)'), fontStyle: 'italic', marginBottom: 12 }}>{mv.sub}</div>
+              {/* Chave exegética */}
+              <div style={{ padding: '8px 12px', borderRadius: 8, background: 'rgba(0,0,0,0.30)', borderLeft: `3px solid ${mv.corB}`, marginBottom: 10 }}>
+                <div style={{ fontSize: 'clamp(14px,1.5vw,15px)', fontWeight: 900, letterSpacing: '0.18em', textTransform: 'uppercase', color: mv.cor, marginBottom: 4 }}>🔑 {pt ? 'Chave' : 'Key'}</div>
+                <div style={{ fontSize: 'clamp(16px,1.8vw,18px)', color: 'rgba(255,255,255,0.78)', lineHeight: 1.60 }}>{mv.key}</div>
+              </div>
+              {/* Aplicação */}
+              <div style={{ padding: '8px 12px', borderRadius: 8, background: 'rgba(255,255,255,0.04)', borderLeft: `3px solid ${mv.cor.replace('1)', '0.40)')}` }}>
+                <div style={{ fontSize: 'clamp(14px,1.5vw,15px)', fontWeight: 900, letterSpacing: '0.18em', textTransform: 'uppercase', color: mv.cor, marginBottom: 4 }}>🛠 {pt ? 'Aplicação' : 'Application'}</div>
+                <div style={{ fontSize: 'clamp(16px,1.8vw,18px)', color: 'rgba(255,255,255,0.70)', lineHeight: 1.60, fontStyle: 'italic' }}>{mv.app}</div>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      {/* ── EIXO CRISTOLÓGICO ── */}
+      <div style={{ borderRadius: 16, background: 'rgba(255,255,255,0.02)', border: '1px solid rgba(255,255,255,0.08)', padding: 'clamp(21px,3.2vw,26px)', marginBottom: 20 }}>
+        <div style={{ fontSize: 'clamp(15px,1.6vw,16px)', fontWeight: 900, letterSpacing: '0.24em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.40)', marginBottom: 16 }}>
+          ✝️ {pt ? 'Eixo Cristológico · AT → NT' : 'Christological Axis · OT → NT'}
+        </div>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(200px,100%),1fr))', gap: 10 }}>
+          {[
+            { at: pt ? 'Enoque não vê a morte: "Deus o tomou" (Gn 5:24)' : 'Enoch does not see death: "God took him" (Gen 5:24)', nt: pt ? 'Cristo, primícias da ressurreição; os seus serão transformados (1Co 15:20, 51)' : 'Christ, firstfruits of the resurrection; His people will be changed (1 Cor 15:20, 51)', cor: 'rgba(255,200,80,0.14)', emoji: '🚶' },
+            { at: pt ? 'O refrão "e morreu" (Gn 5:5–27)' : 'The refrain "and he died" (Gen 5:5–27)', nt: pt ? 'Em Adão todos morrem; em Cristo todos serão vivificados (1Co 15:22)' : 'In Adam all die; in Christ all will be made alive (1 Cor 15:22)', cor: 'rgba(170,170,190,0.14)', emoji: '⏳' },
+            { at: pt ? 'Noé: "este nos consolará" (Gn 5:29)' : 'Noah: "this one shall comfort us" (Gen 5:29)', nt: pt ? 'Cristo dá descanso; na nova criação não haverá maldição (Mt 11:28; Ap 22:3)' : 'Christ gives rest; in the new creation there is no curse (Matt 11:28; Rev 22:3)', cor: 'rgba(150,130,255,0.14)', emoji: '🕊️' },
+          ].map((c, i) => (
+            <div key={i} style={{ borderRadius: 12, background: c.cor, border: '1px solid rgba(255,255,255,0.07)', padding: '12px 14px' }}>
+              <div style={{ fontSize: 21, marginBottom: 6 }}>{c.emoji}</div>
+              <div style={{ fontSize: 'clamp(15px,1.7vw,17px)', color: 'rgba(255,255,255,0.50)', marginBottom: 4 }}>AT: {c.at}</div>
+              <div style={{ fontSize: 'clamp(17px,2.0vw,19px)', color: '#fff', fontWeight: 700, lineHeight: 1.4 }}>NT: {c.nt}</div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* ── APLICAÇÃO ── */}
+      <div style={{ borderRadius: 16, background: 'rgba(255,255,255,0.02)', border: '1px solid rgba(255,255,255,0.08)', padding: 'clamp(21px,3.2vw,26px)', marginBottom: 20 }}>
+        <div style={{ fontSize: 'clamp(15px,1.6vw,16px)', fontWeight: 900, letterSpacing: '0.24em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.40)', marginBottom: 14 }}>
+          🛠️ {pt ? 'Aplicação por Público' : 'Application by Audience'}
+        </div>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+          {[
+            { pub: pt ? 'Igreja' : 'Church',             ref: '1Co 15:55', emoji: '⛪', app: pt ? 'Pregue a mortalidade com honestidade e a ressurreição com alegria: Cristo venceu o "e morreu".' : 'Preach mortality honestly and resurrection joyfully: Christ has defeated "and he died".', cor: 'rgba(255,200,80,0.20)' },
+            { pub: pt ? 'Famílias' : 'Families',         ref: 'Gn 5:22',   emoji: '🏠', app: pt ? 'Enoque andou com Deus enquanto criava filhos. Pais que caminham com Deus deixam herança espiritual.' : 'Enoch walked with God while raising children. Parents who walk with God leave a spiritual legacy.', cor: 'rgba(150,130,255,0.20)' },
+            { pub: pt ? 'Discípulos' : 'Disciples',      ref: 'Hb 11:6',   emoji: '📖', app: pt ? 'Troque os picos de experiência pelo ritmo diário de Palavra, oração e obediência: sem fé é impossível agradar a Deus.' : 'Trade spiritual highs for a daily rhythm of Word, prayer and obedience: without faith it is impossible to please God.', cor: 'rgba(170,170,190,0.20)' },
+          ].map((a, i) => (
+            <div key={i} style={{ display: 'flex', gap: 12, alignItems: 'flex-start', padding: '10px 14px', borderRadius: 10, background: a.cor, border: '1px solid rgba(255,255,255,0.06)' }}>
+              <span style={{ fontSize: 23, flexShrink: 0 }}>{a.emoji}</span>
+              <div>
+                <div style={{ fontSize: 'clamp(15px,1.6vw,16px)', fontWeight: 900, letterSpacing: '0.14em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.60)', marginBottom: 3 }}>{a.pub} · {a.ref}</div>
+                <div style={{ fontSize: 'clamp(17px,2.0vw,19px)', color: 'rgba(255,255,255,0.85)', lineHeight: 1.60 }}>{a.app}</div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* ── CONCLUSÃO / APELO ── */}
+      <div style={{ borderRadius: 16, background: 'linear-gradient(135deg,rgba(255,200,80,0.12),rgba(80,200,255,0.08))', border: '1.5px solid rgba(255,200,80,0.35)', padding: 'clamp(21px,3.2vw,30px)' }}>
+        <div style={{ fontSize: 'clamp(15px,1.6vw,16px)', fontWeight: 900, letterSpacing: '0.24em', textTransform: 'uppercase', color: 'rgba(255,200,80,0.85)', marginBottom: 12 }}>🏁 {pt ? 'Conclusão e Apelo' : 'Conclusion and Appeal'}</div>
+        <p style={{ fontSize: 'clamp(17px,2.2vw,19px)', color: 'rgba(255,255,255,0.85)', lineHeight: 1.75, margin: '0 0 14px' }}>
+          {pt
+            ? 'Gênesis 5 toca o sino da morte oito vezes: "viveu... gerou... e morreu". Mas, no meio da lista, o sino se cala: "Deus o tomou". Há um caminho que atravessa a genealogia da morte sem terminar nela: andar com Deus pela fé, o caminho que Cristo abriu com a sua morte e ressurreição.'
+            : 'Genesis 5 tolls the bell of death eight times: "he lived... fathered... and he died". But in the middle of the list the bell falls silent: "God took him". There is a path through the genealogy of death that does not end in it: walking with God by faith, the path Christ opened by His death and resurrection.'}
+        </p>
+        <div style={{ padding: '14px 18px', borderRadius: 12, background: 'rgba(255,200,80,0.15)', border: '1px solid rgba(255,200,80,0.30)' }}>
+          <p style={{ fontWeight: 800, color: '#fff', margin: 0, fontSize: 'clamp(17px,2.2vw,19px)', lineHeight: 1.65 }}>
+            {pt
+              ? '🙌 Apelo: Comece hoje a andar com Deus — um passo de cada vez, todos os dias. Em Cristo, a última palavra sobre a sua vida não será "e morreu", mas "Deus o tomou".'
+              : '🙌 Appeal: Begin today to walk with God — one step at a time, every day. In Christ, the last word over your life will not be "and he died", but "God took him".'}
+          </p>
+        </div>
+      </div>
+
+    </div>
+  );
+}
+
+// ─── Infográfico Card 7 (Gênesis 6:1–8:22) ──────────────────────────────────────────────
+function InfograficoGenesis7Section({ pt }: { pt: boolean }) {
+  const MOVES = [
+    {
+      num: 'I', sym: 'A ↔ A\'', ref: 'Gn 6:1–8 / 8:21–22',
+      title: pt ? 'A Maldade e a Paciência' : 'The Wickedness and the Patience',
+      sub: pt ? 'O juízo não é surpresa' : 'Judgment is no surprise',
+      emoji: '🌑',
+      key: pt ? '"Todo desígnio do seu coração era continuamente mau" (6:5) ecoa em 8:21. vayyinnachem: Deus se entristece (6:6). Noé acha chen, graça (6:8), antes de ser chamado justo (6:9).' : '"Every intention of his heart was only evil continually" (6:5) echoes in 8:21. vayyinnachem: God is grieved (6:6). Noah finds chen, grace (6:8), before he is called righteous (6:9).',
+      app: pt ? 'Não confunda a demora do juízo com indiferença: hoje é tempo de achar graça (2Pe 3:9).' : 'Do not mistake delayed judgment for indifference: today is the time to find grace (2 Pet 3:9).',
+      cor: 'rgba(80,170,230,1)', corL: 'rgba(80,170,230,0.10)', corB: 'rgba(80,170,230,0.30)',
+    },
+    {
+      num: 'II', sym: 'B ↔ B\'', ref: 'Gn 6:9–7:4 / 8:15–20',
+      title: pt ? 'A Palavra que Constrói' : 'The Word That Builds',
+      sub: pt ? 'E a palavra que liberta' : 'And the word that sets free',
+      emoji: '🛠️',
+      key: pt ? 'tevah: a arca (6:14), palavra que só reaparece no cesto de Moisés (Êx 2:3). "Assim fez Noé, consoante a tudo" (6:22). Ele só sai sob ordem (8:16) e levanta o primeiro altar (8:20).' : 'tevah: the ark (6:14), a word that reappears only in Moses\' basket (Ex 2:3). "Noah did this; he did all" (6:22). He leaves only when commanded (8:16) and builds the first altar (8:20).',
+      app: pt ? 'Construa a arca que Deus mandou, mesmo sem nuvens no céu, e termine cada livramento num altar.' : 'Build the ark God commanded, even under a clear sky, and end every deliverance at an altar.',
+      cor: 'rgba(110,200,170,1)', corL: 'rgba(110,200,170,0.10)', corB: 'rgba(110,200,170,0.30)',
+    },
+    {
+      num: 'III', sym: 'C ↔ C\'', ref: 'Gn 7:5–9 / 8:13–14',
+      title: pt ? 'A Casa que Entra' : 'The Household That Enters',
+      sub: pt ? 'E o tempo que Deus marca' : 'And the time God sets',
+      emoji: '🏠',
+      key: pt ? '"Entra na arca, tu e toda a tua casa" (7:1). Seiscentos anos (7:6) e seiscentos e um (8:13): a vida de Noé é o calendário do juízo e do recomeço.' : '"Go into the ark, you and all your household" (7:1). Six hundred years (7:6) and six hundred and one (8:13): Noah\'s life is the calendar of judgment and new beginning.',
+      app: pt ? 'Leve a sua casa para a arca: a fé não é assunto privado.' : 'Bring your household into the ark: faith is not a private matter.',
+      cor: 'rgba(150,140,240,1)', corL: 'rgba(150,140,240,0.10)', corB: 'rgba(150,140,240,0.30)',
+    },
+    {
+      num: 'IV', sym: 'D ↔ D\'', ref: 'Gn 7:10–11 / 8:10–12',
+      title: pt ? 'Os Sete Dias' : 'The Seven Days',
+      sub: pt ? 'O silêncio antes do juízo e antes da paz' : 'The silence before judgment and before peace',
+      emoji: '🕊️',
+      key: pt ? 'Sete dias de espera com a arca pronta (7:10): última janela de misericórdia. Sete dias e a folha de oliveira; mais sete, e a pomba não volta (8:10–12).' : 'Seven days of waiting with the ark ready (7:10): a last window of mercy. Seven days and the olive leaf; seven more, and the dove does not return (8:10–12).',
+      app: pt ? 'O silêncio de Deus não é ausência: procure a folha de oliveira.' : 'God\'s silence is not absence: look for the olive leaf.',
+      cor: 'rgba(230,160,90,1)', corL: 'rgba(230,160,90,0.10)', corB: 'rgba(230,160,90,0.30)',
+    },
+    {
+      num: 'V', sym: 'E ↔ E\'', ref: 'Gn 7:12–16 / 8:6–9',
+      title: pt ? 'Os Quarenta Dias' : 'The Forty Days',
+      sub: pt ? 'A porta fechada e a janela aberta' : 'The shut door and the opened window',
+      emoji: '🚪',
+      key: pt ? '"O SENHOR fechou a porta após ele" (7:16): a segurança vem da mão de Deus. Quarenta dias depois, Noé abre a janela e envia o corvo e a pomba (8:6–9).' : '"The LORD shut him in" (7:16): safety comes from God\'s hand. Forty days later, Noah opens the window and sends out the raven and the dove (8:6–9).',
+      app: pt ? 'Você está seguro não porque segura a porta, mas porque Deus a fechou.' : 'You are safe not because you hold the door, but because God shut it.',
+      cor: 'rgba(220,110,130,1)', corL: 'rgba(220,110,130,0.10)', corB: 'rgba(220,110,130,0.30)',
+    },
+    {
+      num: 'VI', sym: 'F ↔ F\'', ref: 'Gn 7:17–20 / 8:1–5',
+      title: pt ? 'As Montanhas' : 'The Mountains',
+      sub: pt ? 'Cobertas pelo juízo, reveladas pela graça' : 'Covered by judgment, revealed by grace',
+      emoji: '⛰️',
+      key: pt ? '"Foram cobertos todos os altos montes" (7:19): o dilúvio desfaz a separação das águas (1:6–7). Deus faz soprar um vento, ruach (8:1; cf. 1:2), e "apareceram os cimos dos montes" (8:5).' : '"All the high mountains were covered" (7:19): the flood undoes the separation of the waters (1:6–7). God makes a wind, ruach, blow (8:1; cf. 1:2), and "the tops of the mountains were seen" (8:5).',
+      app: pt ? 'Não há montanha segura fora da arca: dinheiro, saúde e fama não resistem às águas.' : 'No mountain is safe outside the ark: money, health and fame cannot withstand the waters.',
+      cor: 'rgba(140,190,90,1)', corL: 'rgba(140,190,90,0.10)', corB: 'rgba(140,190,90,0.30)',
+    },
+    {
+      num: 'VII', sym: 'CENTRO ◉', ref: 'Gn 7:21–24 (8:1)',
+      title: pt ? 'Só o Remanescente' : 'Only the Remnant',
+      sub: pt ? 'E Deus se lembrou' : 'And God remembered',
+      emoji: '⛵',
+      key: pt ? '"Ficou somente Noé e os que com ele estavam na arca" (7:23). vayyizkor Elohim, "lembrou-se Deus" (8:1): lembrar é agir por fidelidade à aliança (cf. Êx 2:24).' : '"Only Noah was left, and those who were with him in the ark" (7:23). vayyizkor Elohim, "God remembered" (8:1): to remember is to act in covenant faithfulness (cf. Ex 2:24).',
+      app: pt ? 'As águas sobem, mas Deus se lembrou de você: quem está em Cristo está guardado.' : 'The waters rise, but God has remembered you: whoever is in Christ is kept.',
+      cor: 'rgba(255,200,80,1)', corL: 'rgba(255,200,80,0.10)', corB: 'rgba(255,200,80,0.30)',
+    },
+  ];
+
+  return (
+    <div style={{ paddingBottom: 48 }}>
+
+      {/* ── HERO ── */}
+      <div style={{ borderRadius: 20, background: 'linear-gradient(135deg,rgba(80,170,230,0.14) 0%,rgba(255,200,80,0.08) 100%)', border: '1px solid rgba(80,170,230,0.35)', padding: 'clamp(24px,4vw,36px)', marginBottom: 28, textAlign: 'center' }}>
+        <div style={{ fontSize: 'clamp(48px,8vw,72px)', lineHeight: 1, marginBottom: 10, filter: 'drop-shadow(0 0 20px rgba(80,170,230,0.50))' }}>⛵</div>
+        <div style={{ fontSize: 'clamp(15px,1.6vw,16px)', fontWeight: 900, letterSpacing: '0.28em', textTransform: 'uppercase', color: 'rgba(130,195,240,0.90)', marginBottom: 8 }}>Gênesis 6:1–8:22 · Perícope 07 · {pt ? 'Dia 7' : 'Day 7'}</div>
+        <div style={{ fontSize: 'clamp(22px,3.8vw,32px)', fontWeight: 900, color: '#fff', lineHeight: 1.25, marginBottom: 8 }}>
+          {pt ? 'Deus se Lembrou' : 'God Remembered'}
+        </div>
+        <div style={{ fontSize: 'clamp(18px,2.4vw,21px)', color: 'rgba(255,255,255,0.55)', fontStyle: 'italic', marginBottom: 16 }}>
+          {pt ? 'O Juízo que Preserva e Recria' : 'The Judgment That Preserves and Re-creates'}
+        </div>
+        <div style={{ display: 'inline-flex', flexWrap: 'wrap', gap: 8, justifyContent: 'center' }}>
+          {['Pentateuco', pt ? 'Juízo' : 'Judgment', pt ? 'Remanescente' : 'Remnant', pt ? 'Nova Criação' : 'New Creation'].map(t => (
+            <span key={t} style={{ fontSize: 'clamp(15px,1.7vw,17px)', fontWeight: 700, padding: '3px 12px', borderRadius: 99, background: 'rgba(80,170,230,0.14)', border: '1px solid rgba(80,170,230,0.35)', color: 'rgba(150,205,245,0.95)' }}>{t}</span>
+          ))}
+        </div>
+      </div>
+
+      {/* ── BIG IDEA ── */}
+      <div style={{ borderRadius: 16, background: 'linear-gradient(135deg,rgba(255,200,80,0.10),rgba(80,200,255,0.07))', border: '1.5px solid rgba(255,200,80,0.35)', padding: '20px 24px', marginBottom: 20 }}>
+        <div style={{ fontSize: 'clamp(15px,1.6vw,16px)', fontWeight: 900, letterSpacing: '0.24em', textTransform: 'uppercase', color: 'rgba(255,200,80,0.85)', marginBottom: 8 }}>💡 {pt ? 'Big Idea · Tema Central' : 'Big Idea · Central Theme'}</div>
+        <p style={{ fontSize: 'clamp(19px,2.4vw,22px)', fontWeight: 800, color: '#fff', lineHeight: 1.70, margin: 0 }}>
+          {pt
+            ? 'O Deus que decreta o dilúvio é o mesmo que preserva o remanescente na arca: o juízo divino nunca é um fim em si mesmo, mas instrumento de recriação do mundo para a glória de Deus.'
+            : 'The God who decrees the flood is the same who preserves the remnant in the ark: divine judgment is never an end in itself, but an instrument for re-creating the world for God\'s glory.'}
+        </p>
+      </div>
+
+      {/* ── PERGUNTA + PROPOSIÇÃO ── */}
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(260px,100%),1fr))', gap: 14, marginBottom: 28 }}>
+        <div style={{ borderRadius: 14, background: 'rgba(255,100,100,0.06)', border: '1px solid rgba(255,100,100,0.22)', padding: '18px 20px' }}>
+          <div style={{ fontSize: 'clamp(15px,1.6vw,16px)', fontWeight: 900, letterSpacing: '0.22em', textTransform: 'uppercase', color: 'rgba(255,140,140,0.85)', marginBottom: 8 }}>❓ {pt ? 'Pergunta Central' : 'Central Question'}</div>
+          <p style={{ fontSize: 'clamp(18px,2.2vw,20px)', color: 'rgba(255,210,210,0.90)', lineHeight: 1.70, fontStyle: 'italic', margin: 0 }}>
+            {pt
+              ? '"Como o juízo do dilúvio preserva o remanescente e recria o mundo?"'
+              : '"How does the judgment of the flood preserve the remnant and re-create the world?"'}
+          </p>
+        </div>
+        <div style={{ borderRadius: 14, background: 'rgba(255,200,80,0.08)', border: '1px solid rgba(255,200,80,0.30)', padding: '18px 20px' }}>
+          <div style={{ fontSize: 'clamp(15px,1.6vw,16px)', fontWeight: 900, letterSpacing: '0.22em', textTransform: 'uppercase', color: 'rgba(255,200,80,0.85)', marginBottom: 8 }}>⚡ {pt ? 'Proposição' : 'Proposition'}</div>
+          <p style={{ fontSize: 'clamp(18px,2.2vw,20px)', fontWeight: 700, color: '#fff', lineHeight: 1.70, margin: 0 }}>
+            {pt
+              ? 'No dilúvio, o juízo de Deus não destrói o seu plano: Deus expõe a maldade, chama à obediência da fé, lembra-se do remanescente e recria o mundo sob uma aliança de paciência.'
+              : 'In the flood, God\'s judgment does not destroy His plan: God exposes wickedness, calls to the obedience of faith, remembers the remnant and re-creates the world under a covenant of patience.'}
+          </p>
+        </div>
+      </div>
+
+      {/* ── QUIASMA VISUAL ── */}
+      <div style={{ borderRadius: 16, background: 'rgba(255,255,255,0.02)', border: '1px solid rgba(255,255,255,0.08)', padding: 'clamp(21px,3.2vw,30px)', marginBottom: 28 }}>
+        <div style={{ fontSize: 'clamp(15px,1.6vw,16px)', fontWeight: 900, letterSpacing: '0.24em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.45)', marginBottom: 20, textAlign: 'center' }}>
+          🔄 {pt ? 'Estrutura Quiástica · Gênesis 6:1–8:22' : 'Chiastic Structure · Genesis 6:1–8:22'}
+        </div>
+        {[
+          { sym: 'A', ref: 'Gn 6:1–8', label: pt ? 'Maldade do homem; Deus decide trazer o dilúvio' : 'Human wickedness; God resolves to send the flood', cor: 'rgba(80,170,230,1)', indent: 0, emoji: '🌑' },
+          { sym: 'B', ref: 'Gn 6:9–7:4', label: pt ? 'Palavras de Deus a Noé; Noé obedece e constrói a arca' : 'God\'s words to Noah; Noah obeys and builds the ark', cor: 'rgba(110,200,170,1)', indent: 1, emoji: '🛠️' },
+          { sym: 'C', ref: 'Gn 7:5–9', label: pt ? 'Noé, com seiscentos anos, entra na arca com a sua casa' : 'Noah, six hundred years old, enters the ark with his household', cor: 'rgba(150,140,240,1)', indent: 2, emoji: '🏠' },
+          { sym: 'D', ref: 'Gn 7:10–11', label: pt ? '"Passados sete dias", vêm as águas' : '"After seven days" the waters come', cor: 'rgba(230,160,90,1)', indent: 3, emoji: '🕊️' },
+          { sym: 'E', ref: 'Gn 7:12–16', label: pt ? 'Quarenta dias; "o SENHOR fechou a porta após ele"' : 'Forty days; "the LORD shut him in"', cor: 'rgba(220,110,130,1)', indent: 4, emoji: '🚪' },
+          { sym: 'F', ref: 'Gn 7:17–20', label: pt ? 'Todos os altos montes são cobertos' : 'All the high mountains are covered', cor: 'rgba(140,190,90,1)', indent: 5, emoji: '⛰️' },
+          { sym: '◉', ref: 'Gn 7:21–24', label: pt ? '⭐ Toda carne perece; só Noé e os da arca ficam (FOCO)' : '⭐ All flesh perishes; only Noah and those in the ark remain (FOCUS)', cor: 'rgba(255,200,80,1)', indent: 6, emoji: '⛵' },
+          { sym: 'F\'', ref: 'Gn 8:1–5', label: pt ? '"Lembrou-se Deus de Noé"; aparecem os cimos dos montes' : '"God remembered Noah"; the mountain tops appear', cor: 'rgba(140,190,90,1)', indent: 5, emoji: '⛰️' },
+          { sym: 'E\'', ref: 'Gn 8:6–9', label: pt ? 'Ao fim de quarenta dias, Noé abre a janela' : 'After forty days, Noah opens the window', cor: 'rgba(220,110,130,1)', indent: 4, emoji: '🪟' },
+          { sym: 'D\'', ref: 'Gn 8:10–12', label: pt ? 'Sete dias e a folha de oliveira; mais sete, e a pomba não volta' : 'Seven days and the olive leaf; seven more, and the dove does not return', cor: 'rgba(230,160,90,1)', indent: 3, emoji: '🕊️' },
+          { sym: 'C\'', ref: 'Gn 8:13–14', label: pt ? 'No ano seiscentos e um, as águas secam' : 'In the six hundred and first year, the waters dry up', cor: 'rgba(150,140,240,1)', indent: 2, emoji: '☀️' },
+          { sym: 'B\'', ref: 'Gn 8:15–20', label: pt ? 'Deus ordena a saída; Noé levanta um altar' : 'God commands the exit; Noah builds an altar', cor: 'rgba(110,200,170,1)', indent: 1, emoji: '🔥' },
+          { sym: 'A\'', ref: 'Gn 8:21–22', label: pt ? 'O coração continua mau; Deus promete não amaldiçoar mais a terra' : 'The heart is still evil; God promises never again to curse the ground', cor: 'rgba(80,170,230,1)', indent: 0, emoji: '🌈' },
+        ].map((row, i) => (
+          <div key={i} style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 6, paddingLeft: `calc(${row.indent} * clamp(6px, 2.5vw, 20px))` }}>
+            <div style={{ flexShrink: 0, width: 28, textAlign: 'center', fontFamily: 'monospace', fontWeight: 900, fontSize: 'clamp(17px,2.0vw,19px)', color: row.cor }}>{row.sym}</div>
+            <div style={{ flexShrink: 0, fontSize: 19 }}>{row.emoji}</div>
+            <div style={{ flex: 1, padding: '7px 12px', borderRadius: 8, background: `${row.cor.replace('1)', '0.08)')}`, borderLeft: `3px solid ${row.cor.replace('1)', '0.50)')}` }}>
+              <span style={{ fontSize: 'clamp(15px,1.7vw,17px)', color: row.cor.replace('1)', '0.70)'), fontWeight: 700, marginRight: 8 }}>{row.ref}</span>
+              <span style={{ fontSize: 'clamp(17px,2.0vw,19px)', color: 'rgba(255,255,255,0.85)' }}>{row.label}</span>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      {/* ── 4 MOVIMENTOS ── */}
+      <div style={{ fontSize: 'clamp(15px,1.6vw,16px)', fontWeight: 900, letterSpacing: '0.24em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.40)', marginBottom: 14 }}>
+        📐 {pt ? 'Divisões Expositivas do Sermão' : 'Expository Sermon Divisions'}
+      </div>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(280px,100%),1fr))', gap: 14, marginBottom: 28 }}>
+        {MOVES.map((mv) => (
+          <div key={mv.num} style={{ borderRadius: 16, background: mv.corL, border: `1px solid ${mv.corB}`, overflow: 'hidden' }}>
+            {/* Cabeçalho colorido */}
+            <div style={{ padding: '12px 16px', background: mv.corB, display: 'flex', alignItems: 'center', gap: 10 }}>
+              <span style={{ fontSize: 24 }}>{mv.emoji}</span>
+              <div>
+                <div style={{ fontSize: 'clamp(15px,1.6vw,16px)', fontWeight: 900, letterSpacing: '0.18em', textTransform: 'uppercase', color: mv.cor }}>
+                  {pt ? 'Movimento' : 'Movement'} {mv.num} · {mv.sym}
+                </div>
+                <div style={{ fontSize: 'clamp(15px,1.7vw,17px)', color: 'rgba(255,255,255,0.55)' }}>{mv.ref}</div>
+              </div>
+            </div>
+            <div style={{ padding: '14px 16px' }}>
+              <div style={{ fontSize: 'clamp(19px,2.3vw,21px)', fontWeight: 800, color: '#fff', lineHeight: 1.35, marginBottom: 4 }}>{mv.title}</div>
+              <div style={{ fontSize: 'clamp(16px,1.8vw,18px)', color: mv.cor.replace('1)', '0.75)'), fontStyle: 'italic', marginBottom: 12 }}>{mv.sub}</div>
+              {/* Chave exegética */}
+              <div style={{ padding: '8px 12px', borderRadius: 8, background: 'rgba(0,0,0,0.30)', borderLeft: `3px solid ${mv.corB}`, marginBottom: 10 }}>
+                <div style={{ fontSize: 'clamp(14px,1.5vw,15px)', fontWeight: 900, letterSpacing: '0.18em', textTransform: 'uppercase', color: mv.cor, marginBottom: 4 }}>🔑 {pt ? 'Chave' : 'Key'}</div>
+                <div style={{ fontSize: 'clamp(16px,1.8vw,18px)', color: 'rgba(255,255,255,0.78)', lineHeight: 1.60 }}>{mv.key}</div>
+              </div>
+              {/* Aplicação */}
+              <div style={{ padding: '8px 12px', borderRadius: 8, background: 'rgba(255,255,255,0.04)', borderLeft: `3px solid ${mv.cor.replace('1)', '0.40)')}` }}>
+                <div style={{ fontSize: 'clamp(14px,1.5vw,15px)', fontWeight: 900, letterSpacing: '0.18em', textTransform: 'uppercase', color: mv.cor, marginBottom: 4 }}>🛠 {pt ? 'Aplicação' : 'Application'}</div>
+                <div style={{ fontSize: 'clamp(16px,1.8vw,18px)', color: 'rgba(255,255,255,0.70)', lineHeight: 1.60, fontStyle: 'italic' }}>{mv.app}</div>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      {/* ── EIXO CRISTOLÓGICO ── */}
+      <div style={{ borderRadius: 16, background: 'rgba(255,255,255,0.02)', border: '1px solid rgba(255,255,255,0.08)', padding: 'clamp(21px,3.2vw,26px)', marginBottom: 20 }}>
+        <div style={{ fontSize: 'clamp(15px,1.6vw,16px)', fontWeight: 900, letterSpacing: '0.24em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.40)', marginBottom: 16 }}>
+          ✝️ {pt ? 'Eixo Cristológico · AT → NT' : 'Christological Axis · OT → NT'}
+        </div>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(200px,100%),1fr))', gap: 10 }}>
+          {[
+            { at: pt ? 'A arca: só dentro dela há salvação (Gn 7:1, 16)' : 'The ark: salvation only inside it (Gen 7:1, 16)', nt: pt ? 'Cristo é a porta; ninguém arrebata das suas mãos os seus (Jo 10:9, 28)' : 'Christ is the door; no one snatches His own from His hand (John 10:9, 28)', cor: 'rgba(80,170,230,0.14)', emoji: '⛵' },
+            { at: pt ? 'As águas julgam e salvam (Gn 7:17–23)' : 'The waters judge and save (Gen 7:17–23)', nt: pt ? 'A essa água corresponde o batismo, pela ressurreição de Cristo (1Pe 3:20–21)' : 'Baptism corresponds to this water, through Christ\'s resurrection (1 Pet 3:20–21)', cor: 'rgba(110,200,170,0.14)', emoji: '💧' },
+            { at: pt ? 'O juízo surpreende um mundo distraído (Gn 6:5–7)' : 'Judgment surprises a distracted world (Gen 6:5–7)', nt: pt ? '"Como foi nos dias de Noé, assim será a vinda do Filho do Homem" (Mt 24:37)' : '"As were the days of Noah, so will be the coming of the Son of Man" (Matt 24:37)', cor: 'rgba(255,200,80,0.14)', emoji: '⚖️' },
+          ].map((c, i) => (
+            <div key={i} style={{ borderRadius: 12, background: c.cor, border: '1px solid rgba(255,255,255,0.07)', padding: '12px 14px' }}>
+              <div style={{ fontSize: 21, marginBottom: 6 }}>{c.emoji}</div>
+              <div style={{ fontSize: 'clamp(15px,1.7vw,17px)', color: 'rgba(255,255,255,0.50)', marginBottom: 4 }}>AT: {c.at}</div>
+              <div style={{ fontSize: 'clamp(17px,2.0vw,19px)', color: '#fff', fontWeight: 700, lineHeight: 1.4 }}>NT: {c.nt}</div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* ── APLICAÇÃO ── */}
+      <div style={{ borderRadius: 16, background: 'rgba(255,255,255,0.02)', border: '1px solid rgba(255,255,255,0.08)', padding: 'clamp(21px,3.2vw,26px)', marginBottom: 20 }}>
+        <div style={{ fontSize: 'clamp(15px,1.6vw,16px)', fontWeight: 900, letterSpacing: '0.24em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.40)', marginBottom: 14 }}>
+          🛠️ {pt ? 'Aplicação por Público' : 'Application by Audience'}
+        </div>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+          {[
+            { pub: pt ? 'Universal' : 'Universal',       ref: 'Mt 24:37–39', emoji: '🌍', app: pt ? 'O juízo virá sobre um mundo ocupado com a vida normal. Hoje a porta da arca ainda está aberta: entre em Cristo.' : 'Judgment will come on a world busy with ordinary life. Today the ark\'s door is still open: enter into Christ.', cor: 'rgba(80,170,230,0.20)' },
+            { pub: pt ? 'Famílias' : 'Families',         ref: 'Gn 7:1',      emoji: '🏠', app: pt ? '"Entra na arca, tu e toda a tua casa." Lidere a sua família com a obediência integral de Noé.' : '"Go into the ark, you and all your household." Lead your family with Noah\'s full obedience.', cor: 'rgba(110,200,170,0.20)' },
+            { pub: pt ? 'Discípulos' : 'Disciples',      ref: 'Gn 8:1',      emoji: '⛵', app: pt ? 'Quando as águas sobem, não tente nadar sozinho: fique na arca. Deus se lembra dos seus.' : 'When the waters rise, do not try to swim alone: stay in the ark. God remembers His own.', cor: 'rgba(255,200,80,0.20)' },
+          ].map((a, i) => (
+            <div key={i} style={{ display: 'flex', gap: 12, alignItems: 'flex-start', padding: '10px 14px', borderRadius: 10, background: a.cor, border: '1px solid rgba(255,255,255,0.06)' }}>
+              <span style={{ fontSize: 23, flexShrink: 0 }}>{a.emoji}</span>
+              <div>
+                <div style={{ fontSize: 'clamp(15px,1.6vw,16px)', fontWeight: 900, letterSpacing: '0.14em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.60)', marginBottom: 3 }}>{a.pub} · {a.ref}</div>
+                <div style={{ fontSize: 'clamp(17px,2.0vw,19px)', color: 'rgba(255,255,255,0.85)', lineHeight: 1.60 }}>{a.app}</div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* ── CONCLUSÃO / APELO ── */}
+      <div style={{ borderRadius: 16, background: 'linear-gradient(135deg,rgba(255,200,80,0.12),rgba(80,200,255,0.08))', border: '1.5px solid rgba(255,200,80,0.35)', padding: 'clamp(21px,3.2vw,30px)' }}>
+        <div style={{ fontSize: 'clamp(15px,1.6vw,16px)', fontWeight: 900, letterSpacing: '0.24em', textTransform: 'uppercase', color: 'rgba(255,200,80,0.85)', marginBottom: 12 }}>🏁 {pt ? 'Conclusão e Apelo' : 'Conclusion and Appeal'}</div>
+        <p style={{ fontSize: 'clamp(17px,2.2vw,19px)', color: 'rgba(255,255,255,0.85)', lineHeight: 1.75, margin: '0 0 14px' }}>
+          {pt
+            ? 'O relato que começa com "a maldade do homem se havia multiplicado" termina com um altar e uma promessa. No centro das águas que cobriram tudo, Deus se lembrou. O mesmo Deus enviou o Filho para ser a arca que acolhe todo pecador que entra pela fé: nele não há condenação, mas preservação e nova criação.'
+            : 'The account that begins with "the wickedness of man was great" ends with an altar and a promise. At the center of the waters that covered everything, God remembered. The same God sent His Son to be the ark that receives every sinner who enters by faith: in Him there is no condemnation, but preservation and new creation.'}
+        </p>
+        <div style={{ padding: '14px 18px', borderRadius: 12, background: 'rgba(255,200,80,0.15)', border: '1px solid rgba(255,200,80,0.30)' }}>
+          <p style={{ fontWeight: 800, color: '#fff', margin: 0, fontSize: 'clamp(17px,2.2vw,19px)', lineHeight: 1.65 }}>
+            {pt
+              ? '🙌 Apelo: Entre na arca enquanto a porta está aberta. Em Cristo as águas podem subir, mas Deus se lembrou de você.'
+              : '🙌 Appeal: Enter the ark while the door is open. In Christ the waters may rise, but God has remembered you.'}
           </p>
         </div>
       </div>
@@ -3704,7 +4575,7 @@ function InfograficoGenesis3Section({ pt }: { pt: boolean }) {
       </div>
 
       {/* ── PERGUNTA + PROPOSIÇÃO ── */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(260px,1fr))', gap: 14, marginBottom: 28 }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(260px,100%),1fr))', gap: 14, marginBottom: 28 }}>
         <div style={{ borderRadius: 14, background: 'rgba(255,100,100,0.06)', border: '1px solid rgba(255,100,100,0.22)', padding: '18px 20px' }}>
           <div style={{ fontSize: 'clamp(15px,1.6vw,16px)', fontWeight: 900, letterSpacing: '0.22em', textTransform: 'uppercase', color: 'rgba(255,140,140,0.85)', marginBottom: 8 }}>❓ {pt ? 'Pergunta Central' : 'Central Question'}</div>
           <p style={{ fontSize: 'clamp(18px,2.2vw,20px)', color: 'rgba(255,210,210,0.90)', lineHeight: 1.70, fontStyle: 'italic', margin: 0 }}>
@@ -3735,7 +4606,7 @@ function InfograficoGenesis3Section({ pt }: { pt: boolean }) {
           { sym: "B'",  ref: 'Gn 2:22–23', label: pt ? 'Deus apresenta a mulher — "Esta, desta vez, é osso dos meus ossos!"' : 'God presents the woman — "This at last is bone of my bones!"',     cor: 'rgba(180,120,200,1)', indent: 1, emoji: '🎉' },
           { sym: "A'",  ref: 'Gn 2:24–25', label: pt ? 'Solidão resolvida: deixará pai e mãe, unir-se-á — uma só carne' : 'Loneliness resolved: leave father and mother, cleave — one flesh',  cor: 'rgba(220,90,130,1)',  indent: 0, emoji: '💍' },
         ].map((row, i) => (
-          <div key={i} style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 6, paddingLeft: row.indent * 20 }}>
+          <div key={i} style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 6, paddingLeft: `calc(${row.indent} * clamp(6px, 2.5vw, 20px))` }}>
             <div style={{ flexShrink: 0, width: 28, textAlign: 'center', fontFamily: 'monospace', fontWeight: 900, fontSize: 'clamp(17px,2.0vw,19px)', color: row.cor }}>{row.sym}</div>
             <div style={{ flexShrink: 0, fontSize: 19 }}>{row.emoji}</div>
             <div style={{ flex: 1, padding: '7px 12px', borderRadius: 8, background: `${row.cor.replace('1)', '0.08)')}`, borderLeft: `3px solid ${row.cor.replace('1)', '0.50)')}` }}>
@@ -3750,7 +4621,7 @@ function InfograficoGenesis3Section({ pt }: { pt: boolean }) {
       <div style={{ fontSize: 'clamp(15px,1.6vw,16px)', fontWeight: 900, letterSpacing: '0.24em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.40)', marginBottom: 14 }}>
         📐 {pt ? 'Divisões Expositivas do Sermão' : 'Expository Sermon Divisions'}
       </div>
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(280px,1fr))', gap: 14, marginBottom: 28 }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(280px,100%),1fr))', gap: 14, marginBottom: 28 }}>
         {MOVES.map((mv) => (
           <div key={mv.num} style={{ borderRadius: 16, background: mv.corL, border: `1px solid ${mv.corB}`, overflow: 'hidden' }}>
             {/* Cabeçalho colorido */}
@@ -3786,7 +4657,7 @@ function InfograficoGenesis3Section({ pt }: { pt: boolean }) {
         <div style={{ fontSize: 'clamp(15px,1.6vw,16px)', fontWeight: 900, letterSpacing: '0.24em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.40)', marginBottom: 16 }}>
           ✝️ {pt ? 'Eixo Cristológico · AT → NT' : 'Christological Axis · OT → NT'}
         </div>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(200px,1fr))', gap: 10 }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(200px,100%),1fr))', gap: 10 }}>
           {[
             { at: pt ? 'Sono de Adão; do seu lado, Eva (Gn 2:21)' : 'Adam\'s sleep; from his side, Eve (Gen 2:21)',       nt: pt ? 'Do lado aberto de Cristo, sangue e água: nasce a Igreja (Jo 19:34)' : 'From Christ\'s pierced side, blood and water: the Church is born (John 19:34)', cor: 'rgba(220,90,130,0.14)', emoji: '🌙' },
             { at: pt ? 'Deus edifica e apresenta a mulher (Gn 2:22)' : 'God builds and presents the woman (Gen 2:22)',         nt: pt ? 'Cristo apresenta a Igreja gloriosa, sem mácula (Ef 5:27)' : 'Christ presents the Church glorious, without spot (Eph 5:27)',                  cor: 'rgba(180,120,200,0.14)', emoji: '👰' },
@@ -3907,7 +4778,7 @@ function InfograficoGenesis2Section({ pt }: { pt: boolean }) {
       </div>
 
       {/* ── PERGUNTA + PROPOSIÇÃO ── */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(260px,1fr))', gap: 14, marginBottom: 28 }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(260px,100%),1fr))', gap: 14, marginBottom: 28 }}>
         <div style={{ borderRadius: 14, background: 'rgba(255,100,100,0.06)', border: '1px solid rgba(255,100,100,0.22)', padding: '18px 20px' }}>
           <div style={{ fontSize: 'clamp(15px,1.6vw,16px)', fontWeight: 900, letterSpacing: '0.22em', textTransform: 'uppercase', color: 'rgba(255,140,140,0.85)', marginBottom: 8 }}>❓ {pt ? 'Pergunta Central' : 'Central Question'}</div>
           <p style={{ fontSize: 'clamp(18px,2.2vw,20px)', color: 'rgba(255,210,210,0.90)', lineHeight: 1.70, fontStyle: 'italic', margin: 0 }}>
@@ -3938,7 +4809,7 @@ function InfograficoGenesis2Section({ pt }: { pt: boolean }) {
           { sym: "B'",  ref: 'Gn 2:15',    label: pt ? 'Homem colocado no jardim para avad e shamar (servir e guardar)' : 'Man placed in the garden to avad and shamar (serve and keep)', cor: 'rgba(180,120,255,1)', indent: 1, emoji: '🛠️' },
           { sym: "A'",  ref: 'Gn 2:16–17', label: pt ? 'Mandamento: abundância livre e um único limite' : 'Command: free abundance and a single limit',                        cor: 'rgba(80,200,255,1)',  indent: 0, emoji: '📜' },
         ].map((row, i) => (
-          <div key={i} style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 6, paddingLeft: row.indent * 20 }}>
+          <div key={i} style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 6, paddingLeft: `calc(${row.indent} * clamp(6px, 2.5vw, 20px))` }}>
             <div style={{ flexShrink: 0, width: 28, textAlign: 'center', fontFamily: 'monospace', fontWeight: 900, fontSize: 'clamp(17px,2.0vw,19px)', color: row.cor }}>{row.sym}</div>
             <div style={{ flexShrink: 0, fontSize: 19 }}>{row.emoji}</div>
             <div style={{ flex: 1, padding: '7px 12px', borderRadius: 8, background: `${row.cor.replace('1)', '0.08)')}`, borderLeft: `3px solid ${row.cor.replace('1)', '0.50)')}` }}>
@@ -3953,7 +4824,7 @@ function InfograficoGenesis2Section({ pt }: { pt: boolean }) {
       <div style={{ fontSize: 'clamp(15px,1.6vw,16px)', fontWeight: 900, letterSpacing: '0.24em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.40)', marginBottom: 14 }}>
         📐 {pt ? 'Divisões Expositivas do Sermão' : 'Expository Sermon Divisions'}
       </div>
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(280px,1fr))', gap: 14, marginBottom: 28 }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(280px,100%),1fr))', gap: 14, marginBottom: 28 }}>
         {MOVES.map((mv) => (
           <div key={mv.num} style={{ borderRadius: 16, background: mv.corL, border: `1px solid ${mv.corB}`, overflow: 'hidden' }}>
             {/* Cabeçalho colorido */}
@@ -3989,7 +4860,7 @@ function InfograficoGenesis2Section({ pt }: { pt: boolean }) {
         <div style={{ fontSize: 'clamp(15px,1.6vw,16px)', fontWeight: 900, letterSpacing: '0.24em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.40)', marginBottom: 16 }}>
           ✝️ {pt ? 'Eixo Cristológico · AT → NT' : 'Christological Axis · OT → NT'}
         </div>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(200px,1fr))', gap: 10 }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(200px,100%),1fr))', gap: 10 }}>
           {[
             { at: pt ? 'Homem formado do pó (Gn 2:7)' : 'Man formed from dust (Gen 2:7)',                 nt: pt ? 'Cristo, o último Adão, espírito vivificante (1Co 15:45)' : 'Christ, the last Adam, a life-giving spirit (1 Cor 15:45)', cor: 'rgba(80,200,255,0.14)',  emoji: '🏺' },
             { at: pt ? 'Árvore proibida no centro (Gn 2:9)' : 'Forbidden tree at the center (Gen 2:9)',   nt: pt ? 'O madeiro da cruz — maldição revertida (Gl 3:13)' : 'The tree of the cross — curse reversed (Gal 3:13)',           cor: 'rgba(180,120,255,0.14)', emoji: '✝️' },
@@ -4096,7 +4967,7 @@ export default function PregacaoPage() {
   const selectedPericope = pericopes.find(p => p.idx === selectedPericopeIdx) ?? null;
   const paraPregarConteudo = selectedDia ? gerarParaPregar(selectedDia) : null;
 
-  const ESTRUTURA_DIAS = new Set([1, 2, 3, 254, 255, 256, 257, 258, 259, 260, 261, 262, 263, 264, 265]);
+  const ESTRUTURA_DIAS = new Set([1, 2, 3, 4, 5, 6, 7, 254, 255, 256, 257, 258, 259, 260, 261, 262, 263, 264, 265]);
   const tabHasContent = (key: string) => {
     if (!selectedDia || !selectedPericope) return false;
     if (key === 'estrutura') return ESTRUTURA_DIAS.has(selectedDia.dia);
@@ -4121,7 +4992,7 @@ export default function PregacaoPage() {
   function selectPericope(idx: number) {
     setSelectedPericopeIdx(idx);
     const dia = bookDays[idx - 1]?.dia;
-    setContentTab(selectedBook.slug === 'josue' || (dia !== undefined && dia <= 3) ? 'infografico' : 'estrutura');
+    setContentTab(selectedBook.slug === 'josue' || (dia !== undefined && dia <= 7) ? 'infografico' : 'estrutura');
     setTimeout(() => {
       const el = document.getElementById('pregacao-content');
       if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -4299,7 +5170,7 @@ export default function PregacaoPage() {
                 <div style={{ marginBottom: 28 }}>
                   <div style={{
                     display: 'grid',
-                    gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))',
+                    gridTemplateColumns: 'repeat(auto-fill, minmax(min(280px,100%),1fr))',
                     gap: 10,
                   }}>
                     {pericopes.map((p, cardIdx) => {
@@ -4375,7 +5246,7 @@ export default function PregacaoPage() {
 
                           <div style={{ padding: '12px 15px 15px' }}>
                             {/* Número + ref */}
-                            <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 10 }}>
+                            <div style={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: 8, marginBottom: 10 }}>
                               <div style={{
                                 flexShrink: 0,
                                 padding: '2px 8px', borderRadius: 5,
@@ -4457,7 +5328,7 @@ export default function PregacaoPage() {
                               const hasEstrutura = ESTRUTURA_DIAS.has(dia.dia);
                               const hasHomilestica = !!gerarParaPregar(dia);
                               const hasQuiasma = quiasmaDias.has(p.idx);
-                              const hasInfografico = dia.dia <= 3 || selectedBook.slug === 'josue';
+                              const hasInfografico = dia.dia <= 7 || selectedBook.slug === 'josue';
                               const tabs = [
                                 { key: 'E', label: pt ? 'Estrutura' : 'Structure',   ok: hasEstrutura },
                                 { key: 'H', label: pt ? 'Homilética' : 'Homiletics', ok: hasHomilestica },
@@ -4507,7 +5378,7 @@ export default function PregacaoPage() {
                       { key: 'estrutura',   label: pt ? 'Estrutura Homilética' : 'Homiletic Structure' },
                       { key: 'homilestica', label: pt ? 'Homilética para Pregar' : 'Homiletics for Preaching' },
                       { key: 'quiasma',     label: pt ? 'Estrutura Quiástica Espelhada' : 'Mirror Chiastic Structure' },
-                      ...(selectedDia.dia <= 3 || selectedBook.slug === 'josue' ? [{ key: 'infografico', label: pt ? '🖼 Infográfico' : '🖼 Infographic' }] : []),
+                      ...(selectedDia.dia <= 7 || selectedBook.slug === 'josue' ? [{ key: 'infografico', label: pt ? '🖼 Infográfico' : '🖼 Infographic' }] : []),
                     ] as { key: 'estrutura' | 'homilestica' | 'quiasma' | 'infografico'; label: string }[]).map(tab => {
                       const active = contentTab === tab.key;
                       const filled = tabHasContent(tab.key);
@@ -4601,6 +5472,10 @@ export default function PregacaoPage() {
                           : selectedDia?.dia === 284 ? <InfograficoJosue284Section pt={pt} />
                           : selectedDia?.dia === 2 ? <InfograficoGenesis2Section pt={pt} />
                           : selectedDia?.dia === 3 ? <InfograficoGenesis3Section pt={pt} />
+                          : selectedDia?.dia === 4 ? <InfograficoGenesis4Section pt={pt} />
+                          : selectedDia?.dia === 5 ? <InfograficoGenesis5Section pt={pt} />
+                          : selectedDia?.dia === 6 ? <InfograficoGenesis6Section pt={pt} />
+                          : selectedDia?.dia === 7 ? <InfograficoGenesis7Section pt={pt} />
                           : <InfograficoSection pt={pt} />}
                       </motion.div>
                     ) : contentTab === 'estrutura' ? (
@@ -4611,6 +5486,14 @@ export default function PregacaoPage() {
                           <EstruturaHomileticaSection2 pt={pt} />
                         ) : selectedDia.dia === 3 ? (
                           <EstruturaGenesis3Section pt={pt} />
+                        ) : selectedDia.dia === 4 ? (
+                          <EstruturaGenesis4Section pt={pt} />
+                        ) : selectedDia.dia === 5 ? (
+                          <EstruturaGenesis5Section pt={pt} />
+                        ) : selectedDia.dia === 6 ? (
+                          <EstruturaGenesis6Section pt={pt} />
+                        ) : selectedDia.dia === 7 ? (
+                          <EstruturaGenesis7Section pt={pt} />
                         ) : selectedDia.dia === 254 ? (
                           <EstruturaHomileticaJosueSection pt={pt} />
                         ) : selectedDia.dia === 255 ? (
