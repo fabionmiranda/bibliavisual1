@@ -166,9 +166,11 @@ function PaginaFalaAlma() {
   );
 }
 
-/** "11-24" → data; "328" (dia do ano, links antigos) → data; abas e lixo → null. */
+/** "11-24" → data; "24-11-2026" (dia-mês-ano, links das legendas) → data; "328" (dia do ano, links antigos) → data; abas e lixo → null. */
 function slugParaData(slug?: string): string | null {
   if (!slug) return null;
+  const completa = slug.match(/^(\d{2})-(\d{2})-\d{4}$/);
+  if (completa) return entrada(`${completa[2]}-${completa[1]}`) ? `${completa[2]}-${completa[1]}` : null;
   if (/^\d{2}-\d{2}$/.test(slug) && entrada(slug)) return slug;
   if (/^\d{1,3}$/.test(slug)) return PLANO.find(e => e.dia_do_ano === Number(slug))?.data ?? null;
   return null;

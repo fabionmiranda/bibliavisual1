@@ -8,6 +8,7 @@ import {
   TituloSecao, CampoTexto, LinkLeitura, SoLeitor, type Caderno,
 } from './base';
 import { Compartilhar } from './Compartilhar';
+import { AtalhoLegendaInstagram, LegendaInstagram } from './LegendaInstagram';
 
 /* ─── Markdown simples: *itálico* e **negrito**; citação bíblica em dourado ──
    Uma citação é um *"trecho entre aspas"* seguido de referência — (v.3), (Jo 15.5) —
@@ -141,6 +142,7 @@ export function LeituraDia({ e, c, onIrPara }: { e: EntradaPlano; c: ConteudoDia
         <div style={{ fontSize: fs(15), color: C.textoSuave, marginTop: 10, lineHeight: 1.5 }}>
           {est.emoji} {est.nome} · {e.tema_mes} · <strong style={{ color: C.dourado, fontWeight: 700 }}>Semana {e.semana}: {e.nome_semana}</strong>
         </div>
+        <AtalhoLegendaInstagram data={e.data} />
       </div>
 
       {/* 2. Pergunta */}
@@ -214,6 +216,9 @@ export function LeituraDia({ e, c, onIrPara }: { e: EntradaPlano; c: ConteudoDia
       {c.nota_cuidado && <NotaCuidado />}
 
       <BotaoImprimir />
+
+      {/* 11. Legenda para Instagram (dias com legenda pronta) */}
+      <LegendaInstagram e={e} c={c} />
     </article>
   );
 }
