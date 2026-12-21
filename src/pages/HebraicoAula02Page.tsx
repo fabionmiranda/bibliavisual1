@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import VideoAula from '../components/VideoAula';
+import { HEBRAICO_AULA_02 } from '../data/compartilharAulas';
 import { FAM, FIN, NOTAS_A02 } from '../data/hebraicoAula02';
 import {
   BG, OURO, AZUL, VERDE, ROXO, ROSA, CINZA, COR_FAM, FONTE_HE, FONTE_LETRA, mono, txt,
@@ -12,17 +13,23 @@ import {
 } from '../components/hebraicoAula02/base';
 import { Demonstracao, Pratica } from '../components/hebraicoAula02/Quadros';
 import Exercicios from '../components/hebraicoAula02/Exercicios';
+import EstudoDaLetra from '../components/hebraicoAula02/Estudo';
 
 /* Hebraico Bíblico · Nível 1 · Aula 02 — Alfabeto e escrita.
    22 letras + 5 formas finais, com caligrafia dinâmica e metodologia ativa.
-   Todo texto bíblico vem do Westminster Leningrad Codex (base da BHS), em src/data/hebraicoAula02.ts.
+   Todo texto bíblico segue a BHS (Códice de Leningrado B19ᴬ), em src/data/hebraicoAula02.ts.
    Tudo na página segue a letra escolhida no seletor do topo. */
 
 const VOLTAR = '/teologia/area/exegetica?trilha=hebraico';
 /** Link da videoaula no YouTube. Vazio = “Em breve”. */
 const VIDEO_AULA = '';
+/** Detalhes do e-book (atualizar ao gerar de novo o PDF). */
+const EBOOK_INFO = 'PDF · 22 páginas · 8,5 MB · colorido';
+/** Roteiro didático da página: cada etapa é uma seção numerada. */
+const ETAPAS = ['Escolha a letra', 'Caligrafia', 'Ficha da letra', 'A letra no texto', 'Exercícios', 'Para fixar'];
+const irPara = (n: number) => document.getElementById(n === 2 ? 'quadros' : `etapa-${n}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
 
-const CSS = `
+export const CSS_A02 = `
   .a2 button { font-family: inherit; }
   .a2 :focus-visible { outline: 3px solid ${AZUL}; outline-offset: 3px; }
   .a2-btn { all: unset; box-sizing: border-box; cursor: pointer; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 10px 16px; border-radius: 12px; font-weight: 800; font-size: 15.5px; }
@@ -55,9 +62,15 @@ const CSS = `
   .a2-peca { all: unset; box-sizing: border-box; cursor: pointer; min-width: 52px; min-height: 56px; padding: 2px 10px; border-radius: 12px; display: inline-flex; align-items: center; justify-content: center; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.18); }
   .a2-memoria { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
   .a2-carta { all: unset; box-sizing: border-box; cursor: pointer; width: 100%; height: clamp(110px, 15vw, 140px); border-radius: 16px; border: 1px solid; display: flex; align-items: center; justify-content: center; text-align: center; padding: 6px; transition: background .2s, border-color .2s; }
+  .a2-identidade { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); gap: 8px; }
+  .a2-sinais { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 10px; }
+  .a2-sinal { all: unset; box-sizing: border-box; cursor: pointer; min-height: 120px; padding: 8px; border-radius: 16px; border: 1px solid; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; color: #fff; text-align: center; transition: background .15s, border-color .15s; }
+  .a2-pisca { animation: a2-pisca 0.9s ease-out; }
+  @keyframes a2-pisca { 0% { color: ${OURO}; text-shadow: 0 0 28px ${OURO}; transform: scale(1.08); } 100% { color: #fff; text-shadow: none; transform: scale(1); } }
   .a2-fixar { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 14px; }
   @media (max-width: 940px) { .a2-ficha { grid-template-columns: minmax(0, 1fr); } }
   @media (max-width: 760px) {
+    .a2-sinal-det { grid-template-columns: minmax(0, 1fr) !important; text-align: center; }
     .a2-quadros, .a2-ficha { grid-template-columns: minmax(0, 1fr); }
     .a2-memoria { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .a2-canvas { max-width: 460px; margin: 0 auto; }
@@ -67,14 +80,16 @@ const CSS = `
     .a2-teclado { grid-template-columns: repeat(6, minmax(0, 1fr)); }
     .a2-btn { padding: 10px 13px; font-size: 15px; }
   }
-  @media (prefers-reduced-motion: reduce) { .a2-letra, .a2-carta { transition: none; } .a2-letra:hover { transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .a2-letra, .a2-carta, .a2-sinal { transition: none; } .a2-pisca { animation: none; } .a2-letra:hover { transform: none; } }
 `;
 
-function Titulo({ cor, kicker, children, id }: { cor: string; kicker: string; children: ReactNode; id?: string }) {
+function Titulo({ cor, kicker, children, id, n }: { cor: string; kicker: string; children: ReactNode; id?: string; n?: number }) {
   return (
-    <div id={id} style={{ marginBottom: 18, scrollMarginTop: 90 }}>
-      <div style={{ ...mono(cor, 13), marginBottom: 6 }}>{kicker}</div>
-      <h2 style={{ margin: 0, fontSize: 'clamp(26px,3.6vw,38px)', fontWeight: 900, color: '#fff', lineHeight: 1.15 }}>{children}</h2>
+    <div id={id ?? (n ? `etapa-${n}` : undefined)} style={{ marginBottom: 18, scrollMarginTop: 90 }}>
+      <div style={{ ...mono(cor, 13), marginBottom: 6 }}>{n ? `Etapa ${n} de ${ETAPAS.length} · ` : ''}{kicker}</div>
+      <h2 style={{ margin: 0, fontSize: 'clamp(26px,3.6vw,38px)', fontWeight: 900, color: '#fff', lineHeight: 1.15 }}>
+        {n && <span style={{ color: cor, marginRight: 10 }}>{n}.</span>}{children}
+      </h2>
     </div>
   );
 }
@@ -140,7 +155,7 @@ function Ficha({ l, escolher }: { l: Letra; escolher: (k: string) => void }) {
   const normal = FINAIS.has(l.key) ? POR_KEY[NORMAL_DE[l.key]] : null;
   return (
     <div className="a2-ficha">
-      <Cartao cor={cor} kicker={`Ficha da letra · família ${NOME_FAM[l.fam]}`}>
+      <Cartao cor={cor} kicker={`3.1 · Ficha da letra · família ${NOME_FAM[l.fam]}`}>
         <div style={{ display: 'flex', gap: 18, alignItems: 'center', flexWrap: 'wrap' }}>
           <span lang="he" style={{ fontFamily: FONTE_LETRA, fontSize: 'clamp(90px,12vw,128px)', lineHeight: 1, color: '#fff', textShadow: `0 0 40px ${cor}70`, padding: '0 10px' }}>{l.ch}</span>
           <div>
@@ -183,7 +198,7 @@ function Ficha({ l, escolher }: { l: Letra; escolher: (k: string) => void }) {
         )}
       </Cartao>
 
-      <Cartao cor={OURO} kicker="A letra na Bíblia Hebraica">
+      <Cartao cor={OURO} kicker="3.2 · A letra na Bíblia Hebraica">
         {ex && (
           <>
             <div style={{ ...mono(CINZA, 11), marginBottom: 6 }}>Palavra de exemplo</div>
@@ -206,32 +221,32 @@ const letrasHe = (s: string, cor: string) => (
     {[...s].map(c => <bdi key={c}>{c}</bdi>)}
   </span>
 );
-function ParaFixar() {
+export function ParaFixar({ n = 6 }: { n?: number }) {
   const dt = VERSO['Deut.6.4'];
   return (
     <div className="a2-fixar">
-      <Cartao cor={OURO} kicker="01" titulo={<>Formas finais<Nota n={7} /></>}>
+      <Cartao cor={OURO} kicker={`${n}.1`} titulo={<>Formas finais<Nota n={7} /></>}>
         {letrasHe('ךםןףץ', OURO)}
         <p style={{ ...txt, fontSize: 15.5, marginTop: 8 }}>
           Mnemônico <bdi lang="he" style={{ fontFamily: FONTE_LETRA, fontSize: '1.3em', color: '#fff' }}>כמנפץ</bdi> (<i>kamnapéts</i>, palavra artificial que reúne as cinco letras) <NaoBiblico />. Quatro delas descem abaixo da base; o <B c="ם" cor={OURO} /> se fecha.
         </p>
       </Cartao>
-      <Cartao cor={AZUL} kicker="02" titulo={<>BeGaDKeFaT<Nota n={8} /></>}>
+      <Cartao cor={AZUL} kicker={`${n}.2`} titulo={<>BeGaDKeFaT<Nota n={8} /></>}>
         {letrasHe('בגדכפת', AZUL)}
         <p style={{ ...txt, fontSize: 15.5, marginTop: 8 }}>Com dagesh soam oclusivas; sem ele, espirantes. A diferença audível na pronúncia acadêmica está em <B c="בּ" />/<B c="ב" />, <B c="כּ" />/<B c="כ" /> e <B c="פּ" />/<B c="פ" />.</p>
       </Cartao>
-      <Cartao cor={ROSA} kicker="03" titulo={<>Guturais<Nota n={9} /></>}>
+      <Cartao cor={ROSA} kicker={`${n}.3`} titulo={<>Guturais<Nota n={9} /></>}>
         {letrasHe('אהחע', ROSA)} <span style={{ fontSize: 15, color: CINZA }}>(e <B c="ר" />)</span>
         <p style={{ ...txt, fontSize: 15.5, marginTop: 8 }}>Não recebem dagesh forte e preferem vogais do tipo “a”.</p>
       </Cartao>
-      <Cartao cor={VERDE} kicker="04" titulo={<>Letras grandes em Dt 6.4<Nota n={10} /></>}>
+      <Cartao cor={VERDE} kicker={`${n}.4`} titulo={<>Letras grandes em Dt 6.4<Nota n={10} /></>}>
         <div dir="rtl" style={{ display: 'flex', gap: 14, flexWrap: 'wrap', justifyContent: 'center' }}>
           <PalavraHe p={dt.palavras[0]} size={34} cor={VERDE} comRef />
           <PalavraHe p={dt.palavras[5]} size={34} cor={VERDE} comRef />
         </div>
         <p style={{ ...txt, fontSize: 15.5, marginTop: 8 }}>O <B c="ע" cor={VERDE} /> de <i>shemá</i> (“Ouve”) e o <B c="ד" cor={VERDE} /> de <i>ekhád</i> (“único”) são escritos maiores no texto massorético.</p>
       </Cartao>
-      <Cartao cor={ROXO} kicker="05" titulo={<>Sinais que não são letras<Nota n={11} /></>}>
+      <Cartao cor={ROXO} kicker={`${n}.5`} titulo={<>Sinais que não são letras<Nota n={11} /></>}>
         <p style={{ ...txt, fontSize: 15.5 }}>Acentos, maqaf <B c="־" cor={ROXO} />, paseq <B c="׀" cor={ROXO} />, sof pasuq <B c="׃" cor={ROXO} /> e as marcas de parágrafo <B c="פ" cor={ROXO} /> e <B c="ס" cor={ROXO} />. Nenhum deles faz parte do alfabeto desta aula, mas todos pertencem ao texto massorético que a tradição reformada sempre tratou com cuidado.</p>
       </Cartao>
     </div>
@@ -278,7 +293,7 @@ export default function HebraicoAula02Page() {
   return (
     <AcentosCtx.Provider value={acentos}>
     <div className="a2 sem-justificar" style={{ minHeight: '100vh', background: BG, color: 'rgba(255,255,255,0.92)' }}>
-      <style>{CSS}</style>
+      <style>{CSS_A02}</style>
       <Navbar />
 
       <div style={{ maxWidth: 1100, margin: '0 auto', padding: 'clamp(100px,12vw,124px) clamp(16px,4vw,40px) 0' }}>
@@ -288,7 +303,9 @@ export default function HebraicoAula02Page() {
             <span key={t} style={{ fontFamily: 'var(--font-mono)', fontSize: 14, fontWeight: 700, padding: '5px 12px', borderRadius: 9, color: '#fff', background: `${OURO}16`, border: `1px solid ${OURO}40` }}>{t}</span>
           ))}
         </div>
-        <VideoAula url={VIDEO_AULA} cor={OURO} titulo="Aula 02 · Alfabeto e escrita" />
+        <VideoAula url={VIDEO_AULA} cor={OURO} titulo="Aula 02 · Alfabeto e escrita"
+          ebook={{ href: '/ebooks/ebook-aula-02-hebraico.pdf', arquivo: 'ebook-aula-02-hebraico.pdf', capa: 'א', info: EBOOK_INFO, titulo: 'Toda a Aula 02 para estudar, copiar e imprimir' }}
+          compartilhar={HEBRAICO_AULA_02} />
       </div>
 
       {/* Cabeçalho */}
@@ -303,16 +320,22 @@ export default function HebraicoAula02Page() {
             Nesta aula você conhece cada letra do alfabeto hebraico, vê a ordem dos traços, escreve com a pena e treina com palavras e versículos reais da BHS (Códice de Leningrado).<Nota n={1} /> Aprender o alfabeto é o primeiro passo para ler o Antigo Testamento na língua em que foi dado.<Nota n={2} />
           </p>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginTop: 18 }}>
-            {['1 · Escolha a letra', '2 · Veja os traços', '3 · Escreva', '4 · Estude a ficha', '5 · Pratique'].map((t, i) => (
-              <span key={t} style={{ fontSize: 14.5, fontWeight: 800, padding: '7px 12px', borderRadius: 99, color: '#fff', background: `${[OURO, AZUL, VERDE, ROXO, ROSA][i]}1f`, border: `1px solid ${[OURO, AZUL, VERDE, ROXO, ROSA][i]}60` }}>{t}</span>
-            ))}
+            {ETAPAS.map((t, i) => {
+              const c = [OURO, AZUL, VERDE, ROXO, ROSA, '#22d3ee'][i];
+              return (
+                <button key={t} type="button" className="a2-btn" onClick={() => irPara(i + 1)} aria-label={`Ir para a etapa ${i + 1}: ${t}`}
+                  style={{ fontSize: 14.5, padding: '7px 12px', borderRadius: 99, color: '#fff', background: `${c}1f`, border: `1px solid ${c}60` }}>{i + 1} · {t}</button>
+              );
+            })}
           </div>
         </div>
       </header>
 
       <main style={{ maxWidth: 1100, margin: '0 auto', padding: 'clamp(32px,5vw,52px) clamp(16px,4vw,40px) 90px', display: 'flex', flexDirection: 'column', gap: 'clamp(40px,6vw,64px)' }}>
-        {/* Progresso + seletor */}
+        {/* 1 · Progresso + seletor */}
         <section>
+          <Titulo n={1} cor={OURO} kicker="Comece aqui">Escolha a letra</Titulo>
+          <p style={{ ...txt, fontSize: 16, marginBottom: 14 }}>Toque em uma letra. Todas as etapas seguintes (caligrafia, ficha, estudo e exercícios) passam a usar a letra escolhida. Comece por <B c="א" cor={OURO} /> Álef e siga as etapas na ordem.</p>
           <div style={{ marginBottom: 14 }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', gap: 10, flexWrap: 'wrap', marginBottom: 8 }}>
               <span style={{ fontSize: 16.5, fontWeight: 800, color: '#fff' }}>{feitas} de {total} letras dominadas de memória <span style={{ color: CINZA, fontWeight: 600 }}>(nota ≥ 85)</span></span>
@@ -327,7 +350,7 @@ export default function HebraicoAula02Page() {
 
         {/* Quadros */}
         <section>
-          <Titulo id="quadros" cor={cor} kicker={`Caligrafia · ${NOME_FAM[l.fam]}`}>
+          <Titulo id="quadros" n={2} cor={cor} kicker={`Caligrafia · família ${NOME_FAM[l.fam]}`}>
             Escrevendo <bdi lang="he" style={{ fontFamily: FONTE_LETRA, color: cor }}>{l.ch}</bdi> {l.nome}
           </Titulo>
           <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', marginBottom: 14 }}>
@@ -347,13 +370,25 @@ export default function HebraicoAula02Page() {
 
         {/* Ficha */}
         <section>
-          <Titulo cor={cor} kicker="Ficha da letra">Conheça <bdi lang="he" style={{ fontFamily: FONTE_LETRA, color: cor }}>{l.ch}</bdi> {l.nome}</Titulo>
+          <Titulo n={3} cor={cor} kicker="Ficha da letra">Conheça <bdi lang="he" style={{ fontFamily: FONTE_LETRA, color: cor }}>{l.ch}</bdi> {l.nome}</Titulo>
           <Ficha l={l} escolher={escolher} />
+        </section>
+
+        {/* Estudo da letra */}
+        <section>
+          <Titulo n={4} cor={cor} kicker="A letra no texto">Como <bdi lang="he" style={{ fontFamily: FONTE_LETRA, color: cor }}>{l.ch}</bdi> {l.nome} funciona no texto</Titulo>
+          <div style={{ display: 'flex', justifyContent: 'flex-end', marginBottom: 4 }}>
+            <button type="button" className="a2-btn" role="switch" aria-checked={acentos} onClick={() => setAcentos(a => !a)}
+              style={{ border: `1px solid ${OURO}70`, color: '#fff', background: acentos ? `${OURO}22` : 'transparent' }}>
+              Acentos da BHS: {acentos ? 'visíveis' : 'ocultos'}
+            </button>
+          </div>
+          <EstudoDaLetra l={l} cor={cor} />
         </section>
 
         {/* Exercícios */}
         <section>
-          <Titulo cor={OURO} kicker="Metodologia ativa">Exercícios com <bdi lang="he" style={{ fontFamily: FONTE_LETRA, color: OURO }}>{l.ch}</bdi> {l.nome}</Titulo>
+          <Titulo n={5} cor={OURO} kicker="Metodologia ativa">Exercícios com <bdi lang="he" style={{ fontFamily: FONTE_LETRA, color: OURO }}>{l.ch}</bdi> {l.nome}</Titulo>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 14, alignItems: 'center', justifyContent: 'space-between', marginBottom: 16, padding: '14px 16px', borderRadius: 16, background: 'rgba(251,191,36,0.07)', border: `1px solid ${OURO}45` }}>
             <div style={{ flex: '1 1 420px' }}>
               <p style={{ ...txt, fontSize: 16, color: '#fff', fontWeight: 700 }}>Todos os exercícios abaixo seguem a letra escolhida no topo da página.</p>
@@ -370,13 +405,13 @@ export default function HebraicoAula02Page() {
 
         {/* Para fixar */}
         <section>
-          <Titulo cor={VERDE} kicker="Para fixar">Cinco coisas para não esquecer</Titulo>
+          <Titulo n={6} cor={VERDE} kicker="Para fixar">Cinco coisas para não esquecer</Titulo>
           <ParaFixar />
         </section>
 
         {/* Notas */}
         <section style={{ paddingTop: 16, borderTop: '1px solid rgba(255,255,255,0.14)' }}>
-          <div style={{ ...mono(CINZA), marginBottom: 10 }}>Notas · referencial teórico (ABNT)</div>
+          <div style={{ ...mono(CINZA), marginBottom: 10 }}>Referências · notas (ABNT)</div>
           <ol style={{ margin: 0, padding: 0, listStyle: 'none', display: 'flex', flexDirection: 'column', gap: 8 }}>
             {NOTAS_A02.map((n, i) => (
               <li key={i} id={`nota-a2-${i + 1}`} style={{ display: 'flex', gap: 10, scrollMarginTop: 100 }}>
@@ -386,7 +421,7 @@ export default function HebraicoAula02Page() {
             ))}
           </ol>
           <p style={{ ...txt, fontSize: 14, color: CINZA, marginTop: 18, padding: '12px 14px', borderRadius: 12, background: 'rgba(255,255,255,0.03)' } as CSSProperties}>
-            Texto hebraico: Westminster Leningrad Codex, que reproduz o Códice de Leningrado, base da BHS. As palavras levam transliteração didática em português e glosa conforme a ARA; a ficha da letra traz também a transliteração acadêmica SBL. A ordem dos traços é uma convenção didática sobre a forma tipográfica. O progresso fica salvo apenas neste navegador.
+            Texto hebraico: Biblia Hebraica Stuttgartensia (BHS), Códice de Leningrado B19ᴬ, com consoantes, sinais vocálicos e acentos. As palavras levam transliteração didática em português e glosa conforme a ARA; a ficha da letra traz também a transliteração acadêmica SBL. A ordem dos traços é uma convenção didática sobre a forma tipográfica. O progresso fica salvo apenas neste navegador.
           </p>
         </section>
 

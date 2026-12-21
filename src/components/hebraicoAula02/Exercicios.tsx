@@ -5,6 +5,7 @@ import {
   VERS, VERSO, TODAS_PALAVRAS, ORDEM_ALFABETO, ocorrencias, contaNaPalavra, sorteia, embaralha, distratores,
   PalavraHe, Versiculo, Legenda, Placar, B, refPalavra, useAcentos, mostra, type Letra, type Palavra,
 } from './base';
+import { Classifique, Dissertativa, temClassificar, temDissertativa } from './Estudo';
 
 /* As cinco dinâmicas da aula. Todas seguem a letra escolhida no topo da página. */
 
@@ -330,11 +331,13 @@ function Memoria({ l }: { l: Letra }) {
 export default function Exercicios({ l }: { l: Letra }) {
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
-      <Bloco n="01" cor={OURO} titulo="Complete a palavra" desc={<>Uma palavra dos versículos perdeu a letra <B c={l.ch} cor={OURO} />. Escolha no teclado a forma certa.</>}><Complete l={l} /></Bloco>
-      <Bloco n="02" cor={AZUL} titulo="Reconhecimento" desc="Perguntas variadas sobre a letra: nome, forma, valor e uso no texto bíblico."><Reconhecimento l={l} /></Bloco>
-      <Bloco n="03" cor={ROXO} titulo="Caça-letras" desc={<>Escolha um versículo e encontre todas as vezes em que <B c={l.ch} cor={ROXO} /> aparece.</>}><CacaLetras l={l} /></Bloco>
-      <Bloco n="04" cor={ROSA} titulo="Monte a palavra" desc={<>Os grupos (consoante + sinais) estão embaralhados. Monte a palavra da direita para a esquerda; <B c={l.ch} cor={ROSA} /> está destacada.</>}><MonteAPalavra l={l} /></Bloco>
-      <Bloco n="05" cor={VERDE} titulo="Jogo da memória" desc="Forme os pares letra ↔ nome. As cartas trazem a letra em estudo e as letras com que ela se confunde."><Memoria l={l} /></Bloco>
+      <Bloco n="5.1" cor={OURO} titulo="Complete a palavra" desc={<>Uma palavra dos versículos perdeu a letra <B c={l.ch} cor={OURO} />. Escolha no teclado a forma certa.</>}><Complete l={l} /></Bloco>
+      <Bloco n="5.2" cor={AZUL} titulo="Reconhecimento" desc="Perguntas variadas sobre a letra: nome, forma, valor e uso no texto bíblico."><Reconhecimento l={l} /></Bloco>
+      <Bloco n="5.3" cor={ROXO} titulo="Caça-letras" desc={<>Escolha um versículo e encontre todas as vezes em que <B c={l.ch} cor={ROXO} /> aparece.</>}><CacaLetras l={l} /></Bloco>
+      <Bloco n="5.4" cor={ROSA} titulo="Monte a palavra" desc={<>Os grupos (consoante + sinais) estão embaralhados. Monte a palavra da direita para a esquerda; <B c={l.ch} cor={ROSA} /> está destacada.</>}><MonteAPalavra l={l} /></Bloco>
+      <Bloco n="5.5" cor={VERDE} titulo="Jogo da memória" desc="Forme os pares letra ↔ nome. As cartas trazem a letra em estudo e as letras com que ela se confunde."><Memoria l={l} /></Bloco>
+      {temClassificar(l.key) && <Bloco n="5.6" cor={AZUL} titulo="Encontre e classifique" desc={<>Primeiro encontre cada <B c={l.ch} cor={AZUL} /> no versículo; depois diga qual é a função da letra em cada palavra.</>}><Classifique key={l.key} l={l} /></Bloco>}
+      {temDissertativa(l.key) && <Bloco n={temClassificar(l.key) ? '5.7' : '5.6'} cor={ROXO} titulo="Explique com suas palavras" desc="Escreva sua resposta antes de abrir a resposta-modelo."><Dissertativa l={l} /></Bloco>}
     </div>
   );
 }

@@ -210,7 +210,7 @@ export function Demonstracao({ l, cor }: { l: Letra; cor: string }) {
   };
 
   return (
-    <Quadro cor={cor} titulo="Demonstração" sub={`${tracos.length} ${tracos.length === 1 ? 'traço' : 'traços'} · siga os números`}>
+    <Quadro cor={cor} titulo="2.1 Demonstração: veja os traços" sub={`${tracos.length} ${tracos.length === 1 ? 'traço' : 'traços'} · siga os números`}>
       <canvas ref={ref} className="a2-canvas" role="img" aria-label={`Demonstração dos traços da letra ${l.nome}`} />
       <div className="a2-botoes">
         <button type="button" className="a2-btn" onClick={() => animar(45)} style={{ background: cor, color: '#0a0f1e' }}>▶ Animar</button>
@@ -282,7 +282,7 @@ export function Pratica({ l, cor, onNota }: { l: Letra; cor: string; onNota: (mo
   };
 
   return (
-    <Quadro cor={cor} titulo="Prática" sub="Escreva com o dedo, a caneta ou o mouse">
+    <Quadro cor={cor} titulo="2.2 Prática: escreva a letra" sub="Escreva com o dedo, a caneta ou o mouse">
       <div className="a2-botoes" role="radiogroup" aria-label="Modo de prática" style={{ marginTop: 0, marginBottom: 10 }}>
         {(['modelo', 'memoria'] as Modo[]).map(m => (
           <button key={m} type="button" role="radio" aria-checked={modo === m} className="a2-btn" onClick={() => { setModo(m); setRes(null); }}

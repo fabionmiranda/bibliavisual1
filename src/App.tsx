@@ -67,6 +67,7 @@ import GregoAula01EbookPage from './pages/GregoAula01EbookPage';
 import HebraicoAula01Page from './pages/HebraicoAula01Page';
 import HebraicoAula01EbookPage from './pages/HebraicoAula01EbookPage';
 import HebraicoAula02Page from './pages/HebraicoAula02Page';
+import HebraicoAula02EbookPage from './pages/HebraicoAula02EbookPage';
 import TeologiaAreaPage from './pages/TeologiaAreaPage';
 import DiscipuladoConfessionalCap1Page from './pages/DiscipuladoConfessionalCap1Page';
 import DiscipuladoConfessionalCap2Page from './pages/DiscipuladoConfessionalCap2Page';
@@ -234,6 +235,7 @@ export default function App() {
           <Route path="/teologia/exegetica/hebraico/aula-01" element={<HebraicoAula01Page />} />
           <Route path="/teologia/exegetica/hebraico/aula-01/ebook" element={<HebraicoAula01EbookPage />} />
           <Route path="/teologia/exegetica/hebraico/aula-02" element={<HebraicoAula02Page />} />
+          <Route path="/teologia/exegetica/hebraico/aula-02/ebook" element={<HebraicoAula02EbookPage />} />
           <Route path="/teologia/credos" element={<TeologiaCredosPage />} />
           <Route path="/discipulado/confessional" element={<EstudosConfessionaisPage />} />
           <Route path="/discipulado/confessional/batista" element={<DiscipuladoBatistaPage />} />

@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import VideoAula from '../components/VideoAula';
+import { HEBRAICO_AULA_01 } from '../data/compartilharAulas';
 import { Pal, TextoOriginal, Explica, trHebraico, glosaHebraico, GlosaProvider } from '../components/OriginalKit';
 import MotivosEstudo, { NotasRodape, MOTIVOS_HEBRAICO, EQUILIBRIO_HEBRAICO, NOTAS_HEBRAICO } from '../components/MotivosEstudo';
 
@@ -835,7 +836,8 @@ export default function HebraicoAula01Page() {
           ))}
         </div>
         <VideoAula url={VIDEO_AULA} cor={OURO} titulo="Aula 01 · Por que estudar hebraico? Todos leem o mesmo versículo, nem todos ouvem o mesmo"
-          ebook={{ href: '/ebooks/ebook-aula-01-hebraico.pdf', arquivo: 'ebook-aula-01-hebraico.pdf', capa: 'בָּרָא', info: 'PDF · 32 páginas · 8 MB · colorido' }} />
+          ebook={{ href: '/ebooks/ebook-aula-01-hebraico.pdf', arquivo: 'ebook-aula-01-hebraico.pdf', capa: 'בָּרָא', info: 'PDF · 32 páginas · 8 MB · colorido' }}
+          compartilhar={HEBRAICO_AULA_01} />
 
         <MotivosEstudo prefixo="mot-he" cor={OURO} trCor="#fcd34d" kicker="Antes dos exemplos"
           titulo="Por que estudar o hebraico bíblico, e não só as traduções?"
