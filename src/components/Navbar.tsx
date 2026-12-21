@@ -59,7 +59,7 @@ export default function Navbar(_: {
     { name: pt ? 'Devocional' : 'Devotional', path: '/devocional', match: ['/devocional'] },
     { name: pt ? 'Pregação' : 'Preaching',    path: '/pregacao',   match: ['/pregacao'] },
     { name: pt ? 'Família' : 'Family',        path: '/familia',    match: ['/familia'] },
-    { name: pt ? 'Educação' : 'Education',    path: '/educacao',   match: ['/educacao'] },
+    { name: pt ? 'Evangelismo' : 'Evangelism',  path: '/evangelismo', match: ['/evangelismo', '/evangelizacao'] },
     { name: pt ? 'Teologia' : 'Theology',     path: '/teologia',   match: ['/teologia'] },
     { name: pt ? 'Biblioteca' : 'Library',    path: '/biblioteca', match: ['/biblioteca'] },
     { name: pt ? 'Livraria' : 'Bookstore',    path: '/livraria',   match: ['/livraria', '/ebook/mateus'] },

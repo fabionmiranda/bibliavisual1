@@ -57,6 +57,7 @@ import BibliotecaAutoresReformadoresPage from './pages/BibliotecaAutoresReformad
 import PregacaoPage from './pages/PregacaoPage';
 import FamiliaPage, { EsbocosPage, NoivosHub, AulaInaugural, Aula02, CasadosPage } from './pages/FamiliaPage';
 import EducacaoPage from './pages/EducacaoPage';
+import EvangelizacaoPage from './pages/EvangelizacaoPage';
 import TeologiaPage from './pages/TeologiaPage';
 import TeologiaAulasPage from './pages/TeologiaAulasPage';
 import TeologiaArtigosPage from './pages/TeologiaArtigosPage';
@@ -213,6 +214,10 @@ export default function App() {
 
           {/* Educação (legado) */}
           <Route path="/educacao" element={<EducacaoPage />} />
+
+          {/* Evangelismo */}
+          <Route path="/evangelismo" element={<EvangelizacaoPage />} />
+          <Route path="/evangelizacao" element={<EvangelizacaoPage />} />
 
           {/* Teologia */}
           <Route path="/teologia" element={<TeologiaPage />} />

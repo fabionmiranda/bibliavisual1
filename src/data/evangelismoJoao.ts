@@ -1,0 +1,671 @@
+// Evangelho de João — perícope por perícope, com foco homilético-evangelístico.
+// Estrutura de cada perícope:
+//  ideia     → a "grande ideia" do texto em uma frase (o que pregar)
+//  condicao  → a condição decaída que o texto expõe (Chapell: foco na condição decaída)
+//  esboco    → três movimentos homiléticos
+//  cristo    → como o texto apresenta Cristo
+//  apelo     → o chamado evangelístico (arrependimento e fé)
+//  pergunta  → pergunta para conversa pessoal ou estudo com um não crente
+//  pratica   → como usar a perícope no dia a dia
+
+export interface Pericope {
+  n: number;
+  ref: string;
+  titulo: string;
+  ideia: string;
+  condicao: string;
+  esboco: [string, string, string];
+  cristo: string;
+  apelo: string;
+  pergunta: string;
+  pratica: string;
+}
+
+export interface SecaoLivro {
+  titulo: string;
+  ref: string;
+  pericopes: Pericope[];
+}
+
+export const JOAO_INTRO = {
+  proposito: {
+    texto:
+      'Estes, porém, foram registrados para que creiais que Jesus é o Cristo, o Filho de Deus, e para que, crendo, tenhais vida em seu nome.',
+    ref: 'João 20.31',
+  },
+  porque: [
+    'É o único Evangelho que declara abertamente um propósito evangelístico (20.31).',
+    'Usa o verbo “crer” cerca de 98 vezes: o livro inteiro é um convite à fé.',
+    'Organiza a vida de Jesus em sete sinais que revelam quem Ele é.',
+    'Apresenta sete declarações “Eu Sou” que respondem às necessidades mais profundas do ser humano.',
+    'Mostra Jesus em conversas pessoais (Nicodemos, a samaritana, o cego, Marta): modelos de evangelismo um a um.',
+  ],
+  sinais: [
+    { ref: '2.1-11',  t: 'Água em vinho' },
+    { ref: '4.46-54', t: 'Cura do filho do oficial' },
+    { ref: '5.1-9',   t: 'Cura do paralítico' },
+    { ref: '6.1-14',  t: 'Multiplicação dos pães' },
+    { ref: '6.16-21', t: 'Andando sobre o mar' },
+    { ref: '9.1-7',   t: 'Cura do cego de nascença' },
+    { ref: '11.1-44', t: 'Ressurreição de Lázaro' },
+  ],
+  euSou: [
+    { ref: '6.35',  t: 'o pão da vida',            nec: 'fome de sentido' },
+    { ref: '8.12',  t: 'a luz do mundo',           nec: 'trevas e confusão' },
+    { ref: '10.9',  t: 'a porta',                  nec: 'busca de acesso a Deus' },
+    { ref: '10.11', t: 'o bom pastor',             nec: 'solidão e desamparo' },
+    { ref: '11.25', t: 'a ressurreição e a vida',  nec: 'medo da morte' },
+    { ref: '14.6',  t: 'o caminho, a verdade e a vida', nec: 'perdição e dúvida' },
+    { ref: '15.1',  t: 'a videira verdadeira',     nec: 'vida estéril' },
+  ],
+};
+
+export const JOAO: SecaoLivro[] = [
+  {
+    titulo: 'Prólogo e primeiras testemunhas', ref: '1.1–51',
+    pericopes: [
+      {
+        n: 1, ref: '1.1-18', titulo: 'O Verbo se fez carne',
+        ideia: 'O Deus eterno se tornou homem para que pecadores pudessem se tornar filhos de Deus.',
+        condicao: 'O mundo foi feito por Ele, mas não o reconheceu; os seus não o receberam (1.10-11).',
+        esboco: [
+          'O Verbo eterno: Ele é Deus e Criador (1.1-5).',
+          'O Verbo encarnado: Ele habitou entre nós (1.14).',
+          'O Verbo recebido: Ele nos faz filhos de Deus (1.12-13).',
+        ],
+        cristo: 'Jesus não é apenas um profeta: é Deus em pessoa, cheio de graça e de verdade.',
+        apelo: 'Receba-o: crer no seu nome é a única porta para ser adotado na família de Deus.',
+        pergunta: 'Se Deus realmente se fez homem, o que isso muda na forma como você enxerga Jesus?',
+        pratica: 'Use o v. 12 como versículo-chave: “receber” e “crer” explicam de modo simples a resposta ao evangelho.',
+      },
+      {
+        n: 2, ref: '1.19-34', titulo: 'Eis o Cordeiro de Deus',
+        ideia: 'Jesus é o Cordeiro providenciado por Deus para tirar o pecado do mundo.',
+        condicao: 'O pecado exige sacrifício; o ser humano não tem como pagar sua culpa.',
+        esboco: [
+          'Eis a voz que prepara: “Eu não sou o Cristo” (1.19-28).',
+          'Eis o Cordeiro que tira o pecado do mundo (1.29-31).',
+          'Eis o Filho que batiza com o Espírito (1.32-34).',
+        ],
+        cristo: 'Cristo é o cumprimento do cordeiro pascal e dos sacrifícios do Antigo Testamento.',
+        apelo: 'Pare de oferecer suas obras; olhe para o Cordeiro que Deus mesmo providenciou.',
+        pergunta: 'Por que você acha que o perdão de Deus precisaria de um sacrifício?',
+        pratica: 'Seja como João Batista: o evangelista aponta para Cristo e sai de cena.',
+      },
+      {
+        n: 3, ref: '1.35-51', titulo: 'Vinde e vede',
+        ideia: 'O encontro pessoal com Jesus transforma pessoas em testemunhas que trazem outros a Ele.',
+        condicao: 'Preconceito e ceticismo: “De Nazaré pode sair alguma coisa boa?” (1.46).',
+        esboco: [
+          'Vir a Jesus: “Mestre, onde moras?” (1.35-39).',
+          'Achar a Jesus: “Achamos o Messias” (1.40-42).',
+          'Trazer a Jesus: “Vem e vê” (1.43-51).',
+        ],
+        cristo: 'Jesus conhece o coração (1.48) e é a escada entre o céu e a terra (1.51).',
+        apelo: 'Não responda às dúvidas à distância: venha e veja quem Jesus é.',
+        pergunta: 'Você toparia examinar a vida de Jesus por conta própria, lendo João comigo?',
+        pratica: 'O convite “vem e vê” é a melhor resposta ao cético: abra a Bíblia com ele.',
+      },
+    ],
+  },
+  {
+    titulo: 'Os primeiros sinais e conversas', ref: '2.1–4.54',
+    pericopes: [
+      {
+        n: 4, ref: '2.1-12', titulo: 'As bodas de Caná',
+        ideia: 'Jesus transforma o vazio da religião em alegria abundante.',
+        condicao: 'O vinho acabou: a alegria humana sempre se esgota.',
+        esboco: [
+          'Quando falta a alegria: “Eles não têm mais vinho” (2.1-3).',
+          'Quando se obedece à palavra: “Fazei tudo o que ele vos disser” (2.4-8).',
+          'Quando Cristo transforma: o melhor vinho guardado até agora (2.9-12).',
+        ],
+        cristo: 'As talhas da purificação judaica são cheias de vinho novo: Cristo traz a nova aliança.',
+        apelo: 'Entregue a Jesus o que acabou na sua vida e faça o que Ele disser.',
+        pergunta: 'Em que área da sua vida o “vinho acabou”?',
+        pratica: 'Bom texto para casamentos e celebrações: apresente Cristo como a fonte da verdadeira alegria.',
+      },
+      {
+        n: 5, ref: '2.13-25', titulo: 'A purificação do templo',
+        ideia: 'Jesus é o verdadeiro templo, o lugar onde nos encontramos com Deus.',
+        condicao: 'Religião transformada em comércio: aproximar-se de Deus sem santidade.',
+        esboco: [
+          'Cristo purifica o templo: o zelo pela casa do Pai (2.13-17).',
+          'Cristo substitui o templo: o corpo morto e ressuscitado (2.18-22).',
+          'Cristo sonda o templo do coração: a fé superficial (2.23-25).',
+        ],
+        cristo: 'O corpo de Cristo, morto e ressuscitado, substitui o templo de pedra.',
+        apelo: 'Não confie em rituais; venha a Deus por meio do Cristo ressurreto.',
+        pergunta: 'Você acha que ir à igreja ou ter religião torna alguém aceito por Deus?',
+        pratica: 'Ajuda pessoas “religiosas, mas não convertidas” a perceber a diferença.',
+      },
+      {
+        n: 6, ref: '3.1-21', titulo: 'Nicodemos: é necessário nascer de novo',
+        ideia: 'Ninguém entra no Reino de Deus por méritos; é preciso nascer de novo pela obra do Espírito e crer no Filho levantado.',
+        condicao: 'Até o religioso mais preparado está morto espiritualmente e sob condenação (3.18).',
+        esboco: [
+          'É necessário nascer de novo: a nossa necessidade (3.1-8).',
+          'É necessário que o Filho seja levantado: o meio de Deus (3.9-15).',
+          'É necessário crer no Filho: a nossa resposta (3.16-21).',
+        ],
+        cristo: 'Jesus veio do céu e foi levantado na cruz para que quem olhar para Ele viva.',
+        apelo: 'Olhe para Cristo como Israel olhou para a serpente: só quem olha com fé é curado.',
+        pergunta: 'O que você acha que significa “nascer de novo”?',
+        pratica: 'João 3.16-18 é a passagem mais usada no evangelismo pessoal: memorize-a com o contexto.',
+      },
+      {
+        n: 7, ref: '3.22-36', titulo: 'Convém que Ele cresça',
+        ideia: 'Quem crê no Filho tem a vida eterna; quem o rejeita permanece sob a ira de Deus.',
+        condicao: 'A ira de Deus “permanece” sobre quem não crê (3.36).',
+        esboco: [
+          'Ele deve crescer: a alegria do amigo do noivo (3.22-30).',
+          'Ele vem do alto: a autoridade do Filho (3.31-35).',
+          'Ele decide o destino: vida ou ira (3.36).',
+        ],
+        cristo: 'O Filho é o Noivo, recebe o Espírito sem medida e tem todas as coisas nas mãos.',
+        apelo: 'Não há neutralidade: creia no Filho e tenha vida.',
+        pergunta: 'Você já pensou que rejeitar Jesus também é uma decisão?',
+        pratica: 'Use 3.36 para mostrar, com amor, a seriedade do evangelho.',
+      },
+      {
+        n: 8, ref: '4.1-42', titulo: 'A mulher samaritana',
+        ideia: 'Jesus oferece água viva a quem tem sede, quebrando barreiras de raça, gênero e pecado.',
+        condicao: 'Uma vida em busca de satisfação em relacionamentos que nunca saciam (4.16-18).',
+        esboco: [
+          'A sede revelada: “Dá-me de beber” (4.1-15).',
+          'O pecado revelado: “Vai, chama teu marido” (4.16-24).',
+          'O Messias revelado: “Eu o sou, eu que falo contigo” (4.25-42).',
+        ],
+        cristo: 'Cristo é o Messias e o Salvador do mundo (4.42), fonte de água que salta para a vida eterna.',
+        apelo: 'Pare de beber de cisternas rotas; peça a Jesus a água viva.',
+        pergunta: 'O que você tem buscado para matar a sede da sua alma?',
+        pratica: 'É o melhor modelo de conversa evangelística: ponte, interesse, pecado, Cristo, testemunho.',
+      },
+      {
+        n: 9, ref: '4.43-54', titulo: 'O filho do oficial',
+        ideia: 'A fé verdadeira confia na palavra de Jesus antes de ver o resultado.',
+        condicao: 'Fé que exige sinais: “Se não virdes sinais… de modo nenhum crereis” (4.48).',
+        esboco: [
+          'A fé que pede: o desespero de um pai (4.43-49).',
+          'A fé que confia: “Vai, o teu filho vive” (4.50-52).',
+          'A fé que se espalha: creu ele e toda a sua casa (4.53-54).',
+        ],
+        cristo: 'Jesus tem autoridade à distância: sua palavra basta.',
+        apelo: 'Creia na palavra de Cristo, mesmo antes de ver.',
+        pergunta: 'Você confiaria em uma promessa de Jesus apenas porque Ele disse?',
+        pratica: 'Visitando enfermos e famílias em crise, ore e aponte para a autoridade da Palavra.',
+      },
+    ],
+  },
+  {
+    titulo: 'Conflitos e revelações nas festas', ref: '5.1–10.42',
+    pericopes: [
+      {
+        n: 10, ref: '5.1-18', titulo: 'O paralítico de Betesda',
+        ideia: 'Jesus faz por nós o que nunca conseguiríamos fazer sozinhos.',
+        condicao: 'Trinta e oito anos esperando um método; “não tenho ninguém” (5.7).',
+        esboco: [
+          'Um homem sem forças: “Não tenho ninguém” (5.1-7).',
+          'Um homem com nova vida: “Levanta-te e anda” (5.8-13).',
+          'Um homem advertido: “Não peques mais” (5.14-18).',
+        ],
+        cristo: 'Jesus trabalha como o Pai trabalha: Ele é igual a Deus (5.17-18).',
+        apelo: 'Deixe de esperar no “tanque” das suas tentativas: ouça a voz de Jesus.',
+        pergunta: '“Queres ser curado?” — você realmente quer que Deus mude sua vida?',
+        pratica: 'Bom texto para quem se sente sem saída; não esqueça o alerta do v. 14.',
+      },
+      {
+        n: 11, ref: '5.19-47', titulo: 'A autoridade do Filho',
+        ideia: 'Quem ouve a palavra de Cristo e crê já passou da morte para a vida.',
+        condicao: 'Examinam as Escrituras, mas não querem vir a Cristo (5.39-40).',
+        esboco: [
+          'O Filho que dá vida: da morte para a vida (5.19-24).',
+          'O Filho que julga: toda autoridade lhe foi dada (5.25-30).',
+          'O Filho que é testemunhado: João, as obras, o Pai e as Escrituras (5.31-47).',
+        ],
+        cristo: 'Toda a Escritura testifica de Cristo; Ele é o Juiz de todos.',
+        apelo: 'Não basta conhecer a Bíblia; é preciso vir a Cristo.',
+        pergunta: 'Você já leu a Bíblia procurando por Jesus?',
+        pratica: 'João 5.24 dá segurança de salvação: use com novos convertidos.',
+      },
+      {
+        n: 12, ref: '6.1-15', titulo: 'A multiplicação dos pães',
+        ideia: 'Jesus é suficiente para suprir a maior necessidade do ser humano.',
+        condicao: 'Recursos humanos insuficientes: “que é isto para tantos?” (6.9).',
+        esboco: [
+          'Pães insuficientes: “Que é isto para tantos?” (6.1-9).',
+          'Pães multiplicados: todos comeram e sobrou (6.10-13).',
+          'Pães mal compreendidos: queriam fazê-lo rei (6.14-15).',
+        ],
+        cristo: 'Cristo é o novo Moisés que alimenta o povo no deserto.',
+        apelo: 'Não procure Jesus apenas pelo pão; procure-o pelo que Ele é.',
+        pergunta: 'O que você mais espera que Deus faça por você?',
+        pratica: 'Ação social abre portas, mas o evangelho é o pão que permanece.',
+      },
+      {
+        n: 13, ref: '6.16-21', titulo: 'Jesus anda sobre o mar',
+        ideia: 'Na tempestade, a presença de Cristo — “Sou eu” — vence o medo.',
+        condicao: 'Escuridão, mar agitado e um Jesus que parece ausente (6.17-18).',
+        esboco: [
+          'No meio da escuridão: a tempestade no mar (6.16-18).',
+          'No meio do medo: “Sou eu. Não temais” (6.19-20).',
+          'No meio da travessia: a chegada segura (6.21).',
+        ],
+        cristo: 'Jesus usa o nome divino (“Eu Sou”) e domina a criação.',
+        apelo: 'Receba Jesus no seu barco; só Ele acalma o medo da alma.',
+        pergunta: 'Qual tempestade você está enfrentando agora?',
+        pratica: 'Texto pastoral para crises; leve a pessoa a ouvir a voz de Cristo.',
+      },
+      {
+        n: 14, ref: '6.22-71', titulo: 'Eu sou o pão da vida',
+        ideia: 'Só Cristo sacia a fome da alma; vir a Ele é obra da graça do Pai.',
+        condicao: 'Buscar Jesus pelo benefício (6.26) e escandalizar-se com suas palavras (6.60,66).',
+        esboco: [
+          'O pão que perece: a busca errada (6.22-34).',
+          'O pão que dá vida: “Eu sou o pão da vida” (6.35-58).',
+          'O pão que divide: “Para quem iremos?” (6.59-71).',
+        ],
+        cristo: 'Cristo dá sua carne pela vida do mundo; ninguém vem se o Pai não trouxer (6.44).',
+        apelo: 'Venha a Cristo: “o que vem a mim, de modo nenhum o lançarei fora” (6.37).',
+        pergunta: 'Se você deixasse Jesus, para onde iria?',
+        pratica: 'Equilibra soberania (6.44) e convite (6.37): pregue os dois com o mesmo fervor.',
+      },
+      {
+        n: 15, ref: '7.1-52', titulo: 'Rios de água viva',
+        ideia: 'Jesus convida todo sedento a vir a Ele e receber o Espírito.',
+        condicao: 'Opiniões divididas e incredulidade até da própria família (7.5,12,43).',
+        esboco: [
+          'Quem é Jesus? A dúvida da família (7.1-9).',
+          'Quem é Jesus? O debate da multidão (7.10-36).',
+          'Quem é Jesus? A fonte da água viva (7.37-52).',
+        ],
+        cristo: 'Cristo é a fonte do Espírito Santo prometido.',
+        apelo: 'Pare de discutir sobre Jesus e venha a Ele.',
+        pergunta: 'Você já teve a sensação de que nada no mundo satisfaz?',
+        pratica: 'Bom para quem tem família descrente: até os irmãos de Jesus duvidaram no começo.',
+      },
+      {
+        n: 16, ref: '7.53–8.11', titulo: 'A mulher apanhada em adultério',
+        ideia: 'Jesus oferece perdão real e chama a uma vida nova: “Nem eu te condeno; vai e não peques mais”.',
+        condicao: 'Todos são pecadores; ninguém pode atirar a primeira pedra (8.7-9).',
+        esboco: [
+          'Uma mulher acusada: a armadilha dos homens (8.3-6).',
+          'Uma consciência acusada: “Aquele que dentre vós estiver sem pecado…” (8.7-9).',
+          'Uma pecadora perdoada: “Nem eu te condeno” (8.10-11).',
+        ],
+        cristo: 'Jesus é o único sem pecado, e mesmo assim não condena quem vem a Ele.',
+        apelo: 'Receba o perdão e deixe o pecado.',
+        pergunta: 'Você acredita que Deus poderia perdoar o pior que você já fez?',
+        pratica: 'Nota textual: a passagem não consta nos manuscritos mais antigos; ao pregar, explique isso com honestidade e use sua mensagem em harmonia com o resto da Escritura.',
+      },
+      {
+        n: 17, ref: '8.12-30', titulo: 'Eu sou a luz do mundo',
+        ideia: 'Quem segue Jesus não anda em trevas; quem não crê morrerá em seus pecados.',
+        condicao: '“Se não crerdes que Eu Sou, morrereis nos vossos pecados” (8.24).',
+        esboco: [
+          'A luz oferecida: “Eu sou a luz do mundo” (8.12-20).',
+          'A luz rejeitada: “Morrereis nos vossos pecados” (8.21-24).',
+          'A luz revelada na cruz: “Quando levantardes o Filho do Homem” (8.25-30).',
+        ],
+        cristo: 'Jesus é o “Eu Sou”, a luz que guiava Israel no deserto.',
+        apelo: 'Siga a luz enquanto ela brilha.',
+        pergunta: 'Em que área você sente que está andando no escuro?',
+        pratica: 'Texto forte para cultos de Natal e evangelísticos noturnos.',
+      },
+      {
+        n: 18, ref: '8.31-59', titulo: 'A verdade vos libertará',
+        ideia: 'Todo pecador é escravo; só o Filho liberta de verdade.',
+        condicao: '“Todo o que comete pecado é escravo do pecado” (8.34).',
+        esboco: [
+          'A falsa liberdade: “Nunca fomos escravos” (8.31-33).',
+          'A verdadeira liberdade: “Se o Filho vos libertar” (8.34-47).',
+          'A fonte da liberdade: “Antes que Abraão existisse, Eu Sou” (8.48-59).',
+        ],
+        cristo: 'Jesus é eterno e divino; por isso pode libertar.',
+        apelo: 'Admita sua escravidão e peça ao Filho que o liberte.',
+        pergunta: 'Há algo de que você quer se livrar e não consegue?',
+        pratica: 'Excelente para quem luta contra vícios: liberdade começa pela verdade sobre o pecado.',
+      },
+      {
+        n: 19, ref: '9.1-41', titulo: 'O cego de nascença',
+        ideia: 'Jesus abre os olhos dos cegos e revela a cegueira dos que pensam que veem.',
+        condicao: 'Cegueira espiritual de nascença e orgulho religioso (9.39-41).',
+        esboco: [
+          'Olhos abertos pelo poder de Cristo (9.1-12).',
+          'Olhos abertos para testemunhar: “Eu era cego e agora vejo” (9.13-34).',
+          'Olhos abertos para adorar: “Creio, Senhor” (9.35-41).',
+        ],
+        cristo: 'Cristo é a luz do mundo que dá visão espiritual.',
+        apelo: 'Reconheça sua cegueira; só quem admite que não vê pode ser curado.',
+        pergunta: 'Você diria que já “viu” quem Jesus realmente é?',
+        pratica: 'Modelo de testemunho pessoal: simples, verdadeiro e corajoso sob pressão.',
+      },
+      {
+        n: 20, ref: '10.1-21', titulo: 'Eu sou o bom pastor',
+        ideia: 'O bom pastor dá a vida pelas ovelhas e as chama pelo nome.',
+        condicao: 'Ovelhas expostas a ladrões, assalariados e lobos (10.10-12).',
+        esboco: [
+          'O Pastor é a porta: só por Ele se entra (10.1-10).',
+          'O Pastor dá a vida: entrega voluntária pelas ovelhas (10.11-15).',
+          'O Pastor reúne o rebanho: outras ovelhas ouvirão sua voz (10.16-21).',
+        ],
+        cristo: 'Cristo morre pelas ovelhas e tem poder para retomar a vida.',
+        apelo: 'Ouça a voz do pastor e entre pela porta.',
+        pergunta: 'Quem você tem seguido como guia da sua vida?',
+        pratica: 'O v. 16 alimenta a missão: há ovelhas de Cristo que ainda não ouviram.',
+      },
+      {
+        n: 21, ref: '10.22-42', titulo: 'Eu e o Pai somos um',
+        ideia: 'As ovelhas de Cristo estão eternamente seguras em suas mãos.',
+        condicao: 'Exigem clareza, mas rejeitam a resposta (10.24-26).',
+        esboco: [
+          'Ovelhas que ouvem: “As minhas ovelhas ouvem a minha voz” (10.22-27).',
+          'Ovelhas que estão seguras: “Ninguém as arrebatará da minha mão” (10.28-30).',
+          'Ovelhas que creem: “Muitos ali creram nele” (10.31-42).',
+        ],
+        cristo: 'Jesus afirma unidade com o Pai — por isso tentam apedrejá-lo.',
+        apelo: 'Quem vem a Cristo encontra segurança eterna.',
+        pergunta: 'Você tem certeza de onde passaria a eternidade?',
+        pratica: 'Use 10.27-29 com quem tem medo de “perder a salvação”.',
+      },
+    ],
+  },
+  {
+    titulo: 'Rumo à hora', ref: '11.1–12.50',
+    pericopes: [
+      {
+        n: 22, ref: '11.1-44', titulo: 'Lázaro: Eu sou a ressurreição e a vida',
+        ideia: 'Jesus vence a morte e pergunta a cada um: “Crês isto?”',
+        condicao: 'A morte é o inimigo inevitável; “Senhor, se estivesses aqui…” (11.21).',
+        esboco: [
+          'A morte que espera: a demora para a glória de Deus (11.1-16).',
+          'A vida que se declara: “Eu sou a ressurreição e a vida” (11.17-37).',
+          'A vida que vence a morte: “Lázaro, vem para fora!” (11.38-44).',
+        ],
+        cristo: 'Jesus chora conosco (11.35) e tem poder sobre o túmulo.',
+        apelo: 'A pergunta de Jesus a Marta é para você: “Crês isto?”',
+        pergunta: 'O que você pensa que acontece depois da morte?',
+        pratica: 'O texto mais apropriado para velórios e conversas sobre luto.',
+      },
+      {
+        n: 23, ref: '11.45-57', titulo: 'Convém que um homem morra pelo povo',
+        ideia: 'Até a conspiração dos inimigos serve ao plano de Deus: Cristo morre em lugar do povo.',
+        condicao: 'Cálculo político e medo de perder o poder (11.48).',
+        esboco: [
+          'Um milagre que divide: uns creem, outros denunciam (11.45-48).',
+          'Um homem que morre pelo povo: a profecia de Caifás (11.49-52).',
+          'Um plano que se cumpre: a decisão de matá-lo (11.53-57).',
+        ],
+        cristo: 'Substituição: um morre por muitos, para reunir os filhos de Deus dispersos.',
+        apelo: 'Ele morreu no lugar de pecadores; você aceitará que Ele morreu por você?',
+        pergunta: 'O que significa alguém morrer “em seu lugar”?',
+        pratica: 'Explique a substituição de forma simples a partir das palavras de Caifás.',
+      },
+      {
+        n: 24, ref: '12.1-11', titulo: 'A unção em Betânia',
+        ideia: 'Quem conhece o valor de Cristo não considera nenhum sacrifício um desperdício.',
+        condicao: 'O olhar calculista de Judas: “por que não se vendeu este perfume?” (12.5).',
+        esboco: [
+          'Maria derrama: a devoção que não calcula (12.1-3).',
+          'Judas critica: a avareza que tudo calcula (12.4-6).',
+          'Jesus defende: a devoção que aponta para a cruz (12.7-11).',
+        ],
+        cristo: 'Cristo é digno de tudo o que temos.',
+        apelo: 'Quanto vale Jesus para você?',
+        pergunta: 'O que você estaria disposto a deixar por Jesus?',
+        pratica: 'Bom texto para falar do custo do discipulado e da adoração.',
+      },
+      {
+        n: 25, ref: '12.12-19', titulo: 'A entrada triunfal',
+        ideia: 'O Rei prometido chega humilde, montado num jumentinho.',
+        condicao: 'Multidão que aclama sem entender (12.16).',
+        esboco: [
+          'O Rei aclamado: “Hosana! Bendito o que vem” (12.12-13).',
+          'O Rei humilde: montado num jumentinho (12.14-16).',
+          'O Rei temido: “O mundo vai após ele” (12.17-19).',
+        ],
+        cristo: 'Jesus é o Rei de Israel, mas reina por meio da cruz.',
+        apelo: 'Não o aclame apenas num momento de emoção; submeta-se a Ele como Rei.',
+        pergunta: 'Jesus é apenas alguém que você admira ou o Rei da sua vida?',
+        pratica: 'Texto clássico para o Domingo de Ramos.',
+      },
+      {
+        n: 26, ref: '12.20-36', titulo: 'Se o grão de trigo não morrer',
+        ideia: 'A morte de Cristo produz muito fruto e atrai pessoas de todas as nações.',
+        condicao: 'Amar a própria vida é perdê-la (12.25).',
+        esboco: [
+          'Ver Jesus: o pedido dos gregos (12.20-23).',
+          'Seguir Jesus: o caminho do grão de trigo (12.24-26).',
+          'Ser atraído a Jesus: a cruz levantada (12.27-36).',
+        ],
+        cristo: 'Levantado na cruz, Cristo atrai pessoas de todos os povos.',
+        apelo: 'Ande na luz enquanto há luz (12.35-36).',
+        pergunta: 'Você gostaria de “ver Jesus” com clareza?',
+        pratica: 'Texto missionário: a cruz é para todas as nações.',
+      },
+      {
+        n: 27, ref: '12.37-50', titulo: 'Incredulidade e último apelo',
+        ideia: 'Ouvir e ver sem crer endurece o coração; a palavra de Cristo julgará no último dia.',
+        condicao: 'Amaram mais a glória dos homens do que a glória de Deus (12.43).',
+        esboco: [
+          'Uma incredulidade que endurece: viram e não creram (12.37-41).',
+          'Uma fé que se esconde: amaram a glória dos homens (12.42-43).',
+          'Uma palavra que julga: o último clamor de Jesus (12.44-50).',
+        ],
+        cristo: 'Crer em Jesus é crer no Pai que o enviou.',
+        apelo: 'Não deixe o medo da opinião alheia impedir sua fé.',
+        pergunta: 'O que as pessoas pensariam se você seguisse Jesus de verdade?',
+        pratica: 'Útil para quem “crê” em segredo, mas teme o compromisso público.',
+      },
+    ],
+  },
+  {
+    titulo: 'O cenáculo', ref: '13.1–17.26',
+    pericopes: [
+      {
+        n: 28, ref: '13.1-38', titulo: 'O lava-pés',
+        ideia: 'Precisamos primeiro ser lavados por Cristo para depois servir como Ele.',
+        condicao: 'Orgulho que recusa ser servido: “Nunca me lavarás os pés” (13.8).',
+        esboco: [
+          'O Senhor que serve: amou-os até o fim (13.1-5).',
+          'O Senhor que lava: “Se eu não te lavar, não tens parte comigo” (13.6-11).',
+          'O Senhor que ordena: “Amai-vos uns aos outros” (13.12-38).',
+        ],
+        cristo: 'O Senhor que se humilha como servo antecipa a cruz.',
+        apelo: 'Deixe Cristo lavá-lo: sem isso você não tem parte com Ele.',
+        pergunta: 'É difícil para você aceitar ajuda — até de Deus?',
+        pratica: 'O amor entre irmãos (13.35) é a maior apologética da igreja local.',
+      },
+      {
+        n: 29, ref: '14.1-31', titulo: 'Eu sou o caminho, a verdade e a vida',
+        ideia: 'Jesus é o único caminho ao Pai e prepara lugar para os seus.',
+        condicao: 'Corações perturbados e perdidos: “Como saber o caminho?” (14.5).',
+        esboco: [
+          'Jesus é o caminho para a casa do Pai (14.1-6).',
+          'Jesus é a revelação do Pai (14.7-14).',
+          'Jesus é o doador do Consolador e da paz (14.15-31).',
+        ],
+        cristo: 'Quem vê Jesus vê o Pai (14.9).',
+        apelo: 'Não há outro caminho: venha ao Pai por meio do Filho.',
+        pergunta: 'Você acha que existem vários caminhos para Deus? Por quê?',
+        pratica: 'Use com sensibilidade ao responder ao pluralismo religioso.',
+      },
+      {
+        n: 30, ref: '15.1–16.4', titulo: 'Eu sou a videira verdadeira',
+        ideia: 'Fora de Cristo nada podemos fazer; unidos a Ele, damos fruto para a glória do Pai.',
+        condicao: 'Ramos secos são lançados fora (15.6); o mundo odeia os discípulos (15.18).',
+        esboco: [
+          'Permanecer em Cristo: a videira e os ramos (15.1-8).',
+          'Permanecer no amor de Cristo: obediência e alegria (15.9-17).',
+          'Permanecer firme por Cristo: testemunho diante do ódio do mundo (15.18–16.4).',
+        ],
+        cristo: 'Cristo é a fonte de toda vida e fruto espiritual.',
+        apelo: 'Una-se à videira: sem Ele a vida é estéril.',
+        pergunta: 'Sua vida tem produzido o fruto que você gostaria?',
+        pratica: 'O testemunho (15.26-27) é obra conjunta do Espírito e da igreja.',
+      },
+      {
+        n: 31, ref: '16.5-33', titulo: 'O Espírito convencerá o mundo',
+        ideia: 'O Espírito Santo convence do pecado, da justiça e do juízo — por isso evangelizamos com confiança.',
+        condicao: 'O mundo não crê em Cristo (16.9).',
+        esboco: [
+          'A obra do Espírito no mundo: convencer do pecado, da justiça e do juízo (16.5-11).',
+          'A obra do Espírito na igreja: guiar a toda a verdade (16.12-15).',
+          'A obra de Cristo na cruz: vencer o mundo (16.16-33).',
+        ],
+        cristo: 'O Espírito glorifica a Cristo (16.14).',
+        apelo: 'Se você sente o peso do seu pecado, é o Espírito chamando: venha a Cristo.',
+        pergunta: 'Você já sentiu sua consciência acusá-lo diante de Deus?',
+        pratica: 'Lembra o evangelista de que a convicção não depende dele: ore antes e depois.',
+      },
+      {
+        n: 32, ref: '17.1-26', titulo: 'A oração sacerdotal',
+        ideia: 'Vida eterna é conhecer o único Deus verdadeiro e a Jesus Cristo, a quem Ele enviou.',
+        condicao: 'O mundo não conhece o Pai (17.25).',
+        esboco: [
+          'Jesus ora pela glória do Filho (17.1-5).',
+          'Jesus ora pela santificação dos discípulos (17.6-19).',
+          'Jesus ora pela unidade dos que crerão (17.20-26).',
+        ],
+        cristo: 'Cristo, nosso sumo sacerdote, intercede por nós.',
+        apelo: 'Vida eterna não é apenas duração, é relacionamento: conheça a Deus em Cristo.',
+        pergunta: 'Como você definiria “vida eterna”?',
+        pratica: 'O v. 20 mostra que Jesus orou por todos os que creriam pelo nosso testemunho.',
+      },
+    ],
+  },
+  {
+    titulo: 'Paixão e ressurreição', ref: '18.1–21.25',
+    pericopes: [
+      {
+        n: 33, ref: '18.1-27', titulo: 'A prisão e a negação de Pedro',
+        ideia: 'Cristo se entrega voluntariamente enquanto o discípulo mais confiante falha.',
+        condicao: 'Coragem humana que desaba diante de uma criada (18.17).',
+        esboco: [
+          'Jesus se entrega: o “Eu Sou” diante dos soldados (18.1-9).',
+          'Jesus se submete: o cálice que o Pai lhe deu (18.10-14).',
+          'Pedro se esconde: a negação no pátio (18.15-27).',
+        ],
+        cristo: 'Jesus bebe o cálice que o Pai lhe deu (18.11).',
+        apelo: 'Não confie na sua força; confie naquele que se entregou por você.',
+        pergunta: 'Você já prometeu algo a Deus e falhou?',
+        pratica: 'Encoraja quem se sente indigno: a história de Pedro não termina aqui (cap. 21).',
+      },
+      {
+        n: 34, ref: '18.28–19.16', titulo: 'Diante de Pilatos',
+        ideia: 'Diante de Jesus, todos precisam responder à pergunta: “Que farei com Jesus?”',
+        condicao: '“Que é a verdade?” (18.38) e “Não temos rei, senão César” (19.15).',
+        esboco: [
+          'Um Rei julgado: “O meu reino não é deste mundo” (18.28-38).',
+          'Um Rei trocado: Barrabás em seu lugar (18.39-40).',
+          'Um Rei rejeitado: “Não temos rei, senão César” (19.1-16).',
+        ],
+        cristo: 'O inocente condenado para que o culpado seja solto.',
+        apelo: 'Você não pode ficar neutro como Pilatos: decida-se por Cristo.',
+        pergunta: 'Para você, Jesus é Rei ou apenas um homem injustiçado?',
+        pratica: 'Barrabás ilustra a substituição: cada pecador é Barrabás.',
+      },
+      {
+        n: 35, ref: '19.17-42', titulo: 'Está consumado',
+        ideia: 'Na cruz, Cristo terminou completamente a obra da salvação.',
+        condicao: 'A dívida do pecado, impagável para nós.',
+        esboco: [
+          'Consumado o título: o Rei crucificado (19.17-22).',
+          'Consumadas as Escrituras: cada detalhe cumprido (19.23-29).',
+          'Consumada a obra: “Está consumado” (19.30-42).',
+        ],
+        cristo: 'Cristo é o Cordeiro pascal cujos ossos não são quebrados (19.36).',
+        apelo: 'Nada falta à obra de Cristo: descanse nela pela fé.',
+        pergunta: 'Você acha que precisa acrescentar algo ao que Jesus fez na cruz?',
+        pratica: 'Use “Está consumado” para combater a salvação por obras.',
+      },
+      {
+        n: 36, ref: '20.1-18', titulo: 'O túmulo vazio e Maria Madalena',
+        ideia: 'O Cristo ressurreto chama pecadores pelo nome e os envia como testemunhas.',
+        condicao: 'Choro diante de um túmulo e sem esperança (20.11).',
+        esboco: [
+          'Um túmulo vazio: a evidência (20.1-10).',
+          'Um nome chamado: “Maria!” (20.11-16).',
+          'Uma testemunha enviada: “Vi o Senhor” (20.17-18).',
+        ],
+        cristo: 'A ressurreição confirma que o sacrifício foi aceito.',
+        apelo: 'Jesus está vivo; Ele chama você pelo nome.',
+        pergunta: 'Se Jesus ressuscitou de fato, o que isso significa para você?',
+        pratica: 'Texto central da Páscoa; destaque as evidências históricas da ressurreição.',
+      },
+      {
+        n: 37, ref: '20.19-31', titulo: 'Tomé e o propósito do livro',
+        ideia: 'Bem-aventurados os que não viram e creram; João foi escrito para que você creia e tenha vida.',
+        condicao: 'Medo (20.19) e dúvida: “Se eu não vir… de modo algum crerei” (20.25).',
+        esboco: [
+          'Do medo ao envio: “Assim como o Pai me enviou, eu também vos envio” (20.19-23).',
+          'Da dúvida à confissão: “Senhor meu e Deus meu!” (20.24-29).',
+          'Da leitura à fé: “Para que creiais e tenhais vida” (20.30-31).',
+        ],
+        cristo: 'A maior confissão do livro: Jesus é Senhor e Deus.',
+        apelo: 'Você não precisa tocar nas mãos dele: o testemunho escrito é suficiente para crer.',
+        pergunta: 'Que evidência você precisaria para crer em Jesus?',
+        pratica: 'Encerre um estudo de João com 20.31 e convide à fé.',
+      },
+      {
+        n: 38, ref: '21.1-14', titulo: 'A pesca milagrosa',
+        ideia: 'Sem Cristo, a noite é estéril; com a palavra dele, as redes se enchem.',
+        condicao: '“Naquela noite nada apanharam” (21.3).',
+        esboco: [
+          'Uma noite sem Cristo: nada apanharam (21.1-3).',
+          'Uma manhã com Cristo: a rede cheia (21.4-11).',
+          'Uma mesa com Cristo: “Vinde, comei” (21.12-14).',
+        ],
+        cristo: 'O Senhor ressurreto provê, serve e restaura comunhão.',
+        apelo: 'Volte-se para Cristo e lance a rede segundo a palavra dele.',
+        pergunta: 'Você tem trabalhado muito e colhido pouco?',
+        pratica: 'Imagem da missão: pescadores de homens dependem da palavra de Cristo.',
+      },
+      {
+        n: 39, ref: '21.15-25', titulo: 'A restauração de Pedro',
+        ideia: 'Cristo restaura o que falhou e o envia: “Apascenta as minhas ovelhas… Segue-me”.',
+        condicao: 'Três negações; culpa e vergonha.',
+        esboco: [
+          'Cristo restaura: três perguntas para três negações (21.15-17).',
+          'Cristo comissiona: “Apascenta as minhas ovelhas” (21.15-19).',
+          'Cristo chama: “Segue-me tu” (21.19-25).',
+        ],
+        cristo: 'O Bom Pastor perdoa e recomissiona.',
+        apelo: 'Ainda há lugar para você: Jesus restaura quem volta a Ele.',
+        pergunta: 'Você acha que já foi longe demais para Deus o receber?',
+        pratica: 'Evangelismo com desviados: Cristo restaura e comissiona.',
+      },
+    ],
+  },
+];
+
+// Livros do Novo Testamento — João primeiro; os demais virão.
+export const LIVROS_NT = [
+  { slug: 'joao', nome: 'João', pronto: true },
+  { slug: 'mateus', nome: 'Mateus', pronto: false },
+  { slug: 'marcos', nome: 'Marcos', pronto: false },
+  { slug: 'lucas', nome: 'Lucas', pronto: false },
+  { slug: 'atos', nome: 'Atos', pronto: false },
+  { slug: 'romanos', nome: 'Romanos', pronto: false },
+  { slug: '1corintios', nome: '1 Coríntios', pronto: false },
+  { slug: '2corintios', nome: '2 Coríntios', pronto: false },
+  { slug: 'galatas', nome: 'Gálatas', pronto: false },
+  { slug: 'efesios', nome: 'Efésios', pronto: false },
+  { slug: 'filipenses', nome: 'Filipenses', pronto: false },
+  { slug: 'colossenses', nome: 'Colossenses', pronto: false },
+  { slug: '1tessalonicenses', nome: '1 Tessalonicenses', pronto: false },
+  { slug: '2tessalonicenses', nome: '2 Tessalonicenses', pronto: false },
+  { slug: '1timoteo', nome: '1 Timóteo', pronto: false },
+  { slug: '2timoteo', nome: '2 Timóteo', pronto: false },
+  { slug: 'tito', nome: 'Tito', pronto: false },
+  { slug: 'filemom', nome: 'Filemom', pronto: false },
+  { slug: 'hebreus', nome: 'Hebreus', pronto: false },
+  { slug: 'tiago', nome: 'Tiago', pronto: false },
+  { slug: '1pedro', nome: '1 Pedro', pronto: false },
+  { slug: '2pedro', nome: '2 Pedro', pronto: false },
+  { slug: '1joao', nome: '1 João', pronto: false },
+  { slug: '2joao', nome: '2 João', pronto: false },
+  { slug: '3joao', nome: '3 João', pronto: false },
+  { slug: 'judas', nome: 'Judas', pronto: false },
+  { slug: 'apocalipse', nome: 'Apocalipse', pronto: false },
+];
