@@ -393,8 +393,8 @@ export default function TeologiaAreaPage() {
         <div style={{ maxWidth: 700, margin: '0 auto', padding: 'clamp(88px,11vw,108px) 24px 60px', textAlign: 'center' }}>
           <div style={{ fontSize: 48, marginBottom: 16 }}>404</div>
           <div style={{ color: 'rgba(255,255,255,0.50)', marginBottom: 24 }}>Área não encontrada.</div>
-          <button onClick={() => navigate('/teologia')} style={{ all: 'unset', cursor: 'pointer', color: '#00D4FF', fontWeight: 700 }}>
-            ← Voltar para Teologia
+          <button onClick={() => navigate('/teologia/cursos')} style={{ all: 'unset', cursor: 'pointer', color: '#00D4FF', fontWeight: 700 }}>
+            ← Voltar para Cursos de Teologia
           </button>
         </div>
       </div>

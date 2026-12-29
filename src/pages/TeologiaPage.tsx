@@ -1,14 +1,10 @@
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import Navbar from '../components/Navbar';
-import VideoIntro from '../components/VideoIntro';
 import Footer from '../components/Footer';
-import { ARTIGOS_TEOLOGIA } from '../data/teologia';
 import { useLanguage } from '../contexts/LanguageContext';
 
 const BG = '#060d1f';
-
-const totalArtigos = ARTIGOS_TEOLOGIA.filter(a => a.status === 'publicado').length;
 
 // ── Definição das áreas ──────────────────────────────────────────────────────
 
@@ -19,12 +15,9 @@ interface AreaCard {
   icon: string;
   cor: string;       // hex principal
   tags: string[];
-  rota?: string;     // rota fixa (para Aulas e Artigos)
-  badge?: string;    // badge opcional
 }
 
 function getAreas(pt: boolean): AreaCard[] {
-  const modulosCount = ARTIGOS_TEOLOGIA.filter(a => a.status === 'rascunho').length;
   return [
     {
       slug: 'reformada',
@@ -194,36 +187,6 @@ function getAreas(pt: boolean): AreaCard[] {
         ? ['Credos', 'Três Formas de Unidade', 'Westminster', 'Batista de 1689', 'Igrejas Reformadas', 'Subscrição']
         : ['Creeds', 'Three Forms of Unity', 'Westminster', '1689 Baptist', 'Reformed Churches', 'Subscription'],
     },
-    {
-      slug: 'aulas-avancadas',
-      titulo: pt ? 'Aulas Avançadas' : 'Advanced Classes',
-      descricao: pt
-        ? 'Formação teológica progressiva em módulos avançados — organizados por categorias, da epistemologia à história da razão teológica.'
-        : 'Progressive theological formation in advanced modules — organized by categories, from epistemology to the history of theological reason.',
-      icon: '🎓',
-      cor: '#00D4FF',
-      tags: pt
-        ? ['Epistemologia', 'História da Teologia', 'Revelação', 'Autoridade Bíblica', 'Método']
-        : ['Epistemology', 'History of Theology', 'Revelation', 'Biblical Authority', 'Method'],
-      rota: '/teologia/aulas',
-      badge: pt ? `${modulosCount} módulos` : `${modulosCount} modules`,
-    },
-    {
-      slug: 'artigos',
-      titulo: pt ? 'Artigos' : 'Articles',
-      descricao: pt
-        ? 'Textos publicados para leitura e aprofundamento nas grandes questões da fé cristã — com rigor teológico e linguagem acessível.'
-        : 'Published texts for reading and deepening study of the great questions of Christian faith — with theological rigor and accessible language.',
-      icon: '📝',
-      cor: '#B46FFF',
-      tags: pt
-        ? ['Textos completos', 'Vanhoozer', 'Drama da Doutrina', 'Publicados']
-        : ['Complete texts', 'Vanhoozer', 'Drama of Doctrine', 'Published'],
-      rota: '/teologia/artigos',
-      badge: pt
-        ? `${totalArtigos} publicado${totalArtigos !== 1 ? 's' : ''}`
-        : `${totalArtigos} published`,
-    },
   ];
 }
 
@@ -232,12 +195,7 @@ function getAreas(pt: boolean): AreaCard[] {
 
 function AreaCardItem({ area, pt }: { area: AreaCard; pt: boolean }) {
   const navigate = useNavigate();
-  const isComingSoon = !area.rota;
-
-  const handleClick = () => {
-    if (area.rota) navigate(area.rota);
-    else navigate(`/teologia/area/${area.slug}`);
-  };
+  const handleClick = () => navigate(`/teologia/area/${area.slug}`);
 
   return (
     <button
@@ -295,26 +253,14 @@ function AreaCardItem({ area, pt }: { area: AreaCard; pt: boolean }) {
           {area.icon}
         </div>
         <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: 4 }}>
-          {area.badge && (
-            <span style={{
-              fontSize: 11, fontWeight: 900, letterSpacing: '0.12em',
-              textTransform: 'uppercase', color: area.cor,
-              background: `${area.cor}18`, border: `1px solid ${area.cor}35`,
-              borderRadius: 8, padding: '3px 9px',
-            }}>
-              {area.badge}
-            </span>
-          )}
-          {isComingSoon && (
-            <span style={{
-              fontSize: 10, fontWeight: 900, letterSpacing: '0.14em',
-              textTransform: 'uppercase', color: 'rgba(255,255,255,0.30)',
-              background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.10)',
-              borderRadius: 8, padding: '3px 9px',
-            }}>
-              {pt ? 'Em breve' : 'Coming soon'}
-            </span>
-          )}
+          <span style={{
+            fontSize: 10, fontWeight: 900, letterSpacing: '0.14em',
+            textTransform: 'uppercase', color: 'rgba(255,255,255,0.30)',
+            background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.10)',
+            borderRadius: 8, padding: '3px 9px',
+          }}>
+            {pt ? 'Em breve' : 'Coming soon'}
+          </span>
         </div>
       </div>
 
@@ -364,9 +310,7 @@ function AreaCardItem({ area, pt }: { area: AreaCard; pt: boolean }) {
         fontSize: 11, fontWeight: 900, letterSpacing: '0.18em',
         textTransform: 'uppercase', color: area.cor,
       }}>
-        {isComingSoon
-          ? (pt ? 'Explorar área' : 'Explore area')
-          : (pt ? 'Acessar' : 'Access')}
+        {pt ? 'Explorar área' : 'Explore area'}
         {' '}<span style={{ fontSize: 14 }}>→</span>
       </div>
     </button>
@@ -375,18 +319,21 @@ function AreaCardItem({ area, pt }: { area: AreaCard; pt: boolean }) {
 
 // ── Página hub ───────────────────────────────────────────────────────────────
 
+// Áreas de estudo, em /teologia/cursos. A entrada do menu é a TeologiaHubPage.
 export default function TeologiaPage() {
   const [lang, setLang] = useLanguage();
   const pt = lang === 'pt';
   const AREAS = getAreas(pt);
-  const areasAcademic = AREAS.filter(a => !a.rota);
-  const areasFixed    = AREAS.filter(a => a.rota);
 
   return (
     <div style={{ minHeight: '100vh', background: BG, color: 'rgba(255,255,255,0.92)' }}>
       <Navbar lang={lang} />
 
       <div style={{ maxWidth: 1200, margin: '0 auto', padding: 'clamp(88px,11vw,108px) clamp(16px,4vw,40px) 100px' }}>
+
+        <Link to="/teologia" style={{ display: 'inline-block', marginBottom: 28, fontSize: 15, fontWeight: 800, color: '#00D4FF' }}>
+          ← {pt ? 'Teologia' : 'Theology'}
+        </Link>
 
         {/* ── Hero ── */}
         <div style={{ marginBottom: 56, textAlign: 'center' }}>
@@ -403,13 +350,9 @@ export default function TeologiaPage() {
             background: 'linear-gradient(135deg, #fff 0%, rgba(0,212,255,0.85) 100%)',
             WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent',
           }}>
-            {pt ? 'Teologia' : 'Theology'}
+            {pt ? 'Cursos de Teologia' : 'Theology Courses'}
           </h1>
 
-          {/* Vídeo de introdução — logo após o título */}
-          <div className="w-full max-w-3xl mx-auto" style={{ margin: '8px auto 32px' }}>
-            <VideoIntro pt={pt} />
-          </div>
           <p style={{
             fontSize: 'clamp(16px,2.2vw,19px)', color: 'rgba(200,218,255,0.65)',
             lineHeight: 1.75, maxWidth: 600, margin: '0 auto',
@@ -434,27 +377,7 @@ export default function TeologiaPage() {
             gap: 'clamp(14px,2vw,22px)',
             alignItems: 'stretch',
           }}>
-            {areasAcademic.map(area => (
-              <AreaCardItem key={area.slug} area={area} pt={pt} />
-            ))}
-          </div>
-        </div>
-
-        {/* Divisor */}
-        <div style={{ height: 1, background: 'linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.08) 50%, transparent 100%)', margin: '44px 0 40px' }} />
-
-        {/* ── Seção: Aulas & Artigos ── */}
-        <div>
-          <div style={{ fontSize: 10, fontWeight: 900, letterSpacing: '0.28em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.30)', marginBottom: 24 }}>
-            {pt ? 'Conteúdo Disponível' : 'Available Content'}
-          </div>
-          <div style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 340px), 1fr))',
-            gap: 'clamp(14px,2vw,22px)',
-            alignItems: 'stretch',
-          }}>
-            {areasFixed.map(area => (
+            {AREAS.map(area => (
               <AreaCardItem key={area.slug} area={area} pt={pt} />
             ))}
           </div>

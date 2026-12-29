@@ -7,6 +7,10 @@ import Method from './pages/Method';
 import Tutorials from './pages/Tutorials';
 import Biblioteca from './pages/Biblioteca';
 import BibliotecaPage from './pages/BibliotecaPage';
+import CursosLivresPage from './pages/CursosLivresPage';
+import CursoPraticoLayout from './components/CursoPraticoLayout';
+import { CURSO_POLITICA } from './data/cursoTeologiaPolitica';
+import { CURSO_SCRUTON } from './data/cursoScruton';
 import AcessarPage from './pages/AcessarPage';
 import EducacaoCristaPage from './pages/EducacaoCristaPage';
 import HomileticaPage from './pages/HomileticaPage';
@@ -58,6 +62,7 @@ import PregacaoPage from './pages/PregacaoPage';
 import FamiliaPage, { EsbocosPage, NoivosHub, AulaInaugural, Aula02, CasadosPage } from './pages/FamiliaPage';
 import EducacaoPage from './pages/EducacaoPage';
 import EvangelizacaoPage from './pages/EvangelizacaoPage';
+import TeologiaHubPage from './pages/TeologiaHubPage';
 import TeologiaPage from './pages/TeologiaPage';
 import TeologiaAulasPage from './pages/TeologiaAulasPage';
 import TeologiaArtigosPage from './pages/TeologiaArtigosPage';
@@ -220,7 +225,11 @@ export default function App() {
           <Route path="/evangelizacao" element={<EvangelizacaoPage />} />
 
           {/* Teologia */}
-          <Route path="/teologia" element={<TeologiaPage />} />
+          <Route path="/teologia" element={<TeologiaHubPage />} />
+          <Route path="/teologia/cursos" element={<TeologiaPage />} />
+          <Route path="/teologia/cursos-livres" element={<CursosLivresPage />} />
+          <Route path="/teologia/cursos-livres/idolatria-politica" element={<CursoPraticoLayout key="politica" curso={CURSO_POLITICA} />} />
+          <Route path="/teologia/cursos-livres/ser-conservador-compensa" element={<CursoPraticoLayout key="scruton" curso={CURSO_SCRUTON} />} />
           <Route path="/teologia/aulas" element={<TeologiaAulasPage />} />
           <Route path="/teologia/pastoral/educacao-crista" element={<EducacaoCristaPage />} />
           <Route path="/teologia/pastoral/homiletica" element={<HomileticaPage />} />

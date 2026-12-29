@@ -317,10 +317,10 @@ export default function TeologiaAreaLayout({ area }: { area: AreaTeologia }) {
 
         <div style={{ position: 'relative', maxWidth: 1200, margin: '0 auto', padding: 'clamp(100px,12vw,124px) clamp(16px,4vw,40px) clamp(48px,6vw,72px)' }}>
           <button
-            onClick={() => navigate('/teologia')}
+            onClick={() => navigate('/teologia/cursos')}
             style={{ all: 'unset', cursor: 'pointer', fontSize: 17, fontWeight: 800, letterSpacing: '0.12em', textTransform: 'uppercase', color: c, marginBottom: 'clamp(28px,4vw,44px)', display: 'inline-flex', alignItems: 'center', gap: 8, padding: '8px 16px', borderRadius: 999, border: `1px solid ${c}45`, background: `${c}0d` }}
           >
-            ← Teologia
+            ← Cursos de Teologia
           </button>
 
           <div style={{ display: 'flex', alignItems: 'center', gap: 'clamp(24px,4vw,48px)', flexWrap: 'wrap' }}>
