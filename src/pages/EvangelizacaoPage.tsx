@@ -16,7 +16,10 @@ import {
   type Nota, type Estrategia,
 } from '../data/evangelismoConteudo';
 import { JOAO, JOAO_INTRO, LIVROS_NT, type Pericope } from '../data/evangelismoJoao';
-import { JOAO_INTRO_PERICOPES, type Introducao } from '../data/evangelismoJoaoIntro';
+import { JOAO_INTRO_PERICOPES, type Introducao, type PerguntaGancho } from '../data/evangelismoJoaoIntro';
+import { JOAO_CHAVES, rotuloPonto, separarFaixa, type PalavraChave } from '../data/evangelismoJoaoChaves';
+import { JOAO_QUIASMAS, type Quiasma } from '../data/evangelismoJoaoQuiasmas';
+import { JOAO_REDENCAO, type HistoriaRedencao } from '../data/evangelismoJoaoRedencao';
 
 // ─── Design tokens ──────────────────────────────────────────────
 const C = {
@@ -554,42 +557,85 @@ function CampoPericope({ rotulo, cor, children }: { rotulo: string; cor: string;
 
 // Introdução: cena + diálogo (gancho) + transição
 const CORES_FALA = [C.blue, C.green, C.orange, C.purple];
-function BlocoIntroducao({ intro }: { intro: Introducao }) {
+function DialogoIntro({ intro }: { intro: Introducao }) {
   const pessoas = [...new Set(intro.dialogo.map(f => f.quem))];
+  return (
+    <>
+      <p style={{ margin: '0 0 14px', fontSize: T.small, color: C.muted, fontStyle: 'italic' }}>Cena: {intro.cena}</p>
+      <div style={{ display: 'grid', gap: 10 }}>
+        {intro.dialogo.map((f, i) => {
+          const cor = CORES_FALA[pessoas.indexOf(f.quem) % CORES_FALA.length];
+          const direita = pessoas.indexOf(f.quem) % 2 === 1;
+          return (
+            <div key={i} style={{ display: 'flex', justifyContent: direita ? 'flex-end' : 'flex-start' }}>
+              <div style={{
+                maxWidth: '88%', background: alpha(cor, 0.08), border: `1px solid ${alpha(cor, 0.3)}`,
+                borderRadius: direita ? '14px 14px 4px 14px' : '14px 14px 14px 4px', padding: '10px 14px',
+              }}>
+                <div style={{ fontFamily: SANS, fontSize: 15, fontWeight: 700, color: cor, marginBottom: 4 }}>{f.quem}</div>
+                <div style={{ fontSize: T.body, lineHeight: 1.55, color: C.text }}>{f.fala}</div>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </>
+  );
+}
+
+function Ponte({ texto, rotulo }: { texto: string; rotulo: string }) {
+  return (
+    <div style={{ marginTop: 16, paddingTop: 14, borderTop: `1px dashed ${C.border}` }}>
+      <div style={{ fontSize: 15, fontWeight: 800, letterSpacing: '0.14em', color: C.gold, marginBottom: 6 }}>{rotulo}</div>
+      <div style={{ fontFamily: SERIF, fontSize: 'clamp(19px,2.3vw,22px)', lineHeight: 1.55, color: C.text }}>{texto}</div>
+    </div>
+  );
+}
+
+function PerguntaImpacto({ g }: { g: PerguntaGancho }) {
+  return (
+    <div>
+      <div style={{ fontSize: 15, fontWeight: 800, letterSpacing: '0.14em', color: C.purple }}>❓ PERGUNTE, OLHANDO NOS OLHOS</div>
+      <div style={{
+        marginTop: 10, padding: 'clamp(18px,3.5vw,28px)', borderRadius: 16,
+        background: `linear-gradient(135deg, ${alpha(C.purple, 0.18)}, ${alpha(C.blue, 0.1)})`,
+        border: `1px solid ${alpha(C.purple, 0.5)}`,
+      }}>
+        <div style={{ fontSize: 'clamp(23px,3.2vw,32px)', fontWeight: 800, lineHeight: 1.35, color: '#fff', letterSpacing: '-0.01em' }}>
+          “{g.pergunta}”
+        </div>
+      </div>
+      <div style={{ marginTop: 10, fontSize: T.small, color: C.soft, lineHeight: 1.55 }}>
+        ⏸️ Faça uma pausa. Deixe a pergunta tocar o coração e ouça a resposta antes de abrir o texto.
+      </div>
+      <Ponte texto={g.ponte} rotulo="📖 A PONTE PARA O TEXTO" />
+    </div>
+  );
+}
+
+function BlocoIntroducao({ intro }: { intro: Introducao }) {
   return (
     <div style={{ marginTop: 20, border: `1px solid ${alpha(C.blue, 0.3)}`, borderRadius: 14, overflow: 'hidden' }}>
       <div style={{ background: alpha(C.blue, 0.1), padding: '10px 16px', fontSize: 15, fontWeight: 800, letterSpacing: '0.14em', color: C.blue }}>
         INTRODUÇÃO · GANCHO EVANGELÍSTICO
       </div>
       <div style={{ padding: 'clamp(14px,3vw,20px)' }}>
-        <p style={{ margin: '0 0 14px', fontSize: T.small, color: C.muted, fontStyle: 'italic' }}>Cena: {intro.cena}</p>
-        <div style={{ display: 'grid', gap: 10 }}>
-          {intro.dialogo.map((f, i) => {
-            const cor = CORES_FALA[pessoas.indexOf(f.quem) % CORES_FALA.length];
-            const direita = pessoas.indexOf(f.quem) % 2 === 1;
-            return (
-              <div key={i} style={{ display: 'flex', justifyContent: direita ? 'flex-end' : 'flex-start' }}>
-                <div style={{
-                  maxWidth: '88%', background: alpha(cor, 0.08), border: `1px solid ${alpha(cor, 0.3)}`,
-                  borderRadius: direita ? '14px 14px 4px 14px' : '14px 14px 14px 4px', padding: '10px 14px',
-                }}>
-                  <div style={{ fontFamily: SANS, fontSize: 15, fontWeight: 700, color: cor, marginBottom: 4 }}>{f.quem}</div>
-                  <div style={{ fontSize: T.body, lineHeight: 1.55, color: C.text }}>{f.fala}</div>
-                </div>
-              </div>
-            );
-          })}
-        </div>
-        <div style={{ marginTop: 16, paddingTop: 14, borderTop: `1px dashed ${C.border}` }}>
-          <div style={{ fontSize: 15, fontWeight: 800, letterSpacing: '0.14em', color: C.gold, marginBottom: 6 }}>TRANSIÇÃO PARA O TEMA</div>
-          <div style={{ fontFamily: SERIF, fontSize: 'clamp(19px,2.3vw,22px)', lineHeight: 1.55, color: C.text }}>{intro.transicao}</div>
-        </div>
+        {intro.gancho ? <PerguntaImpacto g={intro.gancho} /> : (
+          <>
+            <DialogoIntro intro={intro} />
+            <Ponte texto={intro.transicao} rotulo="TRANSIÇÃO PARA O TEMA" />
+          </>
+        )}
       </div>
     </div>
   );
 }
 
+// Perícopes de João que já têm e-book (número → trecho usado no nome do arquivo e na rota)
+const EBOOKS_JOAO: Record<number, string> = { 1: '1-1-18', 2: '1-19-34' };
+
 function BotoesMateriais({ p, livroNome, livroSlug }: { p: Pericope; livroNome: string; livroSlug: string }) {
+  const ebook = livroSlug === 'joao' ? EBOOKS_JOAO[p.n] : undefined;
   const [gerando, setGerando] = useState(false);
   const [copiado, setCopiado] = useState(false);
   const base: CSSProperties = {
@@ -613,10 +659,155 @@ function BotoesMateriais({ p, livroNome, livroSlug }: { p: Pericope; livroNome: 
         <button onClick={folheto} disabled={gerando} style={{ ...base, background: C.gold, color: '#0A1628', border: 'none', opacity: gerando ? 0.7 : 1 }}>
           <ImageDown size={20} /> {gerando ? 'Gerando folheto…' : 'Baixar folheto evangelístico'}
         </button>
+        {ebook && (
+          <a href={`/ebooks/ebook-evangelismo-joao-${ebook}.pdf`} download={`ebook-evangelismo-joao-${ebook}.pdf`} style={{
+            ...base, textDecoration: 'none', color: '#fff', border: `1px solid ${alpha(C.purple, 0.7)}`,
+            background: `linear-gradient(135deg, ${alpha(C.purple, 0.55)}, ${alpha(C.blue, 0.35)})`,
+          }}>
+            <BookOpen size={20} /> Baixar e-book da perícope
+          </a>
+        )}
       </div>
+      {ebook && (
+        <a href={`/evangelismo/joao/${ebook}/ebook`} target="_blank" rel="noopener" style={{ display: 'inline-block', marginTop: 8, marginRight: 14, color: C.purple, fontSize: 15, fontWeight: 700 }}>
+          📘 Ler o e-book online
+        </a>
+      )}
       <button onClick={copiarLink} style={{ marginTop: 10, display: 'inline-flex', alignItems: 'center', gap: 6, background: 'none', border: 'none', color: copiado ? C.green : C.muted, fontSize: 15, cursor: 'pointer', padding: 4 }}>
         <Link2 size={16} /> {copiado ? 'Link copiado!' : 'Copiar link direto desta perícope'}
       </button>
+    </div>
+  );
+}
+
+// Estrutura literária: quiasmas (em espelho) e paralelos, conforme o site Literary Structure
+const CORES_PAR = [C.gold, C.cyan, C.green, C.purple, C.orange, C.rose, C.blue, C.gold];
+function EstruturaUnica({ q }: { q: Quiasma }) {
+  const prof = (r: string) => r === 'P' ? -1 : Math.max(0, r.charCodeAt(0) - 65);
+  const fundo = Math.max(...q.elementos.map(e => prof(e.rotulo)));
+  const ehCentro = (r: string) => q.tipo === 'quiasma' && prof(r) === fundo;
+  const recuo = (r: string) => q.tipo === 'quiasma' ? Math.max(0, prof(r)) : Math.max(0, prof(r)) * 0.6;
+  const rot = (r: string) => r.replace("'", '′');
+  return (
+    <div>
+      <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'baseline', gap: 10 }}>
+        <span style={{ fontWeight: 900, color: '#fff', fontSize: 'clamp(18px,2.2vw,21px)' }}>{q.titulo}</span>
+        <span style={{ fontWeight: 800, color: C.gold }}>{q.ref}</span>
+        <span style={{ fontSize: 13, fontWeight: 800, letterSpacing: '0.1em', padding: '2px 9px', borderRadius: 99, color: q.tipo === 'quiasma' ? C.gold : C.cyan, border: `1px solid ${alpha(q.tipo === 'quiasma' ? C.gold : C.cyan, 0.5)}` }}>
+          {q.tipo === 'quiasma' ? 'QUIASMA · ESPELHO' : 'PARALELO'}
+        </span>
+      </div>
+      <div style={{ marginTop: 12, display: 'grid', gap: 6 }}>
+        {q.elementos.map(el => {
+          const d = prof(el.rotulo);
+          const cor = d < 0 ? C.muted : CORES_PAR[d % CORES_PAR.length];
+          const centro = ehCentro(el.rotulo);
+          const r = recuo(el.rotulo);
+          return (
+            <div key={el.rotulo + el.ref} style={{
+              marginLeft: `min(${r * 4}vw, ${r * 26}px)`, display: 'flex', gap: 10, alignItems: 'baseline',
+              padding: '7px 12px', borderRadius: 10, borderLeft: `4px solid ${cor}`,
+              background: centro ? alpha(C.gold, 0.16) : alpha(cor, 0.06),
+              boxShadow: centro ? `0 0 0 1px ${alpha(C.gold, 0.55)}` : undefined,
+            }}>
+              <span style={{ fontWeight: 900, color: cor, minWidth: 30, fontSize: 18 }}>{rot(el.rotulo)}</span>
+              <span style={{ fontSize: T.small, lineHeight: 1.5, color: C.text }}>
+                <strong style={{ color: cor, whiteSpace: 'nowrap' }}>{el.ref}</strong> · {el.texto}
+                {el.grego && <span style={{ color: C.muted, marginLeft: 6, fontStyle: 'italic' }}>({el.grego})</span>}
+              </span>
+            </div>
+          );
+        })}
+      </div>
+      <div style={{ marginTop: 12, display: 'flex', flexWrap: 'wrap', gap: 8 }}>
+        {q.pares.map((tema, i) => {
+          const L = String.fromCharCode(65 + i);
+          const cor = CORES_PAR[i % CORES_PAR.length];
+          return (
+            <span key={L} style={{ fontSize: 14, padding: '4px 10px', borderRadius: 99, border: `1px solid ${alpha(cor, 0.5)}`, color: C.soft }}>
+              <strong style={{ color: cor }}>{L}</strong> {tema}
+            </span>
+          );
+        })}
+      </div>
+      <div style={{ marginTop: 12, padding: '12px 14px', borderRadius: 10, background: alpha(C.gold, 0.1), fontSize: T.small, lineHeight: 1.6, color: C.text }}>
+        <strong style={{ color: C.gold }}>🎯 {q.tipo === 'quiasma' ? 'Centro do quiasma' : 'Ênfase'}: </strong>{q.centro}
+      </div>
+    </div>
+  );
+}
+
+function BlocoQuiasma({ lista }: { lista: Quiasma[] }) {
+  const [aberto, setAberto] = useState(false);
+  return (
+    <div style={{ marginTop: 20, borderRadius: 14, padding: '16px clamp(12px,2.5vw,20px)', background: 'rgba(255,255,255,0.03)', border: `1px solid ${alpha(C.gold, 0.3)}` }}>
+      <button
+        type="button" onClick={() => setAberto(a => !a)} aria-expanded={aberto}
+        style={{ all: 'unset', cursor: 'pointer', display: 'flex', width: '100%', alignItems: 'center', justifyContent: 'space-between', gap: 12, boxSizing: 'border-box' }}
+      >
+        <span style={{ fontSize: 15, fontWeight: 800, letterSpacing: '0.14em', color: C.gold }}>
+          🪞 ESTRUTURA QUIÁSTICA · O TEXTO EM ESPELHO{lista.length > 1 ? ` · ${lista.length} PARTES` : ''}
+        </span>
+        <span style={{ flexShrink: 0, fontSize: 14, fontWeight: 800, letterSpacing: '0.08em', color: '#0A1628', background: C.gold, padding: '5px 12px', borderRadius: 99, whiteSpace: 'nowrap' }}>
+          {aberto ? 'FECHAR ▲' : 'VER ▼'}
+        </span>
+      </button>
+      {aberto && (
+        <>
+          <div style={{ marginTop: 10, fontSize: T.small, color: C.soft, lineHeight: 1.55 }}>
+            Os elementos com a mesma letra se correspondem. No <strong style={{ color: C.gold }}>quiasma</strong> o texto se espelha (A B C B′ A′) e o <strong style={{ color: C.gold }}>centro</strong> revela a ênfase; no <strong style={{ color: C.cyan }}>paralelo</strong> ele se repete (A B A′ B′). <strong>P</strong> marca uma abertura ou conclusão.
+          </div>
+          <div style={{ marginTop: 16, display: 'grid', gap: 26 }}>
+            {lista.map(q => <EstruturaUnica key={q.ref} q={q} />)}
+          </div>
+        </>
+      )}
+    </div>
+  );
+}
+
+// História da redenção: as quatro fases da grande história de Deus, vistas no texto
+const FASES = [
+  { emoji: '🌱', nome: 'Criação', cor: C.green, pergunta: 'Como Deus fez?' },
+  { emoji: '💔', nome: 'Queda', cor: C.rose, pergunta: 'O que deu errado?' },
+  { emoji: '✝️', nome: 'Redenção', cor: C.gold, pergunta: 'O que Cristo fez?' },
+  { emoji: '👑', nome: 'Glorificação', cor: C.cyan, pergunta: 'Como tudo termina?' },
+];
+function BlocoRedencao({ h }: { h: HistoriaRedencao }) {
+  return (
+    <div style={{ marginTop: 20, borderRadius: 14, padding: '16px clamp(12px,2.5vw,20px)', background: 'rgba(255,255,255,0.03)', border: `1px solid ${alpha(C.cyan, 0.3)}` }}>
+      <div style={{ fontSize: 15, fontWeight: 800, letterSpacing: '0.14em', color: C.cyan }}>🧭 A HISTÓRIA DA REDENÇÃO NESTE TEXTO</div>
+      <div style={{ marginTop: 6, fontSize: T.small, color: C.soft, lineHeight: 1.55 }}>
+        Toda a Bíblia conta uma só história. Veja onde esta perícope se encaixa nela:
+      </div>
+      <div style={{ marginTop: 14, display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(100%,210px),1fr))', gap: 10 }}>
+        {FASES.map((f, i) => (
+          <div key={f.nome} style={{ position: 'relative', borderRadius: 12, padding: '12px 14px', background: alpha(f.cor, 0.08), border: `1px solid ${alpha(f.cor, 0.35)}`, borderTop: `4px solid ${f.cor}` }}>
+            <div style={{ display: 'flex', alignItems: 'baseline', gap: 8 }}>
+              <span style={{ fontSize: 13, fontWeight: 900, color: '#0A1628', background: f.cor, borderRadius: 99, padding: '1px 8px' }}>{i + 1}</span>
+              <span style={{ fontWeight: 900, color: f.cor, fontSize: 18 }}>{f.emoji} {f.nome}</span>
+            </div>
+            <div style={{ marginTop: 2, fontSize: 13, color: C.muted, fontWeight: 700 }}>{f.pergunta}</div>
+            <div style={{ marginTop: 8, fontSize: T.small, lineHeight: 1.55, color: C.text }}>{h[i]}</div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+// Palavra-chave: número + substantivo que define a lógica dos pontos
+function BlocoPalavraChave({ k }: { k: PalavraChave }) {
+  return (
+    <div style={{ marginTop: 20, borderRadius: 14, padding: '16px 18px', background: alpha(C.blue, 0.09), border: `1px solid ${alpha(C.blue, 0.4)}`, borderLeft: `5px solid ${C.blue}` }}>
+      <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'baseline', gap: 12 }}>
+        <span style={{ fontSize: 15, fontWeight: 800, letterSpacing: '0.14em', color: C.blue }}>🔑 PALAVRA-CHAVE</span>
+        <span style={{ fontSize: 'clamp(22px,2.6vw,26px)', fontWeight: 900, color: '#fff', letterSpacing: '-0.01em' }}>3 {k.plural}</span>
+      </div>
+      <div style={{ marginTop: 8, fontSize: T.body, lineHeight: 1.6, color: C.text }}>
+        <span style={{ fontSize: 14, fontWeight: 800, letterSpacing: '0.12em', color: C.muted, marginRight: 8 }}>TRANSIÇÃO:</span>
+        <span style={{ fontStyle: 'italic' }}>“{k.transicao}”</span>
+      </div>
     </div>
   );
 }
@@ -635,22 +826,53 @@ function CartaoPericope({ p, aberto = false, livroNome = 'João', livroSlug = 'j
         </span>
       }
     >
-      <div style={{ background: alpha(C.gold, 0.08), border: `1px solid ${alpha(C.gold, 0.3)}`, borderRadius: 12, padding: '14px 18px', fontFamily: SERIF, fontSize: 'clamp(19px,2.3vw,22px)', lineHeight: 1.5, fontStyle: 'italic' }}>
-        {p.ideia}
-      </div>
       {JOAO_INTRO_PERICOPES[p.n] && <BlocoIntroducao intro={JOAO_INTRO_PERICOPES[p.n]} />}
-      <CampoPericope rotulo="Condição decaída" cor={C.rose}>{p.condicao}</CampoPericope>
+      {/* Tema e condição decaída, conectados: a boa notícia responde ao problema */}
+      <div style={{ marginTop: 20, background: alpha(C.gold, 0.08), border: `1px solid ${alpha(C.gold, 0.3)}`, borderRadius: 12, padding: '14px 18px' }}>
+        <div style={{ fontSize: 15, fontWeight: 800, letterSpacing: '0.14em', color: C.gold, marginBottom: 6 }}>✝️ TEMA DA MENSAGEM</div>
+        <div style={{ fontFamily: SERIF, fontSize: 'clamp(19px,2.3vw,22px)', lineHeight: 1.5, fontStyle: 'italic', color: C.text }}>{p.ideia}</div>
+      </div>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 10, margin: '10px 0 0 18px', color: C.muted, fontSize: T.small, fontWeight: 700 }}>
+        <span style={{ fontSize: 20, color: C.rose }}>↓</span> Por que precisamos disso?
+      </div>
+      <div style={{ marginTop: 8, background: alpha(C.rose, 0.07), border: `1px solid ${alpha(C.rose, 0.3)}`, borderRadius: 12, padding: '14px 18px' }}>
+        <div style={{ fontSize: 15, fontWeight: 800, letterSpacing: '0.14em', color: C.rose, marginBottom: 6 }}>💔 CONDIÇÃO DECAÍDA</div>
+        <div style={{ fontSize: T.body, lineHeight: 1.7, color: C.text }}>{p.condicao}</div>
+      </div>
+      {JOAO_QUIASMAS[p.n] && <BlocoQuiasma lista={JOAO_QUIASMAS[p.n]} />}
+      {JOAO_CHAVES[p.n] && <BlocoPalavraChave k={JOAO_CHAVES[p.n]} />}
       <CampoPericope rotulo="Esboço homilético" cor={C.blue}>
-        <ol style={{ margin: 0, padding: 0, listStyle: 'none', display: 'grid', gap: 10 }}>
+        <ol style={{ margin: 0, padding: 0, listStyle: 'none', display: 'grid', gap: 12 }}>
           {p.esboco.map((e, i) => (
             <li key={e} style={{ display: 'flex', gap: 14, alignItems: 'baseline' }}>
-              <span style={{ fontFamily: TITLE, fontWeight: 700, color: C.gold, minWidth: 22 }}>{['I', 'II', 'III'][i]}</span>
-              <span>{e}</span>
+              <span style={{ fontFamily: TITLE, fontWeight: 900, color: C.gold, minWidth: 26 }}>{['I', 'II', 'III'][i]}</span>
+              <span>
+                {JOAO_CHAVES[p.n] && (
+                  <span style={{ display: 'inline-block', marginRight: 8, fontSize: 14, fontWeight: 900, letterSpacing: '0.08em', textTransform: 'uppercase', color: '#0A1628', background: C.blue, padding: '2px 9px', borderRadius: 99, verticalAlign: 'middle' }}>
+                    {rotuloPonto(JOAO_CHAVES[p.n], i)}
+                  </span>
+                )}
+                {(() => {
+                  const vk = JOAO_CHAVES[p.n]?.versiculos[i];
+                  if (!vk) return e;
+                  const { texto, faixa } = separarFaixa(e);
+                  return (
+                    <>
+                      {texto}{' '}
+                      <span style={{ whiteSpace: 'nowrap' }}>
+                        ({faixa && <>{faixa} · </>}
+                        <strong style={{ color: C.gold, fontWeight: 900, background: alpha(C.gold, 0.14), padding: '1px 7px', borderRadius: 6 }}>🔑 {vk}</strong>)
+                      </span>
+                    </>
+                  );
+                })()}
+              </span>
             </li>
           ))}
         </ol>
       </CampoPericope>
       <CampoPericope rotulo="Cristo no texto" cor={C.gold}>{p.cristo}</CampoPericope>
+      {JOAO_REDENCAO[p.n] && <BlocoRedencao h={JOAO_REDENCAO[p.n]} />}
       <CampoPericope rotulo="Apelo evangelístico" cor={C.green}>{p.apelo}</CampoPericope>
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(100%,240px),1fr))', gap: 14, marginTop: 18 }}>
         <div style={{ background: C.panel, border: `1px solid ${C.border}`, borderRadius: 12, padding: 16 }}>
@@ -707,7 +929,7 @@ function SecaoPericopes({ alvo }: { alvo?: string | null }) {
 
       {/* Método */}
       <Painel cor={C.blue} style={{ marginBottom: 36 }}>
-        <H3 cor={C.blue}>Método: sete passos para cada perícope<Sup nums={supMetodo} /></H3>
+        <H3 cor={C.blue}>Método: oito passos para cada perícope<Sup nums={supMetodo} /></H3>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(100%,250px),1fr))', gap: 14, marginTop: 18 }}>
           {METODO_PERICOPE.map((m, i) => (
             <div key={m.passo} style={{ display: 'flex', gap: 12 }}>
@@ -900,7 +1122,7 @@ const MODULOS: { id: TabId; label: string; icon: typeof Flame; emoji: string; co
   {
     id: 'pericopes', emoji: '📜', cor: 'rgba(251,113,133,1)', label: 'Pregando o Novo Testamento', icon: ScrollText,
     desc: 'Perícope por perícope, com introdução, esboço e apelo. Começando por João.',
-    objetivos: ['Aplicar um método de sete passos.', 'Preparar introdução, esboço simétrico e apelo.', 'Pregar o Evangelho de João perícope por perícope.'],
+    objetivos: ['Aplicar um método de oito passos.', 'Preparar introdução, palavra-chave, esboço simétrico e apelo.', 'Pregar o Evangelho de João perícope por perícope.'],
     fixar: ['Cada texto revela uma necessidade e aponta para Cristo.', 'Introdução com gancho, transição clara, três pontos.', 'Termine sempre com um chamado ao arrependimento e à fé.'],
   },
   {

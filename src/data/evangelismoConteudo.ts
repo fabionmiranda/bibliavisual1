@@ -346,7 +346,8 @@ export const METODO_PERICOPE = [
   { passo: 'Identifique a condição decaída', texto: 'Que necessidade humana, pecado ou angústia o texto expõe?' },
   { passo: 'Mostre Cristo', texto: 'Como o texto revela a pessoa e a obra de Jesus como solução?' },
   { passo: 'Prepare a introdução', texto: 'Abra com um gancho: uma cena do cotidiano e um diálogo entre pessoas reais que levante a pergunta do texto. Depois, faça a transição para o tema.' },
-  { passo: 'Esboce em três movimentos', texto: 'Organize o sermão seguindo o fluxo do próprio texto, com pontos simétricos e palavras-chave repetidas.' },
+  { passo: 'Defina a palavra-chave', texto: 'Escolha um número + substantivo que dê lógica aos pontos (3 marcas, 3 ações, 3 necessidades, 3 imperativos), sempre de acordo com o texto, e escreva a frase de transição que os anuncia.' },
+  { passo: 'Esboce em três movimentos', texto: 'Organize o sermão seguindo o fluxo do próprio texto, com pontos simétricos e palavras repetidas.' },
   { passo: 'Chame à resposta', texto: 'Termine com um apelo claro ao arrependimento e à fé em Cristo — salvação pela graça, não por obras (Ef 2.8-9) — e com um passo prático.' },
 ];
 
@@ -357,4 +358,5 @@ export const METODO_NOTAS: Nota[] = [
   { ref: 'carson-joao', texto: 'Carson defende que João 20.31 indica um propósito primariamente evangelístico — “para que creiais” —, o que torna o Quarto Evangelho especialmente apropriado para a pregação evangelística.' },
   { ref: 'hdl-joao', texto: 'Hernandes Dias Lopes expõe João perícope por perícope, sempre com aplicação pastoral e apelo evangelístico.' },
   { ref: 'hendriksen-joao', texto: 'Hendriksen oferece análise exegética detalhada de cada seção de João, útil para delimitar perícopes e esboçar sermões.' },
+  { ref: 'literary-structure', texto: 'A divisão em perícopes e a estrutura quiástica (em espelho) seguem a análise literária do Evangelho de João publicada em Literary Structure of the Bible: os pares A–A′, B–B′… se correspondem e o centro do quiasma revela a ênfase do texto.' },
 ];

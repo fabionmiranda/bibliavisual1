@@ -62,6 +62,8 @@ import PregacaoPage from './pages/PregacaoPage';
 import FamiliaPage, { EsbocosPage, NoivosHub, AulaInaugural, Aula02, CasadosPage } from './pages/FamiliaPage';
 import EducacaoPage from './pages/EducacaoPage';
 import EvangelizacaoPage from './pages/EvangelizacaoPage';
+import EvangelismoJoao01EbookPage from './pages/EvangelismoJoao01EbookPage';
+import EvangelismoJoao02EbookPage from './pages/EvangelismoJoao02EbookPage';
 import TeologiaHubPage from './pages/TeologiaHubPage';
 import TeologiaPage from './pages/TeologiaPage';
 import TeologiaAulasPage from './pages/TeologiaAulasPage';
@@ -223,6 +225,8 @@ export default function App() {
           {/* Evangelismo */}
           <Route path="/evangelismo" element={<EvangelizacaoPage />} />
           <Route path="/evangelizacao" element={<EvangelizacaoPage />} />
+          <Route path="/evangelismo/joao/1-1-18/ebook" element={<EvangelismoJoao01EbookPage />} />
+          <Route path="/evangelismo/joao/1-19-34/ebook" element={<EvangelismoJoao02EbookPage />} />
 
           {/* Teologia */}
           <Route path="/teologia" element={<TeologiaHubPage />} />

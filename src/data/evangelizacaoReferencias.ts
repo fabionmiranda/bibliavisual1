@@ -87,6 +87,11 @@ export const REFERENCIAS: Referencia[] = [
     resto: ': ascensão e queda do movimento evangélico brasileiro. São Paulo: Mundo Cristão, 2008.',
   },
   {
+    id: 'literary-structure', autor: 'Literary Structure of the Bible', origem: 'mundo',
+    abnt: 'LITERARY STRUCTURE OF THE BIBLE.', titulo: 'Literary structure (chiasm, chiasmus) of each pericope of Gospel of John',
+    resto: '. [S. l.], [s. d.]. Disponível em: http://www.bible.literarystructure.info/bible/43_John_pericope_e.html. Acesso em: 21 dez. 2026.',
+  },
+  {
     id: 'hdl-joao', autor: 'Hernandes Dias Lopes', origem: 'brasil',
     abnt: 'LOPES, Hernandes Dias.', titulo: 'João',
     resto: ': as glórias do Filho de Deus. São Paulo: Hagnos, 2015. (Comentários Expositivos Hagnos).',
