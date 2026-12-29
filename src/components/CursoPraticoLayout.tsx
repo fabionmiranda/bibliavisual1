@@ -49,7 +49,7 @@ function Professor({ cor }: { cor: string }) {
           <h3 className="font-bold text-[18px] mb-3" style={{ color: cor }}>Formação</h3>
           <ul className="flex flex-col gap-3">
             {P.formacao.map(f => (
-              <li key={f.periodo} className="grid grid-cols-[104px_1fr] gap-3 text-[17px] leading-snug">
+              <li key={f.grau + f.area} className="grid grid-cols-[104px_1fr] gap-3 text-[17px] leading-snug">
                 <span className="text-white/65">{f.periodo}</span>
                 <span className="text-white/85"><strong className="text-white">{f.grau}</strong> · {f.area}</span>
               </li>

@@ -420,7 +420,7 @@ function SobreAutor() {
           <Kicker cor={AZUL}>Formação acadêmica</Kicker>
           <ol style={{ listStyle: 'none', margin: 0, padding: 0, position: 'relative' }}>
             {P.formacao.map((f, i) => (
-              <li key={f.periodo} style={{ position: 'relative', paddingLeft: 22, paddingBottom: i < P.formacao.length - 1 ? 12 : 0 }}>
+              <li key={f.grau + f.area} style={{ position: 'relative', paddingLeft: 22, paddingBottom: i < P.formacao.length - 1 ? 12 : 0 }}>
                 <span aria-hidden style={{ position: 'absolute', left: 0, top: 5, width: 11, height: 11, borderRadius: '50%', background: [OURO, AZUL, VERDE, '#c084fc'][i % 4] }} />
                 {i < P.formacao.length - 1 && <span aria-hidden style={{ position: 'absolute', left: 5, top: 17, bottom: 0, width: 1, background: 'rgba(255,255,255,0.18)' }} />}
                 <div style={{ fontFamily: 'var(--font-mono)', fontSize: 11.5, fontWeight: 700, color: CINZA }}>{f.periodo}</div>

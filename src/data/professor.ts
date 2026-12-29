@@ -6,7 +6,10 @@ export const PROFESSOR = {
   resumo: 'Professor universitário há mais de 30 anos nas áreas de Teologia e Tecnologias. Idealizador da Bíblia Visual Expositiva, une exegese, teologia reformada e recursos visuais para tornar o estudo das Escrituras acessível a pastores, líderes, professores e famílias.',
   formacao: [
     { periodo: '2026–2028', grau: 'PhD (em curso)', area: 'Teologia Contemporânea' },
+    { periodo: '2026', grau: 'Pós-graduação', area: 'Gestão Pública' },
     { periodo: '2022–2026', grau: 'Doutorado', area: 'Teologia Reformada' },
+    { periodo: '2025', grau: 'Pós-graduação', area: 'Direito Constitucional' },
+    { periodo: '2025', grau: 'Pós-graduação', area: 'Direito Digital' },
     { periodo: '2012–2014', grau: 'Mestrado', area: 'Educação e Tecnologias' },
     { periodo: '2001–2006', grau: 'Bacharelado', area: 'Teologia Reformada' },
   ],

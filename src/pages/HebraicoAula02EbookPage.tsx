@@ -452,7 +452,7 @@ function SobreAutor() {
       </div>
       <div className="eb-bloco" style={{ marginTop: 14, padding: '16px 18px', borderRadius: 18, background: 'rgba(255,255,255,0.03)', border: `1px solid ${AZUL}45` }}>
         <Kicker cor={AZUL}>Formação acadêmica</Kicker>
-        {P.formacao.map(f => <div key={f.periodo} style={{ fontSize: 15, color: '#fff', marginBottom: 4 }}><span style={{ fontFamily: 'var(--font-mono)', fontSize: 12, color: CINZA, marginRight: 8 }}>{f.periodo}</span>{f.grau} · {f.area}</div>)}
+        {P.formacao.map(f => <div key={f.grau + f.area} style={{ fontSize: 15, color: '#fff', marginBottom: 4 }}><span style={{ fontFamily: 'var(--font-mono)', fontSize: 12, color: CINZA, marginRight: 8 }}>{f.periodo}</span>{f.grau} · {f.area}</div>)}
       </div>
       <div className="eb-bloco" style={{ marginTop: 14, padding: '16px 18px', borderRadius: 18, background: 'rgba(0,0,0,0.3)', border: '1px solid rgba(255,255,255,0.12)' }}>
         <Kicker cor={OURO}>Ficha da obra</Kicker>
