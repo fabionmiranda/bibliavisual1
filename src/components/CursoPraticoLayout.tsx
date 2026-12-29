@@ -4,6 +4,7 @@ import { ArrowRight, BookOpen, ChevronDown, ChevronRight } from 'lucide-react';
 import Navbar from './Navbar';
 import Footer from './Footer';
 import type { CursoPratico } from '../data/cursoPraticoTipos';
+import { PROFESSOR } from '../data/professor';
 
 /* Página dos cursos práticos de /teologia/cursos-livres. O conteúdo vem de src/data/curso*.ts. */
 
@@ -26,6 +27,50 @@ function Abnt({ texto }: { texto: string }) {
     <p className="notranslate text-white/85 text-[17px] leading-relaxed" translate="no">
       {texto.split('**').map((t, i) => (i % 2 ? <strong key={i} className="text-white">{t}</strong> : t))}
     </p>
+  );
+}
+
+/** Foto e currículo padrão (src/data/professor.ts). */
+function Professor({ cor }: { cor: string }) {
+  const P = PROFESSOR;
+  return (
+    <section className="mt-20 rounded-3xl p-7 sm:p-10 border" style={{ borderColor: cor + '45', background: `linear-gradient(130deg, ${cor}20, rgba(2,6,23,0.65) 65%)` }}>
+      <div className="flex flex-col sm:flex-row gap-7 sm:gap-10 sm:items-center">
+        <img src={P.foto} alt="Prof. Dr. Fabio Miranda" loading="lazy" className="w-36 h-36 sm:w-44 sm:h-44 shrink-0 rounded-full object-cover border-2" style={{ borderColor: cor }} />
+        <div className="min-w-0">
+          <p className="text-white/70 text-[16px] mb-1">Professor do curso</p>
+          <h2 className="font-display font-black text-2xl sm:text-3xl text-white leading-tight mb-2">Prof. Dr. Fabio Miranda</h2>
+          <p className="font-bold text-[17px] mb-4" style={{ color: cor }}>{P.titulo}</p>
+          <p className="text-white/85 text-[17px] leading-relaxed max-w-3xl">{P.resumo}</p>
+        </div>
+      </div>
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-8 mt-9 pt-8 border-t border-white/10">
+        <div>
+          <h3 className="font-bold text-[18px] mb-3" style={{ color: cor }}>Formação</h3>
+          <ul className="flex flex-col gap-3">
+            {P.formacao.map(f => (
+              <li key={f.periodo} className="grid grid-cols-[104px_1fr] gap-3 text-[17px] leading-snug">
+                <span className="text-white/65">{f.periodo}</span>
+                <span className="text-white/85"><strong className="text-white">{f.grau}</strong> · {f.area}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div>
+          <h3 className="font-bold text-[18px] mb-3" style={{ color: cor }}>Atuação</h3>
+          <ul className="flex flex-col gap-3 text-white/85 text-[17px] leading-snug">
+            {P.atuacao.map(a => <li key={a}>{a}</li>)}
+          </ul>
+        </div>
+        <div className="md:col-span-2">
+          <h3 className="font-bold text-[18px] mb-3" style={{ color: cor }}>Publicação</h3>
+          {P.publicacoes.map(p => <p key={p} className="notranslate text-white/85 text-[17px] leading-relaxed" translate="no">{p}</p>)}
+          <p className="text-white/85 text-[17px] mt-5">
+            Contato: <a href={`mailto:${P.contato}`} className="underline decoration-white/30 underline-offset-4 hover:decoration-white">{P.contato}</a>
+          </p>
+        </div>
+      </div>
+    </section>
   );
 }
 
@@ -217,6 +262,8 @@ export default function CursoPraticoLayout({ curso }: { curso: CursoPratico }) {
               As perguntas, oficinas e tarefas foram preparadas para este curso e não substituem a leitura do livro.
             </p>
           </section>
+
+          <Professor cor={COR} />
         </div>
       </section>
 
