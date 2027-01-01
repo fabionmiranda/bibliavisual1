@@ -4,6 +4,7 @@
    O plano é indexado pela data "MM-DD", em qualquer ano. O 29/02 é um Selah bônus que só aparece em ano bissexto. */
 import PLANO_JSON from './plano-anual-salmos.json';
 import { CONTEUDO_FALA_ALMA, SELAH_FALA_ALMA } from './conteudo';
+import { PALAVRAS_JANEIRO } from './janeiro/palavras';
 
 export type TipoDia = 'devocional' | 'selah' | 'colheita' | 'selah_bonus';
 export type Estacao = 'Plantar' | 'Atravessar o vale' | 'Do vale ao trono' | 'Voltar para casa';
@@ -126,6 +127,10 @@ export function linkLeitura(leitura: string) {
 const PUBLICADOS = new Map(CONTEUDO_FALA_ALMA.filter(c => c.status === 'publicado').map(c => [c.data, c]));
 export function conteudoPublicado(data: string): ConteudoDia | undefined {
   return PUBLICADOS.get(data);
+}
+/** Palavra hebraica do dia: a da conversa ou a do mês (vale também para dias em preparo). */
+export function palavraDoDia(data: string): PalavraHebraica | undefined {
+  return conteudoPublicado(data)?.palavra ?? PALAVRAS_JANEIRO[data];
 }
 export const datasPublicadas = () => new Set(PUBLICADOS.keys());
 

@@ -3,6 +3,10 @@ import { SEMANA2_DEZ, SELAH_SEMANA2_DEZ } from './dezembro/semana2';
 import { SEMANA3_DEZ, SELAH_SEMANA3_DEZ } from './dezembro/semana3';
 import { SEMANA4_DEZ, SELAH_SEMANA4_DEZ } from './dezembro/semana4';
 import { SEMANA5_DEZ } from './dezembro/semana5';
+import { SEMANA1_JAN, SELAH_SEMANA1_JAN } from './janeiro/semana1';
+import { SEMANA2_JAN, SELAH_SEMANA2_JAN } from './janeiro/semana2';
+import { SEMANA3_JAN, SELAH_SEMANA3_JAN } from './janeiro/semana3';
+import { SEMANA4_JAN, SELAH_SEMANA4_JAN } from './janeiro/semana4';
 
 /* ─── Conteúdo dos dias do Conselheiro da Alma ────────────────────────────────────────
    Um objeto por data ("MM-DD"), no formato da seção 4.2 da especificação.
@@ -1371,6 +1375,11 @@ export const CONTEUDO_FALA_ALMA: ConteudoDia[] = [
     nota_cuidado: true,
     versiculo_ancora: null,
   },
+  /* Janeiro, 02 a 27/01: arquivos em ./janeiro */
+  ...SEMANA1_JAN,
+  ...SEMANA2_JAN,
+  ...SEMANA3_JAN,
+  ...SEMANA4_JAN,
   /* Dezembro, semanas 2 a 5 (08 a 31/12): arquivos em ./dezembro */
   ...SEMANA2_DEZ,
   ...SEMANA3_DEZ,
@@ -1407,6 +1416,10 @@ export const SELAH_FALA_ALMA: Record<string, NonNullable<ConteudoDia['selah']>> 
     ],
     salmo_cantar: 'Sl 143',
   },
+  ...SELAH_SEMANA1_JAN,
+  ...SELAH_SEMANA2_JAN,
+  ...SELAH_SEMANA3_JAN,
+  ...SELAH_SEMANA4_JAN,
   ...SELAH_SEMANA2_DEZ,
   ...SELAH_SEMANA3_DEZ,
   ...SELAH_SEMANA4_DEZ,

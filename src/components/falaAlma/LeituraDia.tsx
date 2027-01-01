@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import {
   type ConteudoDia, type EntradaPlano, type FaseConteudo, type FalaConteudo, type PalavraHebraica,
-  MESES, amanhaDe, estacaoDe, leituraExtenso, linkLeitura, mesIndice, rotuloData, NOTA_CUIDADO,
+  MESES, amanhaDe, estacaoDe, leituraExtenso, linkLeitura, mesIndice, palavraDoDia, rotuloData, NOTA_CUIDADO,
 } from '../../data/falaAlma';
 import {
   C, SERIFA, SANS, DISPLAY, TITULO, botaoPrimario, botaoSecundario, rotuloCaixaAlta, useFs, useUsuario,
@@ -55,7 +55,7 @@ export function Rico({ texto }: { texto: string }) {
 }
 
 /* ─── Palavra hebraica em destaque (BHS) ──────────────────────────────────── */
-function CartaoPalavra({ p }: { p: PalavraHebraica }) {
+export function CartaoPalavra({ p }: { p: PalavraHebraica }) {
   const fs = useFs();
   const notas = p.notas ?? [];
   const blocos: [string, string, string, string, number | null][] = [
@@ -130,6 +130,7 @@ export function LeituraDia({ e, c, onIrPara }: { e: EntradaPlano; c: ConteudoDia
   const caderno: Caderno = { sentiu: '', pensou: '', deus_falou: '', ...(u.caderno[e.data] ?? {}) };
   const concluido = u.concluidosSet.has(e.data);
   const amanha = amanhaDe(e.data);
+  const palavra = palavraDoDia(e.data);
   const salvo = useAvisoSalvo([respostas, caderno]);
 
   return (
@@ -171,7 +172,7 @@ export function LeituraDia({ e, c, onIrPara }: { e: EntradaPlano; c: ConteudoDia
       <TextoBiblico leitura={e.leitura!} texto={c.texto_biblico} />
 
       {/* 5b. Palavra hebraica em destaque */}
-      {c.palavra && <CartaoPalavra p={c.palavra} />}
+      {palavra && <CartaoPalavra p={palavra} />}
 
       {/* 6. Diálogo pastoral em 8 fases */}
       <section id="vamos-conversar" style={{ marginTop: 40, scrollMarginTop: 90 }}>

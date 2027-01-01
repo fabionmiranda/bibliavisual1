@@ -1,11 +1,11 @@
 import { useMemo, useState, type CSSProperties } from 'react';
 import {
   type EntradaPlano, ANCORA_DO_MES, MESES, amanhaDe, conteudoSelah, estacaoDe, leituraExtenso,
-  linkLeitura, mesIndice, previaMes, rotuloData,
+  linkLeitura, mesIndice, palavraDoDia, previaMes, rotuloData,
 } from '../../data/falaAlma';
 import type { LeituraEspecial } from '../../data/falaAlma/datasMoveis';
 import { C, SERIFA, DISPLAY, TITULO, botaoPrimario, botaoSecundario, rotuloCaixaAlta, useFs, useUsuario, Cartao, CampoTexto, LinkLeitura, TituloSecao } from './base';
-import { BotaoConcluir, BotaoImprimir, CartaoAmanha, TextoBiblico } from './LeituraDia';
+import { BotaoConcluir, BotaoImprimir, CartaoAmanha, CartaoPalavra, TextoBiblico } from './LeituraDia';
 
 function Topo({ e, rotulo }: { e: EntradaPlano; rotulo: string }) {
   const fs = useFs();
@@ -217,6 +217,7 @@ export function DiaEmPreparo({ e, onIrPara }: { e: EntradaPlano; onIrPara: (d: s
   const fs = useFs();
   const u = useUsuario();
   const amanha = amanhaDe(e.data);
+  const palavra = palavraDoDia(e.data);
   return (
     <article>
       <Topo e={e} rotulo={leituraExtenso(e.leitura!)} />
@@ -228,6 +229,7 @@ export function DiaEmPreparo({ e, onIrPara }: { e: EntradaPlano; onIrPara: (d: s
         </p>
         <LinkLeitura href={linkLeitura(e.leitura!)}>Ler o {leituraExtenso(e.leitura!)} (ARA)</LinkLeitura>
       </div>
+      {palavra && <CartaoPalavra p={palavra} />}
       <Cartao style={{ marginTop: 20 }}>
         <label style={{ display: 'block' }}>
           <span style={{ display: 'block', fontSize: fs(16), fontWeight: 700, color: C.ciano, marginBottom: 6 }}>📖 O que Deus me falou</span>
